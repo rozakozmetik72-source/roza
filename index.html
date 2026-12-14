@@ -64,6 +64,7 @@
   .btn-dark { background: var(--dark); color: #fff; }
   .btn-pink { background: var(--pink); color: #fff; }
   .btn-green { background: #15803d; color: #fff; }
+  .btn-blue { background: #1d4ed8; color: #fff; }
   .btn-danger { background: #dc2626; color: #fff; }
   .btn-outline { background: #fff; color: var(--dark); border: 1px solid var(--border); }
   main { max-width: 1140px; margin: 0 auto; padding: 16px; }
@@ -207,20 +208,21 @@
   <input type="file" id="folderInput" webkitdirectory="" directory="" multiple="" hidden="">
 
   <section class="admin-panel open admin-only" id="adminPanel">
-    <h2>Katalog Yönetimi, Barkod Okuma ve GitHub Paketi</h2>
+    <h2>Katalog Yönetimi, Tablet Tek Dosya ve GitHub Paketi</h2>
     <p style="margin:0;font-size:13px;color:var(--muted);">
-      Fotoğraflar yüklenirken sağ alt köşedeki barkod otomatik okunup ürün isminin sağına eklenir. Silmek istediğiniz ürünleri kart üzerindeki kutucuktan seçip <strong>Seçilenleri Sil</strong> butonuna basabilirsiniz.
+      Tablette internet olmadan açmak için <strong>📱 Tek Dosya İndir (Tablet / Çevrimdışı)</strong> butonunu; GitHub linkini güncellemek için <strong>⬇️ 5 Parçalı HD Paketi İndir</strong> butonunu kullanabilirsiniz.
     </p>
     <div class="admin-actions">
-      <button type="button" class="btn btn-green" id="btnExport5Part">⬇️ 5 Parçalı HD Paketi İndir (index.html + 5 Dosya)</button>
+      <button type="button" class="btn btn-blue" id="btnExportSingle">📱 Tek Dosya İndir (Tablet / Çevrimdışı)</button>
+      <button type="button" class="btn btn-green" id="btnExport5Part">⬇️ 5 Parçalı HD Paketi İndir (GitHub)</button>
       <button type="button" class="btn btn-pink" id="btnRescanBarcodes">🔍 Barkodları Yeniden Tara</button>
       <button type="button" class="btn btn-danger" id="btnDeleteSelected">🗑️ Seçilenleri Sil (<span id="selectedCount">0</span>)</button>
       <button type="button" class="btn btn-outline" id="btnClearSelection">Seçimi İptal Et</button>
       <button type="button" class="btn btn-outline" id="btnClearAll">Tümünü Temizle</button>
     </div>
     <div class="progress-wrap" id="progressWrap">
-      <div id="progressText">Barkod taranıyor (686/686)...</div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width: 100%;"></div></div>
+      <div id="progressText">İşleniyor...</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
     </div>
     <div class="manual-links" id="manualDownloadLinks"></div>
   </section>
@@ -239,12 +241,12 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
-    <div class="lb-title" id="lbTitle">AMOUR 12Lİ KAVANOZ SÜNGER SETİ</div>
+    <div class="lb-title" id="lbTitle">Ürün</div>
     <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
   </div>
   <div class="lb-stage" id="lbStage">
     <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
-    <img id="lbImg" src="" alt="Ürün" style="transform: translate(0px, 0px) scale(1);">
+    <img id="lbImg" src="" alt="Ürün">
     <button type="button" class="lb-nav lb-next" id="lbNext">❯</button>
   </div>
   <div class="lb-bottom">
@@ -255,7 +257,14 @@
   </div>
 </div>
 
-<div class="toast" id="toast">Seçili ürünler silindi.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || [];
+window.registerRozaChunk = function(arr) {
+  if (Array.isArray(arr)) window.__ROZA_CHUNKS__.push(...arr);
+};
+</script>
 <script type="application/json" id="embedded-catalog-data">[]</script>
 <div id="external-data-scripts"><script src="./roza-data-1.js"></script>
 <script src="./roza-data-2.js"></script>
@@ -264,11 +273,6 @@
 <script src="./roza-data-5.js"></script></div>
 
 <script>
-window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || [];
-window.registerRozaChunk = function(arr) {
-  if (Array.isArray(arr)) window.__ROZA_CHUNKS__.push(...arr);
-};
-
 (async function () {
   const IS_CLIENT_BUILD = true;
   if (IS_CLIENT_BUILD) document.body.classList.add("client-mode");
@@ -307,7 +311,7 @@ window.registerRozaChunk = function(arr) {
 
   function openDB() {
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open("RozaCatalogDB_v13", 1);
+      const req = indexedDB.open("RozaCatalogDB_v15", 1);
       req.onupgradeneeded = () => req.result.createObjectStore("store");
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -583,6 +587,30 @@ window.registerRozaChunk = function(arr) {
     setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
 
+  // Tek Dosya İndirme (Tablet / Çevrimdışı Kullanım İçin)
+  document.getElementById("btnExportSingle").onclick = () => {
+    if (!products.length) { showToast("Önce ürün ekleyin."); return; }
+    setProgress(true, "Tablet için tek dosyalık çevrimdışı katalog hazırlanıyor...", 60);
+    setTimeout(() => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#lightbox")?.classList.remove("open");
+      const grid = clone.querySelector("#catalogGrid");
+      if (grid) grid.innerHTML = "";
+      const extDiv = clone.querySelector("#external-data-scripts");
+      if (extDiv) extDiv.innerHTML = "";
+      const embScript = clone.querySelector("#embedded-catalog-data");
+      if (embScript) {
+        embScript.textContent = JSON.stringify(products).replace(/<\/script>/gi, "<\\/script>");
+      }
+      let html = "<!DOCTYPE html>\n" + clone.outerHTML;
+      html = html.replace("const IS_CLIENT_BUILD = false;", "const IS_CLIENT_BUILD = true;");
+      triggerDownload("ROZA-TABLET-KATALOG.html", html, "text/html;charset=utf-8");
+      setProgress(false);
+      showToast("Tek dosyalık tablet kataloğu (ROZA-TABLET-KATALOG.html) indirildi!");
+    }, 100);
+  };
+
+  // 5 Parçalı HD Paket İndirme (GitHub İçin)
   document.getElementById("btnExport5Part").onclick = () => {
     if (!products.length) { showToast("Önce ürün ekleyin."); return; }
     const CHUNKS = 5;
@@ -788,7 +816,7 @@ window.registerRozaChunk = function(arr) {
     dragging = false; pinchDist = 0;
   });
 
-  if (window.__ROZA_CHUNKS__.length > 0) {
+  if (window.__ROZA_CHUNKS__ && window.__ROZA_CHUNKS__.length > 0) {
     products = window.__ROZA_CHUNKS__;
   } else {
     try {

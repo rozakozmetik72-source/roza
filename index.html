@@ -102,14 +102,6 @@
     color: var(--dark);
     border: 1px solid var(--border);
   }
-  .pill-status {
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
   main {
     max-width: 1140px;
     margin: 0 auto;
@@ -148,7 +140,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
     font-size: 13px;
     color: var(--muted);
@@ -207,16 +199,14 @@
     padding: 10px 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
   }
   .prod-title {
     font-size: 13px;
     font-weight: 700;
     color: var(--dark);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.35;
+    word-break: break-word;
   }
   body:not(.client-mode) .prod-title {
     cursor: pointer;
@@ -225,15 +215,6 @@
   body:not(.client-mode) .prod-title:hover {
     color: var(--pink-dark);
     border-bottom-color: var(--pink);
-  }
-  .prod-code {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--pink-dark);
-    background: var(--pink-soft);
-    padding: 2px 7px;
-    border-radius: 6px;
-    flex-shrink: 0;
   }
   .empty-state {
     grid-column: 1 / -1;
@@ -322,6 +303,36 @@
     background: var(--pink);
     transition: width 0.15s ease;
   }
+  .file-list-box {
+    display: none;
+    margin-top: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .file-list-box.active { display: block; }
+  .file-list-box h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #065f46;
+  }
+  .file-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .file-chip-btn {
+    background: #fff;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .file-chip-btn:hover { background: #d1fae5; }
   footer {
     margin-top: 32px;
     background: var(--dark);
@@ -334,7 +345,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(16, 10, 14, 0.95);
+    background: rgba(16, 10, 14, 0.96);
     z-index: 100;
     flex-direction: column;
     justify-content: space-between;
@@ -347,8 +358,9 @@
     justify-content: space-between;
     padding: 12px 16px;
     color: #fff;
-    background: rgba(0,0,0,0.5);
-    z-index: 2;
+    background: rgba(0,0,0,0.55);
+    z-index: 4;
+    gap: 10px;
   }
   .lb-title {
     font-size: 14px;
@@ -356,7 +368,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 72vw;
+    flex: 1;
   }
   .lb-stage {
     flex: 1;
@@ -368,17 +380,51 @@
     overscroll-behavior: contain;
     user-select: none;
     -webkit-user-select: none;
+    cursor: grab;
   }
+  .lb-stage:active { cursor: grabbing; }
   .lb-stage img {
-    max-width: 94vw;
-    max-height: 78vh;
+    max-width: 92vw;
+    max-height: 76vh;
     object-fit: contain;
     transform-origin: center center;
-    will-change: transform;
+    will-change: transform, opacity;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
+  }
+  .lb-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(30, 20, 25, 0.65);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .lb-nav-btn:hover { background: var(--pink); }
+  .lb-nav-btn:active { transform: translateY(-50%) scale(0.93); }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  @media (max-width: 600px) {
+    .lb-nav-btn {
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      background: rgba(30, 20, 25, 0.55);
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
   }
   .lb-bottom {
     display: flex;
@@ -387,9 +433,9 @@
     justify-content: center;
     gap: 10px;
     padding: 12px 16px 18px;
-    background: rgba(0,0,0,0.55);
+    background: rgba(0,0,0,0.6);
     color: #fff;
-    z-index: 2;
+    z-index: 4;
   }
   .zoom-readout {
     min-width: 54px;
@@ -422,7 +468,7 @@
   }
   .client-mode .admin-only { display: none !important; }
 </style>
-<script>window.__ROZA_CHUNKS__ = [];</script><script src="roza-data-1.js"></script><script src="roza-data-2.js"></script><script src="roza-data-3.js"></script><script src="roza-data-4.js"></script><script src="roza-data-5.js"></script></head>
+</head>
 <body>
 
 <header>
@@ -435,7 +481,6 @@
       </div>
     </div>
     <div class="controls">
-      <span class="pill-status" id="productCountBadge">686 Ürün Yüklü</span>
       <button type="button" class="btn btn-white admin-only" id="btnZipUpload">ZIP Yükle</button>
       <button type="button" class="btn btn-glass admin-only" id="btnMultiPhoto">Fotoğraf Seç</button>
       <button type="button" class="btn btn-glass admin-only" id="btnFolderUpload">Klasör Seç</button>
@@ -445,48 +490,53 @@
 </header>
 
 <main>
-  <section class="admin-panel admin-only open" id="adminPanel">
-    <h2>Katalog Yönetimi ve Yüksek Kaliteli Müşteri Sürümü İndirme</h2>
+  <section class="admin-panel open admin-only" id="adminPanel">
+    <h2>Katalog Yönetimi ve Kalıcı Müşteri Sürümü İndirme</h2>
     <p style="margin:0;font-size:13px;color:var(--muted);">
-      Fotoğraflarınız artık <strong>HD kalitede (1100px WebP)</strong> korunur. Yüzlerce ürününüz olsa bile kalite kaybı yaşamadan yayınlamak için aşağıdaki iki seçenekten birini kullanabilirsiniz:
+      Eklediğiniz fotoğrafların dosya adları <strong>hiçbir değişiklik, kesme veya sıra numarası eklenmeden</strong> birebir orijinal haliyle yazılır.
     </p>
     <div class="export-grid">
       <div class="export-card">
         <div>
-          <h3>1. Çok Parçalı GitHub Paketi (Önerilen — Sıfır Kalite Kaybı)</h3>
-          <p>Fotoğrafları HTML içine sıkıştırmak yerine ayrı HD resim dosyaları olarak hazırlar. Her dosyayı 25 MB sınırına takılmadan yüksek çözünürlükle GitHub'a yükleyebilirsiniz.</p>
+          <h3>1. 5 Parçalı HD GitHub Paketi (Sıfır Kayıp)</h3>
+          <p><code>index.html</code> ve 5 adet veri dosyasını (<code>roza-data-1.js</code> ... <code>roza-data-5.js</code>) indirir. 6 dosyanın tamamını GitHub'a yükleyin.</p>
         </div>
-        <button type="button" class="btn btn-emerald" id="btnExportMultiFile">HD GitHub Paketi İndir (Sıfır Kayıp)</button>
+        <button type="button" class="btn btn-emerald" id="btnExportMultiFile">5 Parçalı HD Paketi İndir (index.html + 5 Dosya)</button>
       </div>
       <div class="export-card">
         <div>
           <h3>2. Tek Dosyalık Katalog (index.html)</h3>
-          <p>Tüm ürünleri tek bir <code>index.html</code> dosyasında birleştirir. Yeni nesil WebP sıkıştırması ile 24 MB sınırına kadar en yüksek netliği korur.</p>
+          <p>Tüm ürünleri tek bir <code>index.html</code> dosyasında birleştirir (24 MB sınırına göre otomatik optimize eder).</p>
         </div>
         <button type="button" class="btn btn-pink" id="btnExportSingleHtml">Tek Dosya İndir (index.html)</button>
       </div>
     </div>
+
+    <div class="file-list-box" id="fileListBox">
+      <h4>Oluşturulan Paket Dosyaları (Eksik dosya varsa üzerine tıklayıp indirebilirsiniz):</h4>
+      <div class="file-chips" id="fileChips"></div>
+    </div>
+
     <div class="admin-actions">
       <button type="button" class="btn btn-danger" id="btnClearAll">Tüm Ürünleri Temizle</button>
     </div>
     <div class="progress-wrap" id="progressWrap">
-      <div id="progressText">HD kalitede yükleniyor (686/686): YRC-534 YARICCIÿSETÿFIRÇAÿPK12.jpg</div>
+      <div id="progressText">Dosyalar işleniyor...</div>
       <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar" style="width: 100%;"></div>
+        <div class="progress-bar-fill" id="progressBar"></div>
       </div>
     </div>
   </section>
 
   <div class="toolbar">
     <div class="search-wrap">
-      <input type="search" id="searchInput" placeholder="Ürün adı veya kodu ile ara..." autocomplete="off">
+      <input type="search" id="searchInput" placeholder="Ürün adı ile ara..." autocomplete="off">
     </div>
     <button type="button" class="btn btn-outline" id="btnLayoutToggle">Görünüm: 2'li Izgara</button>
   </div>
 
   <div class="meta-row">
-    <span id="visibleCount">Listelenen: 686 ürün</span>
-    <span>Yakınlaştırmak için fotoğrafa dokunun (iki parmakla zoom)</span>
+    <span>Tam ekran için dokunun • Sağa/sola kaydırarak geçiş yapın</span>
   </div>
 
   <section class="grid" id="catalogGrid"></section>
@@ -502,7 +552,9 @@
     <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
   </div>
   <div class="lb-stage" id="lbStage">
+    <button type="button" class="lb-nav-btn lb-prev" id="lbPrev" aria-label="Önceki">❮</button>
     <img id="lbImg" src="" alt="Ürün Görseli">
+    <button type="button" class="lb-nav-btn lb-next" id="lbNext" aria-label="Sonraki">❯</button>
   </div>
   <div class="lb-bottom">
     <button type="button" class="btn btn-glass" id="zoomOut">−</button>
@@ -512,7 +564,7 @@
   </div>
 </div>
 
-<div class="toast show" id="toast">686 ürün HD kalitede eklendi!</div>
+<div class="toast" id="toast"></div>
 
 <input type="file" id="zipInput" accept=".zip,application/zip,application/x-zip-compressed" style="display:none">
 <input type="file" id="multiPhotoInput" accept="image/*" multiple="" style="display:none">
@@ -520,19 +572,19 @@
 
 <script id="embedded-catalog-data" type="application/json">[]</script>
 
-<script>
+<script>window.__ROZA_CHUNKS__ = [];</script><script src="./roza-data-1.js"></script><script src="./roza-data-2.js"></script><script src="./roza-data-3.js"></script><script src="./roza-data-4.js"></script><script src="./roza-data-5.js"></script><script>
 (function () {
   const IS_CLIENT_BUILD = true;
   if (IS_CLIENT_BUILD) {
     document.body.classList.add("client-mode");
   }
 
-  let products = (window.__ROZA_CHUNKS__ || []).flat();
+  let products = [];
+  let currentFiltered = [];
+  let currentLightboxIndex = 0;
   let singleCol = false;
 
   const catalogGrid = document.getElementById("catalogGrid");
-  const productCountBadge = document.getElementById("productCountBadge");
-  const visibleCount = document.getElementById("visibleCount");
   const searchInput = document.getElementById("searchInput");
   const btnLayoutToggle = document.getElementById("btnLayoutToggle");
   const adminPanel = document.getElementById("adminPanel");
@@ -540,28 +592,70 @@
   const progressText = document.getElementById("progressText");
   const progressBar = document.getElementById("progressBar");
   const toastEl = document.getElementById("toast");
+  const fileListBox = document.getElementById("fileListBox");
+  const fileChips = document.getElementById("fileChips");
 
   const zipInput = document.getElementById("zipInput");
   const multiPhotoInput = document.getElementById("multiPhotoInput");
   const folderInput = document.getElementById("folderInput");
 
-  try {
-    const rawData = document.getElementById("embedded-catalog-data").textContent.trim();
-    if (rawData) {
-      const parsed = JSON.parse(rawData);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        products = parsed;
-      }
+  const DB_NAME = "RozaKatalogDB";
+  const STORE_NAME = "catalogStore";
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject("IndexedDB desteklenmiyor");
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveProductsToLocalDB() {
+    if (IS_CLIENT_BUILD) return;
+    try {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put(products, "savedProducts");
+    } catch (e) {
+      console.warn("Yerel kayıt hatası:", e);
     }
-  } catch (e) {
-    console.warn("Gömülü katalog verisi okunamadı:", e);
+  }
+
+  async function loadProductsFromLocalDB() {
+    if (IS_CLIENT_BUILD) return null;
+    try {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("savedProducts");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function clearLocalDB() {
+    try {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).delete("savedProducts");
+    } catch (e) {}
   }
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastEl._timer);
-    toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 3800);
+    toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 4200);
   }
 
   function setProgress(active, text, percent) {
@@ -617,24 +711,16 @@
     return /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(baseName);
   }
 
-  function parseProductMeta(rawPath, indexOffset) {
+  function getExactFileName(rawPath) {
     const normalized = rawPath.replace(/\\/g, "/").normalize("NFC");
     const baseName = normalized.split("/").pop();
-    const cleanName = baseName.replace(/\.[^/.]+$/, "").trim();
-    const match = cleanName.match(/^([A-Za-z0-9._-]{2,15})\s*[-_]\s*(.+)$/);
-    if (match) {
-      return {
-        code: match[1].toLocaleUpperCase("tr"),
-        title: match[2].trim()
-      };
+    const lastDotIndex = baseName.lastIndexOf(".");
+    if (lastDotIndex > 0) {
+      return baseName.slice(0, lastDotIndex);
     }
-    return {
-      code: "#" + String(indexOffset).padStart(3, "0"),
-      title: cleanName || "Ürün " + indexOffset
-    };
+    return baseName;
   }
 
-  // HD WebP Dönüştürücü (JPEG'e göre %45 daha küçük boyutta çok daha yüksek keskinlik sağlar)
   function encodeHighQualityWebP(source, maxDim = 1100, quality = 0.86) {
     return new Promise((resolve) => {
       const isBlob = source instanceof Blob;
@@ -766,31 +852,26 @@
         return;
       }
 
-      let addedCount = 0;
-      const startIdx = products.length + 1;
-
       for (let i = 0; i < imageItems.length; i++) {
         const item = imageItems[i];
         const pct = 30 + Math.round(((i + 1) / imageItems.length) * 70);
-        const shortName = item.path.replace(/\\/g, "/").split("/").pop();
-        setProgress(true, `HD kalitede yükleniyor (${i + 1}/${imageItems.length}): ${shortName}`, pct);
+        const exactName = getExactFileName(item.path);
+        setProgress(true, `Yükleniyor (${i + 1}/${imageItems.length}): ${exactName}`, pct);
 
         const dataUrl = await encodeHighQualityWebP(item.blob, 1100, 0.86);
         if (dataUrl) {
-          const meta = parseProductMeta(item.path, startIdx + addedCount);
           products.push({
             id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-            title: meta.title,
-            code: meta.code,
+            title: exactName,
             src: dataUrl
           });
-          addedCount++;
         }
       }
 
+      await saveProductsToLocalDB();
       setProgress(false);
       renderCatalog();
-      showToast(`${addedCount} ürün HD kalitede eklendi!`);
+      showToast("ZIP içindeki ürünler orijinal isimleriyle eklendi!");
     } catch (err) {
       console.error("ZIP hatası:", err);
       setProgress(false);
@@ -813,47 +894,36 @@
       })
     );
 
-    let addedCount = 0;
-    const startIdx = products.length + 1;
-
     for (let i = 0; i < validFiles.length; i++) {
       const f = validFiles[i];
       const pct = Math.round(((i + 1) / validFiles.length) * 100);
-      setProgress(true, `HD kalitede yükleniyor (${i + 1}/${validFiles.length}): ${f.name}`, pct);
+      const exactName = getExactFileName(f.webkitRelativePath || f.name);
+      setProgress(true, `Yükleniyor (${i + 1}/${validFiles.length}): ${exactName}`, pct);
 
       const dataUrl = await encodeHighQualityWebP(f, 1100, 0.86);
       if (dataUrl) {
-        const meta = parseProductMeta(f.webkitRelativePath || f.name, startIdx + addedCount);
         products.push({
           id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          title: meta.title,
-          code: meta.code,
+          title: exactName,
           src: dataUrl
         });
-        addedCount++;
       }
     }
 
+    await saveProductsToLocalDB();
     setProgress(false);
     renderCatalog();
-    showToast(`${addedCount} fotoğraf HD kalitede eklendi!`);
+    showToast("Fotoğraflar orijinal isimleriyle eklendi!");
   }
 
   function renderCatalog() {
     const q = (searchInput.value || "").trim().toLocaleLowerCase("tr");
-    const filtered = q
-      ? products.filter(
-          (p) =>
-            p.title.toLocaleLowerCase("tr").includes(q) ||
-            p.code.toLocaleLowerCase("tr").includes(q)
-        )
-      : products;
-
-    productCountBadge.textContent = `${products.length} Ürün Yüklü`;
-    visibleCount.textContent = `Listelenen: ${filtered.length} ürün`;
+    currentFiltered = q
+      ? products.filter((p) => p.title.toLocaleLowerCase("tr").includes(q))
+      : products.slice();
 
     catalogGrid.innerHTML = "";
-    if (filtered.length === 0) {
+    if (currentFiltered.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
       empty.innerHTML =
@@ -865,13 +935,13 @@
     }
 
     const frag = document.createDocumentFragment();
-    filtered.forEach((item) => {
+    currentFiltered.forEach((item, index) => {
       const card = document.createElement("article");
       card.className = "card";
 
       const imgBox = document.createElement("div");
       imgBox.className = "img-box";
-      imgBox.addEventListener("click", () => openLightbox(item));
+      imgBox.addEventListener("click", () => openLightboxAt(index));
 
       const img = document.createElement("img");
       img.src = item.src;
@@ -888,23 +958,18 @@
       titleEl.title = IS_CLIENT_BUILD ? item.title : "Adını düzenlemek için tıklayın";
 
       if (!IS_CLIENT_BUILD) {
-        titleEl.addEventListener("click", () => {
+        titleEl.addEventListener("click", async () => {
           const nextTitle = prompt("Yeni ürün adını girin:", item.title);
-          if (nextTitle && nextTitle.trim()) {
+          if (nextTitle !== null && nextTitle.trim() !== "") {
             item.title = nextTitle.trim();
+            await saveProductsToLocalDB();
             renderCatalog();
             showToast("Ürün adı güncellendi.");
           }
         });
       }
 
-      const codeEl = document.createElement("div");
-      codeEl.className = "prod-code";
-      codeEl.textContent = item.code;
-
       body.appendChild(titleEl);
-      body.appendChild(codeEl);
-
       card.appendChild(imgBox);
       card.appendChild(body);
       frag.appendChild(card);
@@ -934,31 +999,22 @@
     return new Blob([htmlString], { type: "text/html;charset=utf-8" });
   }
 
-  // Seçenek 1: Sıfır Kalite Kaybı — Çok Parçalı GitHub Paketi (index.html + ayrı data-X.js dosyaları)
   async function exportMultiFileGithubPackage() {
     if (products.length === 0) {
       showToast("Dışa aktarmak için önce en az 1 ürün eklemelisiniz.");
       return;
     }
 
-    const MAX_CHUNK_BYTES = 18 * 1024 * 1024; // Her veri dosyası en fazla 18 MB (GitHub 25 MB limitinin çok altında)
-    const chunks = [];
-    let currentChunk = [];
-    let currentBytes = 0;
+    const NUM_FILES = 5;
+    const chunks = Array.from({ length: NUM_FILES }, () => []);
+    const perFileCount = Math.ceil(products.length / NUM_FILES);
 
-    for (let i = 0; i < products.length; i++) {
-      const itemStr = JSON.stringify(products[i]);
-      if (currentChunk.length > 0 && currentBytes + itemStr.length > MAX_CHUNK_BYTES) {
-        chunks.push(currentChunk);
-        currentChunk = [];
-        currentBytes = 0;
-      }
-      currentChunk.push(products[i]);
-      currentBytes += itemStr.length;
+    for (let i = 0; i < NUM_FILES; i++) {
+      const start = i * perFileCount;
+      const end = start + perFileCount;
+      chunks[i] = products.slice(start, end);
     }
-    if (currentChunk.length > 0) chunks.push(currentChunk);
 
-    // Ana index.html oluştur (veri dosyalarını dışarıdan yükler)
     const docClone = document.documentElement.cloneNode(true);
     const dataScript = docClone.querySelector("#embedded-catalog-data");
     if (dataScript) dataScript.textContent = "[]";
@@ -967,52 +1023,76 @@
     if (lb) lb.classList.remove("open");
     const grid = docClone.querySelector("#catalogGrid");
     if (grid) grid.innerHTML = "";
+    const box = docClone.querySelector("#fileListBox");
+    if (box) box.classList.remove("active");
 
-    // Chunk scriptlerini başlığa ekle
-    const head = docClone.querySelector("head");
+    const body = docClone.querySelector("body");
+    const mainScript = body.querySelector("script:not([type])");
+
     const loaderScript = document.createElement("script");
     loaderScript.textContent = "window.__ROZA_CHUNKS__ = [];";
-    head.appendChild(loaderScript);
+    body.insertBefore(loaderScript, mainScript);
 
-    chunks.forEach((_, idx) => {
+    for (let i = 1; i <= NUM_FILES; i++) {
       const s = document.createElement("script");
-      s.src = `roza-data-${idx + 1}.js`;
-      head.appendChild(s);
-    });
+      s.src = `./roza-data-${i}.js`;
+      body.insertBefore(s, mainScript);
+    }
 
     let htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
     htmlString = htmlString.replace(
       "const IS_CLIENT_BUILD = false;",
       "const IS_CLIENT_BUILD = true;"
     );
-    htmlString = htmlString.replace(
-      "let products = [];",
-      "let products = (window.__ROZA_CHUNKS__ || []).flat();"
-    );
 
-    const downloadBlob = (blob, filename) => {
-      const url = URL.createObjectURL(blob);
+    const filesToDownload = [
+      {
+        name: "index.html",
+        blob: new Blob([htmlString], { type: "text/html;charset=utf-8" })
+      }
+    ];
+
+    for (let i = 0; i < NUM_FILES; i++) {
+      const jsContent = `window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || []; window.__ROZA_CHUNKS__.push(${JSON.stringify(chunks[i])});`;
+      filesToDownload.push({
+        name: `roza-data-${i + 1}.js`,
+        blob: new Blob([jsContent], { type: "application/javascript;charset=utf-8" })
+      });
+    }
+
+    const triggerDownload = (fileObj) => {
+      const url = URL.createObjectURL(fileObj.blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = filename;
+      a.download = fileObj.name;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
     };
 
-    downloadBlob(new Blob([htmlString], { type: "text/html;charset=utf-8" }), "index.html");
+    fileChips.innerHTML = "";
+    filesToDownload.forEach((fObj) => {
+      const sizeMB = (fObj.blob.size / (1024 * 1024)).toFixed(2);
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "file-chip-btn";
+      chip.textContent = `⬇️ ${fObj.name} (${sizeMB} MB)`;
+      chip.addEventListener("click", () => triggerDownload(fObj));
+      fileChips.appendChild(chip);
+    });
+    fileListBox.classList.add("active");
 
-    for (let i = 0; i < chunks.length; i++) {
-      await new Promise((r) => setTimeout(r, 350));
-      const jsContent = `window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || []; window.__ROZA_CHUNKS__.push(${JSON.stringify(chunks[i])});`;
-      downloadBlob(new Blob([jsContent], { type: "application/javascript;charset=utf-8" }), `roza-data-${i + 1}.js`);
+    for (let i = 0; i < filesToDownload.length; i++) {
+      setProgress(true, `Dosya indiriliyor (${i + 1}/${filesToDownload.length}): ${filesToDownload[i].name}`, Math.round(((i + 1) / filesToDownload.length) * 100));
+      triggerDownload(filesToDownload[i]);
+      await new Promise((r) => setTimeout(r, 500));
     }
 
-    showToast(`HD Paket indirildi! İndirilenler klasöründeki index.html ve ${chunks.length} adet roza-data dosyasının tamamını GitHub'a sürükleyin.`);
+    setProgress(false);
+    showToast("index.html + 5 adet veri dosyası (toplam 6 dosya) indirildi!");
   }
 
-  // Seçenek 2: Tek Dosya İndir (WebP Akıllı Hedef Boyut Hesaplayıcı)
   async function exportSingleHtml() {
     if (products.length === 0) {
       showToast("Dışa aktarmak için önce en az 1 ürün eklemelisiniz.");
@@ -1024,7 +1104,6 @@
     let blob = buildHtmlBlob(workingProducts);
 
     if (blob.size > MAX_GITHUB_BYTES) {
-      // Ürün başına düşen hedef KB'ye göre en yüksek olası çözünürlüğü tek seferde hesapla
       const targetPerItemKB = (22 * 1024) / workingProducts.length;
       let optimalDim = targetPerItemKB > 90 ? 950 : targetPerItemKB > 55 ? 800 : targetPerItemKB > 35 ? 680 : 560;
       let optimalQ = targetPerItemKB > 90 ? 0.80 : targetPerItemKB > 55 ? 0.74 : targetPerItemKB > 35 ? 0.68 : 0.60;
@@ -1084,10 +1163,12 @@
   document.getElementById("btnExportMultiFile").addEventListener("click", exportMultiFileGithubPackage);
   document.getElementById("btnExportSingleHtml").addEventListener("click", exportSingleHtml);
 
-  document.getElementById("btnClearAll").addEventListener("click", () => {
+  document.getElementById("btnClearAll").addEventListener("click", async () => {
     if (products.length === 0) return;
     if (confirm("Listedeki tüm ürünleri silmek istediğinize emin misiniz?")) {
       products = [];
+      await clearLocalDB();
+      fileListBox.classList.remove("active");
       renderCatalog();
       showToast("Tüm ürünler temizlendi.");
     }
@@ -1101,19 +1182,25 @@
     btnLayoutToggle.textContent = singleCol ? "Görünüm: Tekli Büyük" : "Görünüm: 2'li Izgara";
   });
 
-  // Lightbox & Dokunmatik Zoom
+  // Lightbox + Sağa/Sola Kaydırma (Swipe) + Zoom
   const lightbox = document.getElementById("lightbox");
   const lbTitle = document.getElementById("lbTitle");
   const lbImg = document.getElementById("lbImg");
   const lbStage = document.getElementById("lbStage");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
   const zoomReadout = document.getElementById("zoomReadout");
 
   let scale = 1, panX = 0, panY = 0;
   let isDragging = false, startX = 0, startY = 0;
+  let swipeOffsetX = 0;
+  let isSwipingSlide = false;
   let initialPinchDist = 0, initialScale = 1;
 
-  function applyTransform() {
-    lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  function applyTransform(withTransition = false) {
+    lbImg.style.transition = withTransition ? "transform 0.22s ease, opacity 0.22s ease" : "none";
+    const totalX = scale === 1 ? swipeOffsetX : panX;
+    lbImg.style.transform = `translate(${totalX}px, ${panY}px) scale(${scale})`;
     zoomReadout.textContent = scale.toFixed(1) + "x";
   }
 
@@ -1121,13 +1208,43 @@
     scale = 1;
     panX = 0;
     panY = 0;
-    applyTransform();
+    swipeOffsetX = 0;
+    isSwipingSlide = false;
+    applyTransform(false);
   }
 
-  function openLightbox(item) {
-    lbTitle.textContent = `${item.title} (${item.code})`;
-    lbImg.src = item.src;
+  function showSlideAt(index, direction = 0) {
+    if (currentFiltered.length === 0) return;
+    currentLightboxIndex = (index + currentFiltered.length) % currentFiltered.length;
+    const item = currentFiltered[currentLightboxIndex];
+
+    lbTitle.textContent = item.title;
     resetZoom();
+
+    if (direction !== 0) {
+      lbImg.style.transition = "none";
+      lbImg.style.opacity = "0.25";
+      lbImg.style.transform = `translate(${direction * 65}px, 0px) scale(1)`;
+      lbImg.src = item.src;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lbImg.style.transition = "transform 0.22s ease, opacity 0.22s ease";
+          lbImg.style.opacity = "1";
+          lbImg.style.transform = "translate(0px, 0px) scale(1)";
+        });
+      });
+    } else {
+      lbImg.style.opacity = "1";
+      lbImg.src = item.src;
+    }
+
+    const showNav = currentFiltered.length > 1;
+    lbPrev.style.display = showNav ? "grid" : "none";
+    lbNext.style.display = showNav ? "grid" : "none";
+  }
+
+  function openLightboxAt(index) {
+    showSlideAt(index, 0);
     lightbox.classList.add("open");
   }
 
@@ -1136,51 +1253,113 @@
     lbImg.src = "";
   }
 
+  function nextSlide() {
+    if (currentFiltered.length <= 1) return;
+    showSlideAt(currentLightboxIndex + 1, 1);
+  }
+
+  function prevSlide() {
+    if (currentFiltered.length <= 1) return;
+    showSlideAt(currentLightboxIndex - 1, -1);
+  }
+
+  lbPrev.addEventListener("click", (e) => { e.stopPropagation(); prevSlide(); });
+  lbNext.addEventListener("click", (e) => { e.stopPropagation(); nextSlide(); });
+
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
   document.getElementById("zoomIn").addEventListener("click", () => {
     scale = Math.min(5, scale + 0.5);
-    applyTransform();
+    applyTransform(true);
   });
   document.getElementById("zoomOut").addEventListener("click", () => {
     scale = Math.max(1, scale - 0.5);
     if (scale === 1) { panX = 0; panY = 0; }
-    applyTransform();
+    applyTransform(true);
   });
-  document.getElementById("zoomReset").addEventListener("click", resetZoom);
+  document.getElementById("zoomReset").addEventListener("click", () => {
+    resetZoom();
+    applyTransform(true);
+  });
+
+  // Klavye ok tuşları ve ESC desteği
+  window.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowRight") nextSlide();
+    else if (e.key === "ArrowLeft") prevSlide();
+    else if (e.key === "Escape") closeLightbox();
+  });
 
   lbStage.addEventListener("wheel", (e) => {
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.3 : -0.3;
     scale = Math.min(5, Math.max(1, scale + delta));
     if (scale === 1) { panX = 0; panY = 0; }
-    applyTransform();
+    applyTransform(false);
   }, { passive: false });
 
+  // Fare ile hem kaydırma (scale=1) hem gezdirme (scale>1)
   lbStage.addEventListener("mousedown", (e) => {
-    if (scale <= 1) return;
+    if (e.target.closest(".lb-nav-btn")) return;
     isDragging = true;
-    startX = e.clientX - panX;
-    startY = e.clientY - panY;
+    if (scale === 1) {
+      isSwipingSlide = true;
+      startX = e.clientX;
+      swipeOffsetX = 0;
+    } else {
+      isSwipingSlide = false;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    }
   });
+
   window.addEventListener("mousemove", (e) => {
     if (!isDragging) return;
-    panX = e.clientX - startX;
-    panY = e.clientY - startY;
-    applyTransform();
+    if (isSwipingSlide && scale === 1) {
+      swipeOffsetX = e.clientX - startX;
+      applyTransform(false);
+    } else if (scale > 1) {
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform(false);
+    }
   });
-  window.addEventListener("mouseup", () => { isDragging = false; });
 
+  window.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (isSwipingSlide && scale === 1) {
+      const dx = swipeOffsetX;
+      swipeOffsetX = 0;
+      isSwipingSlide = false;
+      if (dx < -55) nextSlide();
+      else if (dx > 55) prevSlide();
+      else applyTransform(true);
+    }
+  });
+
+  // Dokunmatik ekranda iki parmak zoom + tek parmak sağa/sola kaydırarak ürün değiştirme
   lbStage.addEventListener("touchstart", (e) => {
+    if (e.target.closest(".lb-nav-btn")) return;
     if (e.touches.length === 2) {
+      isDragging = false;
+      isSwipingSlide = false;
+      swipeOffsetX = 0;
       initialPinchDist = Math.hypot(
         e.touches[0].clientX - e.touches[1].clientX,
         e.touches[0].clientY - e.touches[1].clientY
       );
       initialScale = scale;
-    } else if (e.touches.length === 1 && scale > 1) {
+    } else if (e.touches.length === 1) {
       isDragging = true;
-      startX = e.touches[0].clientX - panX;
-      startY = e.touches[0].clientY - panY;
+      if (scale === 1) {
+        isSwipingSlide = true;
+        startX = e.touches[0].clientX;
+        swipeOffsetX = 0;
+      } else {
+        isSwipingSlide = false;
+        startX = e.touches[0].clientX - panX;
+        startY = e.touches[0].clientY - panY;
+      }
     }
   }, { passive: true });
 
@@ -1193,21 +1372,57 @@
       );
       scale = Math.min(5, Math.max(1, initialScale * (dist / initialPinchDist)));
       if (scale === 1) { panX = 0; panY = 0; }
-      applyTransform();
-    } else if (e.touches.length === 1 && isDragging && scale > 1) {
+      applyTransform(false);
+    } else if (e.touches.length === 1 && isDragging) {
       e.preventDefault();
-      panX = e.touches[0].clientX - startX;
-      panY = e.touches[0].clientY - startY;
-      applyTransform();
+      if (isSwipingSlide && scale === 1) {
+        swipeOffsetX = e.touches[0].clientX - startX;
+        applyTransform(false);
+      } else if (scale > 1) {
+        panX = e.touches[0].clientX - startX;
+        panY = e.touches[0].clientY - startY;
+        applyTransform(false);
+      }
     }
   }, { passive: false });
 
   lbStage.addEventListener("touchend", () => {
+    if (isSwipingSlide && scale === 1) {
+      const dx = swipeOffsetX;
+      swipeOffsetX = 0;
+      isSwipingSlide = false;
+      if (dx < -45) nextSlide();
+      else if (dx > 45) prevSlide();
+      else applyTransform(true);
+    }
     isDragging = false;
     initialPinchDist = 0;
   });
 
-  renderCatalog();
+  (async function init() {
+    if (Array.isArray(window.__ROZA_CHUNKS__) && window.__ROZA_CHUNKS__.length > 0) {
+      products = window.__ROZA_CHUNKS__.flat();
+    } else {
+      try {
+        const rawData = document.getElementById("embedded-catalog-data").textContent.trim();
+        if (rawData) {
+          const parsed = JSON.parse(rawData);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (products.length === 0 && !IS_CLIENT_BUILD) {
+      const saved = await loadProductsFromLocalDB();
+      if (Array.isArray(saved) && saved.length > 0) {
+        products = saved;
+      }
+    }
+
+    renderCatalog();
+  })();
 })();
 </script>
 

@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>KOZMETİK ROZA — Dijital Ürün Kataloğu</title>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" defer=""></script>
 <style>
   :root {
     --pink: #EC388B;
@@ -39,434 +40,145 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .brand-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 44px; height: 44px; border-radius: 12px;
     background: rgba(255,255,255,0.18);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 0.5px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 18px;
     border: 1px solid rgba(255,255,255,0.35);
     flex-shrink: 0;
   }
-  .brand h1 {
-    margin: 0;
-    font-size: 20px;
-    letter-spacing: 0.6px;
-    font-weight: 800;
-  }
-  .brand p {
-    margin: 2px 0 0;
-    font-size: 12px;
-    opacity: 0.92;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 9px 13px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    border: none; border-radius: 10px; padding: 9px 13px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
   }
   .btn:active { transform: scale(0.97); }
   .btn-white { background: #fff; color: var(--pink-dark); }
-  .btn-glass {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.35);
-  }
+  .btn-glass { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
   .btn-dark { background: var(--dark); color: #fff; }
   .btn-pink { background: var(--pink); color: #fff; }
-  .btn-emerald { background: #059669; color: #fff; }
+  .btn-green { background: #15803d; color: #fff; }
   .btn-danger { background: #dc2626; color: #fff; }
-  .btn-outline {
-    background: #fff;
-    color: var(--dark);
-    border: 1px solid var(--border);
-  }
-  main {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 16px;
-  }
+  .btn-outline { background: #fff; color: var(--dark); border: 1px solid var(--border); }
+  main { max-width: 1140px; margin: 0 auto; padding: 16px; }
   .toolbar {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: space-between; margin-bottom: 14px;
   }
-  .search-wrap {
-    flex: 1 1 240px;
-    position: relative;
-  }
+  .search-wrap { flex: 1 1 240px; }
   .search-wrap input {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    font-size: 14px;
-    outline: none;
-    background: var(--bg);
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); font-size: 14px; outline: none; background: var(--bg);
   }
-  .search-wrap input:focus {
-    border-color: var(--pink);
-    background: #fff;
-  }
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
+  .search-wrap input:focus { border-color: var(--pink); background: #fff; }
   .grid {
-    min-height: 140px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    min-height: 140px; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
   }
-  @media (min-width: 720px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  }
-  @media (min-width: 1000px) {
-    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-  .grid.single-col {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 560px;
-    margin: 0 auto;
-  }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .grid.single-col { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
   .card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 2px 10px rgba(30, 20, 25, 0.04);
-    position: relative;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 2px 10px rgba(30, 20, 25, 0.04); position: relative;
   }
-  .card:hover {
-    box-shadow: 0 6px 18px rgba(184, 29, 100, 0.08);
+  .card.selected { border: 2px solid #dc2626; background: #fff5f5; }
+  .select-check-wrap {
+    position: absolute; top: 8px; left: 8px; z-index: 6;
+    background: rgba(255,255,255,0.92); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 7px; display: flex; align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12); cursor: pointer;
   }
+  .select-check-wrap input { width: 17px; height: 17px; accent-color: #dc2626; cursor: pointer; margin: 0; }
   .img-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    min-height: 140px;
-    background: #fff;
-    overflow: hidden;
-    cursor: zoom-in;
-    border-bottom: 1px solid var(--border);
+    position: relative; width: 100%; aspect-ratio: 1 / 1; min-height: 140px;
+    background: #fff; overflow: hidden; cursor: zoom-in; border-bottom: 1px solid var(--border);
   }
-  .img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
+  .img-box img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; }
   .card-body {
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    padding: 10px 12px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px; min-height: 44px;
   }
   .prod-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--dark);
-    line-height: 1.35;
-    word-break: break-word;
+    font-size: 13px; font-weight: 700; color: var(--dark);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
   }
-  body:not(.client-mode) .prod-title {
-    cursor: pointer;
-    border-bottom: 1px dashed transparent;
+  .prod-barcode {
+    font-size: 11px; font-weight: 700; color: var(--pink-dark);
+    background: var(--pink-soft); border: 1px solid var(--border);
+    padding: 3px 7px; border-radius: 6px; flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  body:not(.client-mode) .prod-title:hover {
-    color: var(--pink-dark);
-    border-bottom-color: var(--pink);
-  }
+  body:not(.client-mode) .prod-title,
+  body:not(.client-mode) .prod-barcode { cursor: pointer; }
   .empty-state {
-    grid-column: 1 / -1;
-    background: #fff;
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    padding: 44px 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .empty-state strong {
-    display: block;
-    font-size: 16px;
-    color: var(--dark);
-    margin-bottom: 6px;
+    grid-column: 1 / -1; background: #fff; border: 2px dashed var(--border);
+    border-radius: 16px; padding: 44px 20px; text-align: center; color: var(--muted);
   }
   .admin-panel {
-    display: none;
-    background: #fff;
-    border: 2px solid var(--pink);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 16px;
+    display: none; background: #fff; border: 2px solid var(--pink);
+    border-radius: 16px; padding: 16px; margin-bottom: 16px;
     box-shadow: 0 8px 24px rgba(236, 56, 139, 0.1);
   }
   .admin-panel.open { display: block; }
-  .admin-panel h2 {
-    margin: 0 0 6px;
-    font-size: 16px;
-    color: var(--pink-dark);
-  }
-  .export-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .export-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .export-card h3 {
-    margin: 0;
-    font-size: 14px;
-    color: var(--dark);
-  }
-  .export-card p {
-    margin: 0;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .admin-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
+  .admin-panel h2 { margin: 0 0 6px; font-size: 16px; color: var(--pink-dark); }
+  .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .progress-wrap {
-    display: none;
-    margin-top: 12px;
-    background: var(--pink-soft);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    color: var(--pink-dark);
-    font-weight: 600;
+    display: none; margin-top: 12px; background: var(--pink-soft);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    color: var(--pink-dark); font-weight: 600;
   }
   .progress-wrap.active { display: block; }
-  .progress-bar-bg {
-    height: 8px;
-    background: #f5d6e4;
-    border-radius: 99px;
-    overflow: hidden;
-    margin-top: 6px;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--pink);
-    transition: width 0.15s ease;
-  }
-  .file-list-box {
-    display: none;
-    margin-top: 12px;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    border-radius: 12px;
-    padding: 12px;
-  }
-  .file-list-box.active { display: block; }
-  .file-list-box h4 {
-    margin: 0 0 8px;
-    font-size: 13px;
-    color: #065f46;
-  }
-  .file-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .file-chip-btn {
-    background: #fff;
-    border: 1px solid #6ee7b7;
-    color: #065f46;
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .file-chip-btn:hover { background: #d1fae5; }
-  footer {
-    margin-top: 32px;
-    background: var(--dark);
-    color: #f3e8ee;
-    text-align: center;
-    padding: 18px 14px;
-    font-size: 12px;
-  }
+  .progress-bar-bg { height: 8px; background: #f5d6e4; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-bar-fill { height: 100%; width: 0%; background: var(--pink); transition: width 0.15s ease; }
+  .manual-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  footer { margin-top: 32px; background: var(--dark); color: #f3e8ee; text-align: center; padding: 18px 14px; font-size: 12px; }
   .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(16, 10, 14, 0.96);
-    z-index: 100;
-    flex-direction: column;
-    justify-content: space-between;
-    touch-action: none;
+    display: none; position: fixed; inset: 0; background: rgba(16, 10, 14, 0.96);
+    z-index: 100; flex-direction: column; justify-content: space-between; touch-action: none;
   }
   .lightbox.open { display: flex; }
   .lb-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    color: #fff;
-    background: rgba(0,0,0,0.55);
-    z-index: 4;
-    gap: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; color: #fff; background: rgba(0,0,0,0.55); z-index: 2;
   }
-  .lb-title {
-    font-size: 14px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
-  }
+  .lb-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72vw; }
   .lb-stage {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    touch-action: none;
-    overscroll-behavior: contain;
-    user-select: none;
-    -webkit-user-select: none;
-    cursor: grab;
+    flex: 1; position: relative; overflow: hidden; display: grid;
+    place-items: center; touch-action: none; user-select: none;
   }
-  .lb-stage:active { cursor: grabbing; }
   .lb-stage img {
-    max-width: 92vw;
-    max-height: 76vh;
-    object-fit: contain;
-    transform-origin: center center;
-    will-change: transform, opacity;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
+    max-width: 94vw; max-height: 78vh; object-fit: contain;
+    transform-origin: center center; will-change: transform; pointer-events: none;
   }
-  .lb-nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(30, 20, 25, 0.65);
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    z-index: 3;
-    transition: background 0.15s ease, transform 0.12s ease;
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(0,0,0,0.5); color: #fff; font-size: 20px; cursor: pointer;
+    display: grid; place-items: center;
   }
-  .lb-nav-btn:hover { background: var(--pink); }
-  .lb-nav-btn:active { transform: translateY(-50%) scale(0.93); }
-  .lb-prev { left: 12px; }
-  .lb-next { right: 12px; }
-  @media (max-width: 600px) {
-    .lb-nav-btn {
-      width: 38px;
-      height: 38px;
-      font-size: 18px;
-      background: rgba(30, 20, 25, 0.55);
-    }
-    .lb-prev { left: 8px; }
-    .lb-next { right: 8px; }
-  }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
   .lb-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 16px 18px;
-    background: rgba(0,0,0,0.6);
-    color: #fff;
-    z-index: 4;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 10px; padding: 12px 16px 18px; background: rgba(0,0,0,0.6); color: #fff; z-index: 2;
   }
-  .zoom-readout {
-    min-width: 54px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 700;
-  }
+  .zoom-readout { min-width: 54px; text-align: center; font-size: 13px; font-weight: 700; }
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--dark);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 200;
-    max-width: 90vw;
-    text-align: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--dark); color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 200;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  .client-mode .admin-only { display: none !important; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .client-mode .admin-only, .client-mode .select-check-wrap { display: none !important; }
 </style>
 </head>
 <body>
@@ -481,80 +193,59 @@
       </div>
     </div>
     <div class="controls">
-      <button type="button" class="btn btn-white admin-only" id="btnZipUpload">ZIP Yükle</button>
-      <button type="button" class="btn btn-glass admin-only" id="btnMultiPhoto">Fotoğraf Seç</button>
-      <button type="button" class="btn btn-glass admin-only" id="btnFolderUpload">Klasör Seç</button>
-      <button type="button" class="btn btn-dark admin-only" id="btnToggleAdmin">Yönetim</button>
+      <button type="button" class="btn btn-white admin-only" id="btnZipUpload">📦 ZIP Yükle</button>
+      <button type="button" class="btn btn-glass admin-only" id="btnMultiPhoto">🖼️ Fotoğraf Seç</button>
+      <button type="button" class="btn btn-glass admin-only" id="btnFolderUpload">📁 Klasör Seç</button>
+      <button type="button" class="btn btn-dark admin-only" id="btnToggleAdmin">⚙️ Yönetim</button>
     </div>
   </div>
 </header>
 
 <main>
+  <input type="file" id="zipInput" accept=".zip,application/zip" hidden="">
+  <input type="file" id="multiPhotoInput" accept="image/*" multiple="" hidden="">
+  <input type="file" id="folderInput" webkitdirectory="" directory="" multiple="" hidden="">
+
   <section class="admin-panel open admin-only" id="adminPanel">
-    <h2>Katalog Yönetimi ve Kalıcı Müşteri Sürümü İndirme</h2>
+    <h2>Katalog Yönetimi, Barkod Okuma ve GitHub Paketi</h2>
     <p style="margin:0;font-size:13px;color:var(--muted);">
-      Eklediğiniz fotoğrafların dosya adları <strong>hiçbir değişiklik, kesme veya sıra numarası eklenmeden</strong> birebir orijinal haliyle yazılır.
+      Fotoğraflar yüklenirken sağ alt köşedeki barkod otomatik okunup ürün isminin sağına eklenir. Silmek istediğiniz ürünleri kart üzerindeki kutucuktan seçip <strong>Seçilenleri Sil</strong> butonuna basabilirsiniz.
     </p>
-    <div class="export-grid">
-      <div class="export-card">
-        <div>
-          <h3>1. 5 Parçalı HD GitHub Paketi (Sıfır Kayıp)</h3>
-          <p><code>index.html</code> ve 5 adet veri dosyasını (<code>roza-data-1.js</code> ... <code>roza-data-5.js</code>) indirir. 6 dosyanın tamamını GitHub'a yükleyin.</p>
-        </div>
-        <button type="button" class="btn btn-emerald" id="btnExportMultiFile">5 Parçalı HD Paketi İndir (index.html + 5 Dosya)</button>
-      </div>
-      <div class="export-card">
-        <div>
-          <h3>2. Tek Dosyalık Katalog (index.html)</h3>
-          <p>Tüm ürünleri tek bir <code>index.html</code> dosyasında birleştirir (24 MB sınırına göre otomatik optimize eder).</p>
-        </div>
-        <button type="button" class="btn btn-pink" id="btnExportSingleHtml">Tek Dosya İndir (index.html)</button>
-      </div>
-    </div>
-
-    <div class="file-list-box" id="fileListBox">
-      <h4>Oluşturulan Paket Dosyaları (Eksik dosya varsa üzerine tıklayıp indirebilirsiniz):</h4>
-      <div class="file-chips" id="fileChips"></div>
-    </div>
-
     <div class="admin-actions">
-      <button type="button" class="btn btn-danger" id="btnClearAll">Tüm Ürünleri Temizle</button>
+      <button type="button" class="btn btn-green" id="btnExport5Part">⬇️ 5 Parçalı HD Paketi İndir (index.html + 5 Dosya)</button>
+      <button type="button" class="btn btn-pink" id="btnRescanBarcodes">🔍 Barkodları Yeniden Tara</button>
+      <button type="button" class="btn btn-danger" id="btnDeleteSelected">🗑️ Seçilenleri Sil (<span id="selectedCount">0</span>)</button>
+      <button type="button" class="btn btn-outline" id="btnClearSelection">Seçimi İptal Et</button>
+      <button type="button" class="btn btn-outline" id="btnClearAll">Tümünü Temizle</button>
     </div>
     <div class="progress-wrap" id="progressWrap">
-      <div id="progressText">Dosyalar işleniyor...</div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
-      </div>
+      <div id="progressText">Barkod taranıyor (686/686)...</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width: 100%;"></div></div>
     </div>
+    <div class="manual-links" id="manualDownloadLinks"></div>
   </section>
 
   <div class="toolbar">
     <div class="search-wrap">
-      <input type="search" id="searchInput" placeholder="Ürün adı ile ara..." autocomplete="off">
+      <input type="search" id="searchInput" placeholder="Ürün adı veya barkod ile ara..." autocomplete="off">
     </div>
     <button type="button" class="btn btn-outline" id="btnLayoutToggle">Görünüm: 2'li Izgara</button>
-  </div>
-
-  <div class="meta-row">
-    <span>Tam ekran için dokunun • Sağa/sola kaydırarak geçiş yapın</span>
   </div>
 
   <section class="grid" id="catalogGrid"></section>
 </main>
 
-<footer>
-  KOZMETİK ROZA • Dijital Ürün Kataloğu
-</footer>
+<footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
-    <div class="lb-title" id="lbTitle">Ürün</div>
+    <div class="lb-title" id="lbTitle">AMOUR 12Lİ KAVANOZ SÜNGER SETİ</div>
     <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
   </div>
   <div class="lb-stage" id="lbStage">
-    <button type="button" class="lb-nav-btn lb-prev" id="lbPrev" aria-label="Önceki">❮</button>
-    <img id="lbImg" src="" alt="Ürün Görseli">
-    <button type="button" class="lb-nav-btn lb-next" id="lbNext" aria-label="Sonraki">❯</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
+    <img id="lbImg" src="" alt="Ürün" style="transform: translate(0px, 0px) scale(1);">
+    <button type="button" class="lb-nav lb-next" id="lbNext">❯</button>
   </div>
   <div class="lb-bottom">
     <button type="button" class="btn btn-glass" id="zoomOut">−</button>
@@ -564,25 +255,29 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast">Seçili ürünler silindi.</div>
+<script type="application/json" id="embedded-catalog-data">[]</script>
+<div id="external-data-scripts"><script src="./roza-data-1.js"></script>
+<script src="./roza-data-2.js"></script>
+<script src="./roza-data-3.js"></script>
+<script src="./roza-data-4.js"></script>
+<script src="./roza-data-5.js"></script></div>
 
-<input type="file" id="zipInput" accept=".zip,application/zip,application/x-zip-compressed" style="display:none">
-<input type="file" id="multiPhotoInput" accept="image/*" multiple="" style="display:none">
-<input type="file" id="folderInput" webkitdirectory="" directory="" multiple="" style="display:none">
+<script>
+window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || [];
+window.registerRozaChunk = function(arr) {
+  if (Array.isArray(arr)) window.__ROZA_CHUNKS__.push(...arr);
+};
 
-<script id="embedded-catalog-data" type="application/json">[]</script>
-
-<script>window.__ROZA_CHUNKS__ = [];</script><script src="./roza-data-1.js"></script><script src="./roza-data-2.js"></script><script src="./roza-data-3.js"></script><script src="./roza-data-4.js"></script><script src="./roza-data-5.js"></script><script>
-(function () {
+(async function () {
   const IS_CLIENT_BUILD = true;
-  if (IS_CLIENT_BUILD) {
-    document.body.classList.add("client-mode");
-  }
+  if (IS_CLIENT_BUILD) document.body.classList.add("client-mode");
 
   let products = [];
-  let currentFiltered = [];
-  let currentLightboxIndex = 0;
+  let filteredList = [];
+  let currentLbIndex = -1;
   let singleCol = false;
+  const selectedIds = new Set();
 
   const catalogGrid = document.getElementById("catalogGrid");
   const searchInput = document.getElementById("searchInput");
@@ -591,362 +286,385 @@
   const progressWrap = document.getElementById("progressWrap");
   const progressText = document.getElementById("progressText");
   const progressBar = document.getElementById("progressBar");
+  const selectedCountEl = document.getElementById("selectedCount");
+  const manualDownloadLinks = document.getElementById("manualDownloadLinks");
   const toastEl = document.getElementById("toast");
-  const fileListBox = document.getElementById("fileListBox");
-  const fileChips = document.getElementById("fileChips");
-
-  const zipInput = document.getElementById("zipInput");
-  const multiPhotoInput = document.getElementById("multiPhotoInput");
-  const folderInput = document.getElementById("folderInput");
-
-  const DB_NAME = "RozaKatalogDB";
-  const STORE_NAME = "catalogStore";
-
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return reject("IndexedDB desteklenmiyor");
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function saveProductsToLocalDB() {
-    if (IS_CLIENT_BUILD) return;
-    try {
-      const db = await openDB();
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put(products, "savedProducts");
-    } catch (e) {
-      console.warn("Yerel kayıt hatası:", e);
-    }
-  }
-
-  async function loadProductsFromLocalDB() {
-    if (IS_CLIENT_BUILD) return null;
-    try {
-      const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).get("savedProducts");
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (e) {
-      return null;
-    }
-  }
-
-  async function clearLocalDB() {
-    try {
-      const db = await openDB();
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).delete("savedProducts");
-    } catch (e) {}
-  }
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
-    clearTimeout(toastEl._timer);
-    toastEl._timer = setTimeout(() => toastEl.classList.remove("show"), 4200);
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 3200);
   }
 
-  function setProgress(active, text, percent) {
-    if (!active) {
-      progressWrap.classList.remove("active");
-      return;
-    }
+  function setProgress(active, text, pct) {
+    if (!active) { progressWrap.classList.remove("active"); return; }
     adminPanel.classList.add("open");
     progressWrap.classList.add("active");
     if (text) progressText.textContent = text;
-    if (typeof percent === "number") {
-      progressBar.style.width = Math.min(100, Math.max(0, percent)) + "%";
-    }
+    if (typeof pct === "number") progressBar.style.width = Math.min(100, Math.max(0, pct)) + "%";
   }
 
-  function decodeZipFileName(nameBytes, isUtf8) {
-    if (isUtf8) {
-      return new TextDecoder("utf-8").decode(nameBytes);
-    }
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open("RozaCatalogDB_v13", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("store");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function saveToDB() {
+    if (IS_CLIENT_BUILD) return;
     try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(nameBytes);
-    } catch (e) {
-      const cp857Map = {
-        0x80: "Ç", 0x81: "ü", 0x82: "é", 0x83: "â", 0x84: "ä", 0x85: "à", 0x86: "å", 0x87: "ç",
-        0x88: "ê", 0x89: "ë", 0x8A: "è", 0x8B: "ï", 0x8C: "î", 0x8D: "ı", 0x8E: "Ä", 0x8F: "Å",
-        0x90: "É", 0x91: "æ", 0x92: "Æ", 0x93: "ô", 0x94: "ö", 0x95: "ò", 0x96: "û", 0x97: "ù",
-        0x98: "İ", 0x99: "Ö", 0x9A: "Ü", 0x9B: "ø", 0x9C: "£", 0x9D: "Ø", 0x9E: "Ş", 0x9F: "ş",
-        0xA0: "á", 0xA1: "í", 0xA2: "ó", 0xA3: "ú", 0xA4: "ñ", 0xA5: "Ñ", 0xA6: "Ğ", 0xA7: "ğ",
-        0xD0: "Ğ", 0xDD: "İ", 0xDE: "Ş", 0xF0: "ğ", 0xFD: "ı", 0xFE: "ş"
-      };
-      let out = "";
-      for (let i = 0; i < nameBytes.length; i++) {
-        const b = nameBytes[i];
-        out += cp857Map[b] || String.fromCharCode(b);
-      }
-      return out.normalize("NFC");
-    }
+      const db = await openDB();
+      const tx = db.transaction("store", "readwrite");
+      tx.objectStore("store").put(products, "products");
+    } catch (e) {}
+  }
+  async function loadFromDB() {
+    try {
+      const db = await openDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction("store", "readonly");
+        const req = tx.objectStore("store").get("products");
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    } catch (e) { return []; }
   }
 
-  function isValidImageFileName(path) {
-    if (!path) return false;
-    const normalized = path.replace(/\\/g, "/");
-    const lower = normalized.toLowerCase();
-    if (
-      lower.includes("__macosx/") ||
-      lower.endsWith(".ds_store") ||
-      lower.endsWith("thumbs.db")
-    ) {
-      return false;
-    }
-    const baseName = normalized.split("/").pop();
-    if (!baseName || baseName.startsWith(".")) return false;
-    return /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(baseName);
-  }
-
-  function getExactFileName(rawPath) {
-    const normalized = rawPath.replace(/\\/g, "/").normalize("NFC");
-    const baseName = normalized.split("/").pop();
-    const lastDotIndex = baseName.lastIndexOf(".");
-    if (lastDotIndex > 0) {
-      return baseName.slice(0, lastDotIndex);
-    }
-    return baseName;
-  }
-
-  function encodeHighQualityWebP(source, maxDim = 1100, quality = 0.86) {
+  let zxingReader = null;
+  async function detectBarcodeFromDataUrl(dataUrl) {
     return new Promise((resolve) => {
-      const isBlob = source instanceof Blob;
-      const url = isBlob ? URL.createObjectURL(source) : source;
+      const img = new Image();
+      img.onload = async () => {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        const cw = Math.round(w * 0.55);
+        const ch = Math.round(h * 0.45);
+        const sx = w - cw;
+        const sy = h - ch;
+        canvas.width = cw * 2;
+        canvas.height = ch * 2;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, sx, sy, cw, ch, 0, 0, canvas.width, canvas.height);
+
+        const tryRead = async (targetCanvas, targetImg) => {
+          if ("BarcodeDetector" in window) {
+            try {
+              const bd = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39"] });
+              const found = await bd.detect(targetCanvas);
+              if (found && found.length > 0 && found.rawValue) return found.rawValue.trim();
+            } catch (e) {}
+          }
+          if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
+            try {
+              if (!zxingReader) zxingReader = new window.ZXing.BrowserMultiFormatReader();
+              const res = await zxingReader.decodeFromImageUrl(targetImg);
+              if (res && res.getText()) return res.getText().trim();
+            } catch (e) {}
+          }
+          return "";
+        };
+
+        let code = await tryRead(canvas, canvas.toDataURL("image/png"));
+        if (!code) code = await tryRead(img, dataUrl);
+        resolve(code);
+      };
+      img.onerror = () => resolve("");
+      img.src = dataUrl;
+    });
+  }
+
+  const cp857Map = {
+    0x80:'Ç',0x81:'ü',0x82:'é',0x83:'â',0x84:'ä',0x85:'à',0x86:'å',0x87:'ç',
+    0x88:'ê',0x89:'ë',0x8A:'è',0x8B:'ï',0x8C:'î',0x8D:'ı',0x8E:'Ä',0x8F:'Å',
+    0x90:'É',0x91:'æ',0x92:'Æ',0x93:'ô',0x94:'ö',0x95:'ò',0x96:'û',0x97:'ù',
+    0x98:'İ',0x99:'Ö',0x9A:'Ü',0x9E:'Ş',0x9F:'ş',0xA0:'á',0xA1:'í',0xA2:'ó',
+    0xA3:'ú',0xA4:'ñ',0xA5:'Ñ',0xA6:'Ğ',0xA7:'ğ'
+  };
+  function decodeZipName(bytes, flags) {
+    if (flags & 0x0800) return new TextDecoder("utf-8").decode(bytes);
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (e) {}
+    let out = "";
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      out += b < 128 ? String.fromCharCode(b) : (cp857Map[b] || String.fromCharCode(b));
+    }
+    return out;
+  }
+
+  function isValidImg(path) {
+    if (!path) return false;
+    const norm = path.replace(/\\/g, "/");
+    const low = norm.toLowerCase();
+    if (low.includes("__macosx/") || low.endsWith(".ds_store") || low.endsWith("thumbs.db")) return false;
+    const base = norm.split("/").pop();
+    if (!base || base.startsWith(".")) return false;
+    return /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(base);
+  }
+
+  function getExactTitle(rawPath) {
+    const base = rawPath.replace(/\\/g, "/").split("/").pop();
+    return base.replace(/\.[^/.]+$/, "");
+  }
+
+  function optimizeBlob(blob) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => {
-        if (isBlob) URL.revokeObjectURL(url);
+        URL.revokeObjectURL(url);
+        const MAX = 1100;
         let w = img.naturalWidth || img.width;
         let h = img.naturalHeight || img.height;
-
-        if (w > h && w > maxDim) {
-          h = Math.round((h * maxDim) / w);
-          w = maxDim;
-        } else if (h >= w && h > maxDim) {
-          w = Math.round((w * maxDim) / h);
-          h = maxDim;
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
+        if (w > h && w > MAX) { h = Math.round((h * MAX) / w); w = MAX; }
+        else if (h >= w && h > MAX) { w = Math.round((w * MAX) / h); h = MAX; }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-
-        let dataUrl = canvas.toDataURL("image/webp", quality);
-        if (!dataUrl.startsWith("data:image/webp")) {
-          dataUrl = canvas.toDataURL("image/jpeg", quality);
-        }
-        resolve(dataUrl);
+        resolve(c.toDataURL("image/webp", 0.85));
       };
-      img.onerror = () => {
-        if (isBlob) URL.revokeObjectURL(url);
-        if (isBlob) {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => resolve(null);
-          reader.readAsDataURL(source);
-        } else {
-          resolve(source);
-        }
-      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
       img.src = url;
     });
   }
 
-  async function extractZipNative(arrayBuffer) {
-    const bytes = new Uint8Array(arrayBuffer);
-    const view = new DataView(arrayBuffer);
-
-    let eocdOffset = -1;
-    const minSearch = Math.max(0, bytes.length - 65557);
-    for (let i = bytes.length - 22; i >= minSearch; i--) {
-      if (view.getUint32(i, true) === 0x06054b50) {
-        eocdOffset = i;
-        break;
-      }
+  async function extractZipNative(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
     }
-    if (eocdOffset === -1) {
-      throw new Error("Geçersiz ZIP arşivi (EOCD imzası bulunamadı).");
-    }
-
-    const totalEntries = view.getUint16(eocdOffset + 10, true);
-    let cdOffset = view.getUint32(eocdOffset + 16, true);
-    const extracted = [];
-
-    for (let i = 0; i < totalEntries; i++) {
-      if (cdOffset + 46 > bytes.length || view.getUint32(cdOffset, true) !== 0x02014b50) {
-        break;
-      }
-
-      const flags = view.getUint16(cdOffset + 8, true);
-      const method = view.getUint16(cdOffset + 10, true);
-      const compSize = view.getUint32(cdOffset + 20, true);
-      const nameLen = view.getUint16(cdOffset + 28, true);
-      const extraLen = view.getUint16(cdOffset + 30, true);
-      const commentLen = view.getUint16(cdOffset + 32, true);
-      const localHeaderOffset = view.getUint32(cdOffset + 42, true);
-
-      const nameBytes = bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen);
-      const fileName = decodeZipFileName(nameBytes, Boolean(flags & 0x0800));
-
-      cdOffset += 46 + nameLen + extraLen + commentLen;
-
-      if (fileName.endsWith("/") || !isValidImageFileName(fileName)) continue;
-
-      if (localHeaderOffset + 30 > bytes.length || view.getUint32(localHeaderOffset, true) !== 0x04034b50) {
-        continue;
-      }
-      const localNameLen = view.getUint16(localHeaderOffset + 26, true);
-      const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
-      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
-      const compData = bytes.subarray(dataStart, dataStart + compSize);
-
-      if (method === 0) {
-        extracted.push({ path: fileName, blob: new Blob([compData]) });
-      } else if (method === 8) {
-        if (typeof DecompressionStream === "undefined") {
-          throw new Error("Tarayıcınız yerleşik ZIP açmayı desteklemiyor. Lütfen güncel Chrome, Edge veya Safari kullanın.");
-        }
+    if (eocd === -1) throw new Error("ZIP okunamadı.");
+    const total = view.getUint16(eocd + 10, true);
+    let cd = view.getUint32(eocd + 16, true);
+    const list = [];
+    for (let i = 0; i < total; i++) {
+      if (cd + 46 > bytes.length || view.getUint32(cd, true) !== 0x02014b50) break;
+      const flags = view.getUint16(cd + 8, true);
+      const method = view.getUint16(cd + 10, true);
+      const compSize = view.getUint32(cd + 20, true);
+      const nLen = view.getUint16(cd + 28, true);
+      const eLen = view.getUint16(cd + 30, true);
+      const cLen = view.getUint16(cd + 32, true);
+      const locOff = view.getUint32(cd + 42, true);
+      const name = decodeZipName(bytes.subarray(cd + 46, cd + 46 + nLen), flags);
+      cd += 46 + nLen + eLen + cLen;
+      if (name.endsWith("/") || !isValidImg(name)) continue;
+      if (locOff + 30 > bytes.length) continue;
+      const ln = view.getUint16(locOff + 26, true);
+      const le = view.getUint16(locOff + 28, true);
+      const comp = bytes.subarray(locOff + 30 + ln + le, locOff + 30 + ln + le + compSize);
+      if (method === 0) list.push({ path: name, blob: new Blob([comp]) });
+      else if (method === 8 && typeof DecompressionStream !== "undefined") {
         const ds = new DecompressionStream("deflate-raw");
-        const writer = ds.writable.getWriter();
-        writer.write(compData);
-        writer.close();
-        const decompressedBuffer = await new Response(ds.readable).arrayBuffer();
-        extracted.push({ path: fileName, blob: new Blob([decompressedBuffer]) });
+        const w = ds.writable.getWriter();
+        w.write(comp); w.close();
+        list.push({ path: name, blob: new Blob([await new Response(ds.readable).arrayBuffer()]) });
       }
     }
-    return extracted;
+    return list;
   }
 
-  async function handleZipFile(file) {
-    if (!file) return;
-
-    try {
-      setProgress(true, "ZIP dosyası okunuyor...", 10);
-      const arrayBuffer = await file.arrayBuffer();
-      setProgress(true, "Arşiv içindeki resimler ayıklanıyor...", 25);
-
-      const imageItems = await extractZipNative(arrayBuffer);
-      imageItems.sort((a, b) => a.path.localeCompare(b.path, "tr", { numeric: true }));
-
-      if (imageItems.length === 0) {
-        setProgress(false);
-        showToast("ZIP içinde uygun resim dosyası (JPG, PNG, WEBP) bulunamadı.");
-        return;
-      }
-
-      for (let i = 0; i < imageItems.length; i++) {
-        const item = imageItems[i];
-        const pct = 30 + Math.round(((i + 1) / imageItems.length) * 70);
-        const exactName = getExactFileName(item.path);
-        setProgress(true, `Yükleniyor (${i + 1}/${imageItems.length}): ${exactName}`, pct);
-
-        const dataUrl = await encodeHighQualityWebP(item.blob, 1100, 0.86);
-        if (dataUrl) {
-          products.push({
-            id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-            title: exactName,
-            src: dataUrl
-          });
-        }
-      }
-
-      await saveProductsToLocalDB();
-      setProgress(false);
-      renderCatalog();
-      showToast("ZIP içindeki ürünler orijinal isimleriyle eklendi!");
-    } catch (err) {
-      console.error("ZIP hatası:", err);
-      setProgress(false);
-      showToast("ZIP açılamadı: " + (err.message || "Dosya bozuk olabilir."));
-    }
-  }
-
-  async function handleImageFileList(fileList) {
-    const validFiles = Array.from(fileList || []).filter((f) =>
-      isValidImageFileName(f.webkitRelativePath || f.name)
-    );
-    if (validFiles.length === 0) {
-      showToast("Seçilen dosyalar arasında geçerli resim bulunamadı.");
-      return;
-    }
-
-    validFiles.sort((a, b) =>
-      (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, "tr", {
-        numeric: true
-      })
-    );
-
-    for (let i = 0; i < validFiles.length; i++) {
-      const f = validFiles[i];
-      const pct = Math.round(((i + 1) / validFiles.length) * 100);
-      const exactName = getExactFileName(f.webkitRelativePath || f.name);
-      setProgress(true, `Yükleniyor (${i + 1}/${validFiles.length}): ${exactName}`, pct);
-
-      const dataUrl = await encodeHighQualityWebP(f, 1100, 0.86);
-      if (dataUrl) {
+  async function processItems(items) {
+    items.sort((a, b) => a.path.localeCompare(b.path, "tr", { numeric: true }));
+    for (let i = 0; i < items.length; i++) {
+      const pct = Math.round(((i + 1) / items.length) * 100);
+      const title = getExactTitle(items[i].path);
+      setProgress(true, `İşleniyor ve barkod taranıyor (${i + 1}/${items.length}): ${title}`, pct);
+      const src = await optimizeBlob(items[i].blob);
+      if (src) {
+        const barcode = await detectBarcodeFromDataUrl(src);
         products.push({
           id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          title: exactName,
-          src: dataUrl
+          title,
+          barcode,
+          src
         });
       }
     }
-
-    await saveProductsToLocalDB();
     setProgress(false);
+    await saveToDB();
     renderCatalog();
-    showToast("Fotoğraflar orijinal isimleriyle eklendi!");
+    showToast(`${items.length} ürün eklendi.`);
   }
+
+  document.getElementById("btnZipUpload").onclick = () => document.getElementById("zipInput").click();
+  document.getElementById("zipInput").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setProgress(true, "ZIP arşivi açılıyor...", 5);
+    try {
+      const buf = await file.arrayBuffer();
+      const extracted = await extractZipNative(buf);
+      if (!extracted.length) { setProgress(false); showToast("ZIP içinde resim bulunamadı."); return; }
+      await processItems(extracted);
+    } catch (err) {
+      setProgress(false);
+      showToast("ZIP hatası: " + err.message);
+    }
+    e.target.value = "";
+  };
+
+  const handleFiles = async (fileList) => {
+    const valid = Array.from(fileList || []).filter(f => isValidImg(f.webkitRelativePath || f.name));
+    if (!valid.length) { showToast("Geçerli resim seçilmedi."); return; }
+    await processItems(valid.map(f => ({ path: f.webkitRelativePath || f.name, blob: f })));
+  };
+  document.getElementById("btnMultiPhoto").onclick = () => document.getElementById("multiPhotoInput").click();
+  document.getElementById("multiPhotoInput").onchange = (e) => { handleFiles(e.target.files); e.target.value = ""; };
+  document.getElementById("btnFolderUpload").onclick = () => document.getElementById("folderInput").click();
+  document.getElementById("folderInput").onchange = (e) => { handleFiles(e.target.files); e.target.value = ""; };
+
+  document.getElementById("btnToggleAdmin").onclick = () => adminPanel.classList.toggle("open");
+
+  document.getElementById("btnRescanBarcodes").onclick = async () => {
+    if (!products.length) return;
+    let foundCount = 0;
+    for (let i = 0; i < products.length; i++) {
+      setProgress(true, `Barkod taranıyor (${i + 1}/${products.length})...`, Math.round(((i + 1) / products.length) * 100));
+      if (!products[i].barcode) {
+        const b = await detectBarcodeFromDataUrl(products[i].src);
+        if (b) { products[i].barcode = b; foundCount++; }
+      }
+    }
+    setProgress(false);
+    await saveToDB();
+    renderCatalog();
+    showToast(`${foundCount} yeni barkod tespit edildi.`);
+  };
+
+  function updateSelectionUI() {
+    selectedCountEl.textContent = selectedIds.size;
+  }
+
+  document.getElementById("btnDeleteSelected").onclick = async () => {
+    if (!selectedIds.size) { showToast("Silmek için ürün üzerindeki kutucukları işaretleyin."); return; }
+    if (!confirm(`Seçili ${selectedIds.size} ürünü silmek istediğinize emin misiniz?`)) return;
+    products = products.filter(p => !selectedIds.has(p.id));
+    selectedIds.clear();
+    updateSelectionUI();
+    await saveToDB();
+    renderCatalog();
+    showToast("Seçili ürünler silindi.");
+  };
+
+  document.getElementById("btnClearSelection").onclick = () => {
+    selectedIds.clear();
+    updateSelectionUI();
+    renderCatalog();
+  };
+
+  document.getElementById("btnClearAll").onclick = async () => {
+    if (!products.length) return;
+    if (!confirm("Tüm ürünleri silmek istediğinize emin misiniz?")) return;
+    products = [];
+    selectedIds.clear();
+    updateSelectionUI();
+    await saveToDB();
+    renderCatalog();
+  };
+
+  function triggerDownload(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
+
+  document.getElementById("btnExport5Part").onclick = () => {
+    if (!products.length) { showToast("Önce ürün ekleyin."); return; }
+    const CHUNKS = 5;
+    const size = Math.ceil(products.length / CHUNKS);
+    const files = [];
+    manualDownloadLinks.innerHTML = "";
+
+    for (let i = 0; i < CHUNKS; i++) {
+      const slice = products.slice(i * size, (i + 1) * size);
+      const fname = `roza-data-${i + 1}.js`;
+      const jsContent = `window.registerRozaChunk(${JSON.stringify(slice)});`;
+      files.push({ name: fname, content: jsContent, type: "application/javascript;charset=utf-8" });
+    }
+
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector("#lightbox")?.classList.remove("open");
+    const grid = clone.querySelector("#catalogGrid");
+    if (grid) grid.innerHTML = "";
+    const extDiv = clone.querySelector("#external-data-scripts");
+    if (extDiv) {
+      extDiv.innerHTML = files.map(f => `<script src="./${f.name}"><\/script>`).join("\n");
+    }
+    let html = "<!DOCTYPE html>\n" + clone.outerHTML;
+    html = html.replace("const IS_CLIENT_BUILD = false;", "const IS_CLIENT_BUILD = true;");
+    files.unshift({ name: "index.html", content: html, type: "text/html;charset=utf-8" });
+
+    files.forEach((f, idx) => {
+      setTimeout(() => triggerDownload(f.name, f.content, f.type), idx * 450);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-outline";
+      btn.textContent = "⬇️ " + f.name;
+      btn.onclick = () => triggerDownload(f.name, f.content, f.type);
+      manualDownloadLinks.appendChild(btn);
+    });
+    showToast("6 dosya (index.html + 5 parça) indiriliyor...");
+  };
 
   function renderCatalog() {
     const q = (searchInput.value || "").trim().toLocaleLowerCase("tr");
-    currentFiltered = q
-      ? products.filter((p) => p.title.toLocaleLowerCase("tr").includes(q))
-      : products.slice();
+    filteredList = q
+      ? products.filter(p =>
+          (p.title || "").toLocaleLowerCase("tr").includes(q) ||
+          (p.barcode || "").toLocaleLowerCase("tr").includes(q)
+        )
+      : products;
 
     catalogGrid.innerHTML = "";
-    if (currentFiltered.length === 0) {
+    if (!filteredList.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.innerHTML =
-        products.length === 0
-          ? "<strong>Henüz ürün eklenmedi</strong>Üst menüdeki <b>ZIP Yükle</b> veya <b>Fotoğraf Seç</b> butonlarını kullanarak kataloğunuzu oluşturun."
-          : "<strong>Sonuç bulunamadı</strong>Arama kriterinize uygun ürün yok.";
+      empty.textContent = products.length ? "Aramayla eşleşen ürün bulunamadı." : "Henüz ürün eklenmedi. Üst menüden ZIP veya fotoğraf yükleyin.";
       catalogGrid.appendChild(empty);
       return;
     }
 
     const frag = document.createDocumentFragment();
-    currentFiltered.forEach((item, index) => {
+    filteredList.forEach((item, idx) => {
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "card" + (selectedIds.has(item.id) ? " selected" : "");
+
+      if (!IS_CLIENT_BUILD) {
+        const chkWrap = document.createElement("label");
+        chkWrap.className = "select-check-wrap admin-only";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = selectedIds.has(item.id);
+        chk.onchange = () => {
+          if (chk.checked) selectedIds.add(item.id);
+          else selectedIds.delete(item.id);
+          card.classList.toggle("selected", chk.checked);
+          updateSelectionUI();
+        };
+        chkWrap.appendChild(chk);
+        card.appendChild(chkWrap);
+      }
 
       const imgBox = document.createElement("div");
       imgBox.className = "img-box";
-      imgBox.addEventListener("click", () => openLightboxAt(index));
-
+      imgBox.onclick = () => openLightbox(idx);
       const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.title;
-      img.loading = "lazy";
+      img.src = item.src; img.alt = item.title; img.loading = "lazy";
       imgBox.appendChild(img);
 
       const body = document.createElement("div");
@@ -955,476 +673,134 @@
       const titleEl = document.createElement("div");
       titleEl.className = "prod-title";
       titleEl.textContent = item.title;
-      titleEl.title = IS_CLIENT_BUILD ? item.title : "Adını düzenlemek için tıklayın";
-
+      titleEl.title = item.title;
       if (!IS_CLIENT_BUILD) {
-        titleEl.addEventListener("click", async () => {
-          const nextTitle = prompt("Yeni ürün adını girin:", item.title);
-          if (nextTitle !== null && nextTitle.trim() !== "") {
-            item.title = nextTitle.trim();
-            await saveProductsToLocalDB();
+        titleEl.onclick = async () => {
+          const val = prompt("Ürün adını düzenleyin:", item.title);
+          if (val !== null && val.trim()) {
+            item.title = val.trim();
+            await saveToDB();
             renderCatalog();
-            showToast("Ürün adı güncellendi.");
           }
-        });
+        };
+      }
+      body.appendChild(titleEl);
+
+      if (item.barcode || !IS_CLIENT_BUILD) {
+        const bEl = document.createElement("div");
+        bEl.className = "prod-barcode";
+        bEl.textContent = item.barcode || "+ Barkod";
+        if (!IS_CLIENT_BUILD) {
+          bEl.onclick = async () => {
+            const val = prompt("Barkod numarasını girin:", item.barcode || "");
+            if (val !== null) {
+              item.barcode = val.trim();
+              await saveToDB();
+              renderCatalog();
+            }
+          };
+        }
+        body.appendChild(bEl);
       }
 
-      body.appendChild(titleEl);
       card.appendChild(imgBox);
       card.appendChild(body);
       frag.appendChild(card);
     });
-
     catalogGrid.appendChild(frag);
   }
 
-  function buildHtmlBlob(productArray) {
-    const docClone = document.documentElement.cloneNode(true);
-    const dataScript = docClone.querySelector("#embedded-catalog-data");
-    if (dataScript) {
-      dataScript.textContent = JSON.stringify(productArray);
-    }
-
-    const lb = docClone.querySelector("#lightbox");
-    if (lb) lb.classList.remove("open");
-    const grid = docClone.querySelector("#catalogGrid");
-    if (grid) grid.innerHTML = "";
-
-    let htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
-    htmlString = htmlString.replace(
-      "const IS_CLIENT_BUILD = false;",
-      "const IS_CLIENT_BUILD = true;"
-    );
-
-    return new Blob([htmlString], { type: "text/html;charset=utf-8" });
-  }
-
-  async function exportMultiFileGithubPackage() {
-    if (products.length === 0) {
-      showToast("Dışa aktarmak için önce en az 1 ürün eklemelisiniz.");
-      return;
-    }
-
-    const NUM_FILES = 5;
-    const chunks = Array.from({ length: NUM_FILES }, () => []);
-    const perFileCount = Math.ceil(products.length / NUM_FILES);
-
-    for (let i = 0; i < NUM_FILES; i++) {
-      const start = i * perFileCount;
-      const end = start + perFileCount;
-      chunks[i] = products.slice(start, end);
-    }
-
-    const docClone = document.documentElement.cloneNode(true);
-    const dataScript = docClone.querySelector("#embedded-catalog-data");
-    if (dataScript) dataScript.textContent = "[]";
-
-    const lb = docClone.querySelector("#lightbox");
-    if (lb) lb.classList.remove("open");
-    const grid = docClone.querySelector("#catalogGrid");
-    if (grid) grid.innerHTML = "";
-    const box = docClone.querySelector("#fileListBox");
-    if (box) box.classList.remove("active");
-
-    const body = docClone.querySelector("body");
-    const mainScript = body.querySelector("script:not([type])");
-
-    const loaderScript = document.createElement("script");
-    loaderScript.textContent = "window.__ROZA_CHUNKS__ = [];";
-    body.insertBefore(loaderScript, mainScript);
-
-    for (let i = 1; i <= NUM_FILES; i++) {
-      const s = document.createElement("script");
-      s.src = `./roza-data-${i}.js`;
-      body.insertBefore(s, mainScript);
-    }
-
-    let htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
-    htmlString = htmlString.replace(
-      "const IS_CLIENT_BUILD = false;",
-      "const IS_CLIENT_BUILD = true;"
-    );
-
-    const filesToDownload = [
-      {
-        name: "index.html",
-        blob: new Blob([htmlString], { type: "text/html;charset=utf-8" })
-      }
-    ];
-
-    for (let i = 0; i < NUM_FILES; i++) {
-      const jsContent = `window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || []; window.__ROZA_CHUNKS__.push(${JSON.stringify(chunks[i])});`;
-      filesToDownload.push({
-        name: `roza-data-${i + 1}.js`,
-        blob: new Blob([jsContent], { type: "application/javascript;charset=utf-8" })
-      });
-    }
-
-    const triggerDownload = (fileObj) => {
-      const url = URL.createObjectURL(fileObj.blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileObj.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    };
-
-    fileChips.innerHTML = "";
-    filesToDownload.forEach((fObj) => {
-      const sizeMB = (fObj.blob.size / (1024 * 1024)).toFixed(2);
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "file-chip-btn";
-      chip.textContent = `⬇️ ${fObj.name} (${sizeMB} MB)`;
-      chip.addEventListener("click", () => triggerDownload(fObj));
-      fileChips.appendChild(chip);
-    });
-    fileListBox.classList.add("active");
-
-    for (let i = 0; i < filesToDownload.length; i++) {
-      setProgress(true, `Dosya indiriliyor (${i + 1}/${filesToDownload.length}): ${filesToDownload[i].name}`, Math.round(((i + 1) / filesToDownload.length) * 100));
-      triggerDownload(filesToDownload[i]);
-      await new Promise((r) => setTimeout(r, 500));
-    }
-
-    setProgress(false);
-    showToast("index.html + 5 adet veri dosyası (toplam 6 dosya) indirildi!");
-  }
-
-  async function exportSingleHtml() {
-    if (products.length === 0) {
-      showToast("Dışa aktarmak için önce en az 1 ürün eklemelisiniz.");
-      return;
-    }
-
-    const MAX_GITHUB_BYTES = 23.5 * 1024 * 1024;
-    let workingProducts = products.map((p) => ({ ...p }));
-    let blob = buildHtmlBlob(workingProducts);
-
-    if (blob.size > MAX_GITHUB_BYTES) {
-      const targetPerItemKB = (22 * 1024) / workingProducts.length;
-      let optimalDim = targetPerItemKB > 90 ? 950 : targetPerItemKB > 55 ? 800 : targetPerItemKB > 35 ? 680 : 560;
-      let optimalQ = targetPerItemKB > 90 ? 0.80 : targetPerItemKB > 55 ? 0.74 : targetPerItemKB > 35 ? 0.68 : 0.60;
-
-      for (let i = 0; i < workingProducts.length; i++) {
-        const pct = Math.round(((i + 1) / workingProducts.length) * 100);
-        setProgress(
-          true,
-          `WebP HD optimize ediliyor (${i + 1}/${workingProducts.length})...`,
-          pct
-        );
-        workingProducts[i].src = await encodeHighQualityWebP(workingProducts[i].src, optimalDim, optimalQ);
-      }
-      blob = buildHtmlBlob(workingProducts);
-    }
-
-    setProgress(false);
-    const sizeMB = (blob.size / (1024 * 1024)).toFixed(1);
-
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(`Tek dosya katalog (index.html — ${sizeMB} MB) indirildi!`);
-  }
-
-  document.getElementById("btnZipUpload").addEventListener("click", () => {
-    zipInput.value = "";
-    zipInput.click();
-  });
-  zipInput.addEventListener("change", (e) => {
-    if (e.target.files && e.target.files[0]) {
-      handleZipFile(e.target.files[0]);
-    }
-  });
-
-  document.getElementById("btnMultiPhoto").addEventListener("click", () => {
-    multiPhotoInput.value = "";
-    multiPhotoInput.click();
-  });
-  multiPhotoInput.addEventListener("change", (e) => handleImageFileList(e.target.files));
-
-  document.getElementById("btnFolderUpload").addEventListener("click", () => {
-    folderInput.value = "";
-    folderInput.click();
-  });
-  folderInput.addEventListener("change", (e) => handleImageFileList(e.target.files));
-
-  document.getElementById("btnToggleAdmin").addEventListener("click", () => {
-    adminPanel.classList.toggle("open");
-  });
-
-  document.getElementById("btnExportMultiFile").addEventListener("click", exportMultiFileGithubPackage);
-  document.getElementById("btnExportSingleHtml").addEventListener("click", exportSingleHtml);
-
-  document.getElementById("btnClearAll").addEventListener("click", async () => {
-    if (products.length === 0) return;
-    if (confirm("Listedeki tüm ürünleri silmek istediğinize emin misiniz?")) {
-      products = [];
-      await clearLocalDB();
-      fileListBox.classList.remove("active");
-      renderCatalog();
-      showToast("Tüm ürünler temizlendi.");
-    }
-  });
-
-  searchInput.addEventListener("input", renderCatalog);
-
-  btnLayoutToggle.addEventListener("click", () => {
+  searchInput.oninput = renderCatalog;
+  btnLayoutToggle.onclick = () => {
     singleCol = !singleCol;
     catalogGrid.classList.toggle("single-col", singleCol);
     btnLayoutToggle.textContent = singleCol ? "Görünüm: Tekli Büyük" : "Görünüm: 2'li Izgara";
-  });
+  };
 
-  // Lightbox + Sağa/Sola Kaydırma (Swipe) + Zoom
   const lightbox = document.getElementById("lightbox");
   const lbTitle = document.getElementById("lbTitle");
   const lbImg = document.getElementById("lbImg");
   const lbStage = document.getElementById("lbStage");
-  const lbPrev = document.getElementById("lbPrev");
-  const lbNext = document.getElementById("lbNext");
   const zoomReadout = document.getElementById("zoomReadout");
+  let scale = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0, swipeStartX = 0, pinchDist = 0, initScale = 1;
 
-  let scale = 1, panX = 0, panY = 0;
-  let isDragging = false, startX = 0, startY = 0;
-  let swipeOffsetX = 0;
-  let isSwipingSlide = false;
-  let initialPinchDist = 0, initialScale = 1;
-
-  function applyTransform(withTransition = false) {
-    lbImg.style.transition = withTransition ? "transform 0.22s ease, opacity 0.22s ease" : "none";
-    const totalX = scale === 1 ? swipeOffsetX : panX;
-    lbImg.style.transform = `translate(${totalX}px, ${panY}px) scale(${scale})`;
+  function applyTransform() {
+    lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
     zoomReadout.textContent = scale.toFixed(1) + "x";
   }
+  function resetZoom() { scale = 1; panX = 0; panY = 0; applyTransform(); }
 
-  function resetZoom() {
-    scale = 1;
-    panX = 0;
-    panY = 0;
-    swipeOffsetX = 0;
-    isSwipingSlide = false;
-    applyTransform(false);
-  }
-
-  function showSlideAt(index, direction = 0) {
-    if (currentFiltered.length === 0) return;
-    currentLightboxIndex = (index + currentFiltered.length) % currentFiltered.length;
-    const item = currentFiltered[currentLightboxIndex];
-
-    lbTitle.textContent = item.title;
+  function showSlide(index) {
+    if (!filteredList.length) return;
+    currentLbIndex = (index + filteredList.length) % filteredList.length;
+    const item = filteredList[currentLbIndex];
+    lbTitle.textContent = item.barcode ? `${item.title}  •  ${item.barcode}` : item.title;
+    lbImg.src = item.src;
     resetZoom();
-
-    if (direction !== 0) {
-      lbImg.style.transition = "none";
-      lbImg.style.opacity = "0.25";
-      lbImg.style.transform = `translate(${direction * 65}px, 0px) scale(1)`;
-      lbImg.src = item.src;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          lbImg.style.transition = "transform 0.22s ease, opacity 0.22s ease";
-          lbImg.style.opacity = "1";
-          lbImg.style.transform = "translate(0px, 0px) scale(1)";
-        });
-      });
-    } else {
-      lbImg.style.opacity = "1";
-      lbImg.src = item.src;
-    }
-
-    const showNav = currentFiltered.length > 1;
-    lbPrev.style.display = showNav ? "grid" : "none";
-    lbNext.style.display = showNav ? "grid" : "none";
   }
+  function openLightbox(idx) { showSlide(idx); lightbox.classList.add("open"); }
+  function closeLightbox() { lightbox.classList.remove("open"); lbImg.src = ""; }
 
-  function openLightboxAt(index) {
-    showSlideAt(index, 0);
-    lightbox.classList.add("open");
-  }
+  document.getElementById("lbClose").onclick = closeLightbox;
+  document.getElementById("lbPrev").onclick = (e) => { e.stopPropagation(); showSlide(currentLbIndex - 1); };
+  document.getElementById("lbNext").onclick = (e) => { e.stopPropagation(); showSlide(currentLbIndex + 1); };
+  document.getElementById("zoomIn").onclick = () => { scale = Math.min(5, scale + 0.5); applyTransform(); };
+  document.getElementById("zoomOut").onclick = () => { scale = Math.max(1, scale - 0.5); if (scale === 1) { panX = 0; panY = 0; } applyTransform(); };
+  document.getElementById("zoomReset").onclick = resetZoom;
 
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    lbImg.src = "";
-  }
-
-  function nextSlide() {
-    if (currentFiltered.length <= 1) return;
-    showSlideAt(currentLightboxIndex + 1, 1);
-  }
-
-  function prevSlide() {
-    if (currentFiltered.length <= 1) return;
-    showSlideAt(currentLightboxIndex - 1, -1);
-  }
-
-  lbPrev.addEventListener("click", (e) => { e.stopPropagation(); prevSlide(); });
-  lbNext.addEventListener("click", (e) => { e.stopPropagation(); nextSlide(); });
-
-  document.getElementById("lbClose").addEventListener("click", closeLightbox);
-  document.getElementById("zoomIn").addEventListener("click", () => {
-    scale = Math.min(5, scale + 0.5);
-    applyTransform(true);
-  });
-  document.getElementById("zoomOut").addEventListener("click", () => {
-    scale = Math.max(1, scale - 0.5);
-    if (scale === 1) { panX = 0; panY = 0; }
-    applyTransform(true);
-  });
-  document.getElementById("zoomReset").addEventListener("click", () => {
-    resetZoom();
-    applyTransform(true);
-  });
-
-  // Klavye ok tuşları ve ESC desteği
-  window.addEventListener("keydown", (e) => {
+  window.onkeydown = (e) => {
     if (!lightbox.classList.contains("open")) return;
-    if (e.key === "ArrowRight") nextSlide();
-    else if (e.key === "ArrowLeft") prevSlide();
+    if (e.key === "ArrowRight") showSlide(currentLbIndex + 1);
+    else if (e.key === "ArrowLeft") showSlide(currentLbIndex - 1);
     else if (e.key === "Escape") closeLightbox();
-  });
+  };
 
-  lbStage.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.3 : -0.3;
-    scale = Math.min(5, Math.max(1, scale + delta));
-    if (scale === 1) { panX = 0; panY = 0; }
-    applyTransform(false);
-  }, { passive: false });
-
-  // Fare ile hem kaydırma (scale=1) hem gezdirme (scale>1)
-  lbStage.addEventListener("mousedown", (e) => {
-    if (e.target.closest(".lb-nav-btn")) return;
-    isDragging = true;
-    if (scale === 1) {
-      isSwipingSlide = true;
-      startX = e.clientX;
-      swipeOffsetX = 0;
-    } else {
-      isSwipingSlide = false;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-    }
-  });
-
-  window.addEventListener("mousemove", (e) => {
-    if (!isDragging) return;
-    if (isSwipingSlide && scale === 1) {
-      swipeOffsetX = e.clientX - startX;
-      applyTransform(false);
-    } else if (scale > 1) {
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      applyTransform(false);
-    }
-  });
-
-  window.addEventListener("mouseup", () => {
-    if (!isDragging) return;
-    isDragging = false;
-    if (isSwipingSlide && scale === 1) {
-      const dx = swipeOffsetX;
-      swipeOffsetX = 0;
-      isSwipingSlide = false;
-      if (dx < -55) nextSlide();
-      else if (dx > 55) prevSlide();
-      else applyTransform(true);
-    }
-  });
-
-  // Dokunmatik ekranda iki parmak zoom + tek parmak sağa/sola kaydırarak ürün değiştirme
   lbStage.addEventListener("touchstart", (e) => {
-    if (e.target.closest(".lb-nav-btn")) return;
     if (e.touches.length === 2) {
-      isDragging = false;
-      isSwipingSlide = false;
-      swipeOffsetX = 0;
-      initialPinchDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      initialScale = scale;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      initScale = scale;
     } else if (e.touches.length === 1) {
-      isDragging = true;
-      if (scale === 1) {
-        isSwipingSlide = true;
-        startX = e.touches[0].clientX;
-        swipeOffsetX = 0;
-      } else {
-        isSwipingSlide = false;
-        startX = e.touches[0].clientX - panX;
-        startY = e.touches[0].clientY - panY;
-      }
+      swipeStartX = e.touches[0].clientX;
+      if (scale > 1) { dragging = true; sx = e.touches[0].clientX - panX; sy = e.touches[0].clientY - panY; }
     }
   }, { passive: true });
 
   lbStage.addEventListener("touchmove", (e) => {
-    if (e.touches.length === 2 && initialPinchDist > 0) {
+    if (e.touches.length === 2 && pinchDist > 0) {
       e.preventDefault();
-      const dist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      scale = Math.min(5, Math.max(1, initialScale * (dist / initialPinchDist)));
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      scale = Math.min(5, Math.max(1, initScale * (d / pinchDist)));
       if (scale === 1) { panX = 0; panY = 0; }
-      applyTransform(false);
-    } else if (e.touches.length === 1 && isDragging) {
+      applyTransform();
+    } else if (e.touches.length === 1 && dragging && scale > 1) {
       e.preventDefault();
-      if (isSwipingSlide && scale === 1) {
-        swipeOffsetX = e.touches[0].clientX - startX;
-        applyTransform(false);
-      } else if (scale > 1) {
-        panX = e.touches[0].clientX - startX;
-        panY = e.touches[0].clientY - startY;
-        applyTransform(false);
-      }
+      panX = e.touches[0].clientX - sx;
+      panY = e.touches[0].clientY - sy;
+      applyTransform();
     }
   }, { passive: false });
 
-  lbStage.addEventListener("touchend", () => {
-    if (isSwipingSlide && scale === 1) {
-      const dx = swipeOffsetX;
-      swipeOffsetX = 0;
-      isSwipingSlide = false;
-      if (dx < -45) nextSlide();
-      else if (dx > 45) prevSlide();
-      else applyTransform(true);
+  lbStage.addEventListener("touchend", (e) => {
+    if (scale === 1 && !dragging && e.changedTouches.length === 1) {
+      const diff = e.changedTouches[0].clientX - swipeStartX;
+      if (Math.abs(diff) > 45) showSlide(diff < 0 ? currentLbIndex + 1 : currentLbIndex - 1);
     }
-    isDragging = false;
-    initialPinchDist = 0;
+    dragging = false; pinchDist = 0;
   });
 
-  (async function init() {
-    if (Array.isArray(window.__ROZA_CHUNKS__) && window.__ROZA_CHUNKS__.length > 0) {
-      products = window.__ROZA_CHUNKS__.flat();
-    } else {
-      try {
-        const rawData = document.getElementById("embedded-catalog-data").textContent.trim();
-        if (rawData) {
-          const parsed = JSON.parse(rawData);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            products = parsed;
-          }
-        }
-      } catch (e) {}
+  if (window.__ROZA_CHUNKS__.length > 0) {
+    products = window.__ROZA_CHUNKS__;
+  } else {
+    try {
+      const emb = JSON.parse(document.getElementById("embedded-catalog-data").textContent || "[]");
+      if (emb.length) products = emb;
+    } catch (e) {}
+    if (!products.length && !IS_CLIENT_BUILD) {
+      products = await loadFromDB();
     }
-
-    if (products.length === 0 && !IS_CLIENT_BUILD) {
-      const saved = await loadProductsFromLocalDB();
-      if (Array.isArray(saved) && saved.length > 0) {
-        products = saved;
-      }
-    }
-
-    renderCatalog();
-  })();
+  }
+  renderCatalog();
 })();
 </script>
-
 
 </body></html>

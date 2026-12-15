@@ -194,7 +194,10 @@
       </div>
     </div>
     <div class="controls">
-      <button type="button" class="btn btn-white admin-only" id="btnZipUpload">📦 ZIP Yükle</button>
+      <label class="btn btn-white admin-only" id="btnZipUpload" style="position:relative;overflow:hidden;cursor:pointer;">
+        📦 ZIP Yükle
+        <input type="file" id="zipInput" accept=".zip,application/zip,application/x-zip-compressed" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+      </label>
       <button type="button" class="btn btn-glass admin-only" id="btnMultiPhoto">🖼️ Fotoğraf Seç</button>
       <button type="button" class="btn btn-glass admin-only" id="btnFolderUpload">📁 Klasör Seç</button>
       <button type="button" class="btn btn-dark admin-only" id="btnToggleAdmin">⚙️ Yönetim</button>
@@ -203,7 +206,6 @@
 </header>
 
 <main>
-  <input type="file" id="zipInput" accept=".zip,application/zip" hidden="">
   <input type="file" id="multiPhotoInput" accept="image/*" multiple="" hidden="">
   <input type="file" id="folderInput" webkitdirectory="" directory="" multiple="" hidden="">
 
@@ -216,7 +218,7 @@
       <button type="button" class="btn btn-blue" id="btnExportSingle">📱 Tek Dosya İndir (Tablet / Çevrimdışı)</button>
       <button type="button" class="btn btn-green" id="btnExport5Part">⬇️ 5 Parçalı HD Paketi İndir (GitHub)</button>
       <button type="button" class="btn btn-pink" id="btnRescanBarcodes">🔍 Barkodları Yeniden Tara</button>
-      <button type="button" class="btn btn-danger" id="btnDeleteSelected">🗑️ Seçilenleri Sil (<span id="selectedCount">0</span>)</button>
+      <button type="button" class="btn btn-danger" id="btnDeleteSelected">🗑️ Seçilenleri Sil (<span id="selectedCount">2</span>)</button>
       <button type="button" class="btn btn-outline" id="btnClearSelection">Seçimi İptal Et</button>
       <button type="button" class="btn btn-outline" id="btnClearAll">Tümünü Temizle</button>
     </div>
@@ -338,50 +340,113 @@ window.registerRozaChunk = function(arr) {
   }
 
   let zxingReader = null;
+
+  // Barkodu yalnızca fotoğrafın sağ-alt köşesinde aramak yerine
+  // tüm fotoğrafı ve farklı bölgeleri, iyileştirilmiş görüntülerle dener.
   async function detectBarcodeFromDataUrl(dataUrl) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = async () => {
-        const w = img.naturalWidth || img.width;
-        const h = img.naturalHeight || img.height;
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
+    const img = new Image();
+    try {
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    } catch (e) { return ""; }
 
-        const cw = Math.round(w * 0.55);
-        const ch = Math.round(h * 0.45);
-        const sx = w - cw;
-        const sy = h - ch;
-        canvas.width = cw * 2;
-        canvas.height = ch * 2;
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, sx, sy, cw, ch, 0, 0, canvas.width, canvas.height);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    if (!w || !h) return "";
 
-        const tryRead = async (targetCanvas, targetImg) => {
-          if ("BarcodeDetector" in window) {
-            try {
-              const bd = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39"] });
-              const found = await bd.detect(targetCanvas);
-              if (found && found.length > 0 && found.rawValue) return found.rawValue.trim();
-            } catch (e) {}
+    const regions = [
+      [0, 0, w, h],                         // tüm fotoğraf
+      [0, h * 0.50, w, h * 0.50],          // alt yarı
+      [0, 0, w, h * 0.50],                 // üst yarı
+      [0, 0, w * 0.50, h],                 // sol yarı
+      [w * 0.50, 0, w * 0.50, h],          // sağ yarı
+      [w * 0.15, h * 0.15, w * 0.70, h * 0.70]
+    ];
+
+    const makeCanvas = (region, rotation = 0, enhance = false) => {
+      let [sx, sy, sw, sh] = region.map(Math.round);
+      sw = Math.max(1, Math.min(sw, w - sx));
+      sh = Math.max(1, Math.min(sh, h - sy));
+      const scale = Math.min(3, Math.max(1, 1400 / Math.max(sw, sh)));
+      const rw = Math.max(1, Math.round(sw * scale));
+      const rh = Math.max(1, Math.round(sh * scale));
+      const rotated = rotation % 180 !== 0;
+      const c = document.createElement("canvas");
+      c.width = rotated ? rh : rw;
+      c.height = rotated ? rw : rh;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.save();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(rotation * Math.PI / 180);
+      ctx.drawImage(img, sx, sy, sw, sh, -rw / 2, -rh / 2, rw, rh);
+      ctx.restore();
+
+      if (enhance) {
+        try {
+          const imageData = ctx.getImageData(0, 0, c.width, c.height);
+          const d = imageData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            const contrast = Math.max(0, Math.min(255, (gray - 128) * 1.65 + 128));
+            d[i] = d[i + 1] = d[i + 2] = contrast;
           }
-          if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
-            try {
-              if (!zxingReader) zxingReader = new window.ZXing.BrowserMultiFormatReader();
-              const res = await zxingReader.decodeFromImageUrl(targetImg);
-              if (res && res.getText()) return res.getText().trim();
-            } catch (e) {}
-          }
-          return "";
-        };
+          ctx.putImageData(imageData, 0, 0);
+        } catch (e) {}
+      }
+      return c;
+    };
 
-        let code = await tryRead(canvas, canvas.toDataURL("image/png"));
-        if (!code) code = await tryRead(img, dataUrl);
-        resolve(code);
-      };
-      img.onerror = () => resolve("");
-      img.src = dataUrl;
-    });
+    const tryDecode = async (canvas) => {
+      if ("BarcodeDetector" in window) {
+        try {
+          const detector = new BarcodeDetector({
+            formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf", "codabar"]
+          });
+          const found = await detector.detect(canvas);
+          if (found && found.length) {
+            const value = found.find(x => x.rawValue)?.rawValue;
+            if (value) return value.trim();
+          }
+        } catch (e) {}
+      }
+
+      if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
+        try {
+          if (!zxingReader) {
+            const hints = new Map();
+            const formats = window.ZXing.BarcodeFormat;
+            if (formats && window.ZXing.DecodeHintType) {
+              hints.set(window.ZXing.DecodeHintType.POSSIBLE_FORMATS, [
+                formats.EAN_13, formats.EAN_8, formats.UPC_A, formats.UPC_E,
+                formats.CODE_128, formats.CODE_39, formats.ITF, formats.CODABAR
+              ].filter(Boolean));
+              hints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
+            }
+            zxingReader = new window.ZXing.BrowserMultiFormatReader(hints, 500);
+          }
+          const result = await zxingReader.decodeFromImageUrl(canvas.toDataURL("image/png"));
+          if (result && result.getText()) return result.getText().trim();
+        } catch (e) {}
+      }
+      return "";
+    };
+
+    // Önce tüm görüntü, sonra farklı alanlar; en son 90 derece döndürülmüş
+    // ve kontrastı artırılmış sürümler denenir.
+    for (const region of regions) {
+      for (const rotation of [0, 90, 270]) {
+        for (const enhance of [false, true]) {
+          const code = await tryDecode(makeCanvas(region, rotation, enhance));
+          if (code) return code;
+        }
+      }
+    }
+    return "";
   }
 
   const cp857Map = {
@@ -502,8 +567,10 @@ window.registerRozaChunk = function(arr) {
     showToast(`${items.length} ürün eklendi.`);
   }
 
-  document.getElementById("btnZipUpload").onclick = () => document.getElementById("zipInput").click();
-  document.getElementById("zipInput").onchange = async (e) => {
+  // ZIP seçimi doğrudan görünür etiketin içindeki dosya alanıyla yapılır.
+  // Böylece Android Chrome'da gizli input.click() çağrısına ihtiyaç kalmaz.
+  const zipInput = document.getElementById("zipInput");
+  zipInput.onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     setProgress(true, "ZIP arşivi açılıyor...", 5);

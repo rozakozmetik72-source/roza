@@ -189,6 +189,60 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .client-mode .admin-only, .client-mode .select-check-wrap { display: none !important; }
 
+ 
+  [hidden]{display:none!important}
+  .client-only{display:none!important}
+  .client-mode .client-only{display:flex!important}
+  .client-mode .request-panel.client-only:not([hidden]){display:block!important}
+  .client-mode .client-only[hidden]{display:none!important}
+  .request-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .request-header .total-products{padding:8px 10px}
+  .request-header .btn{font-size:14px}
+  .request-active{background:#fce5ef;color:#9b1853}
+  .request-select{position:absolute;left:8px;top:8px;z-index:7;border:1px solid #e0c6d4;background:white;color:#b81d64;padding:8px 12px;border-radius:9px;font-weight:700;box-shadow:0 2px 7px #0002;cursor:pointer}
+  .request-select input{appearance:auto;display:block;width:18px;height:18px;margin:0;accent-color:#b81d64;cursor:pointer}
+  .request-select{padding:6px;min-width:30px;min-height:30px;display:grid;place-items:center}
+  @media(pointer:coarse){.request-select{min-width:40px;min-height:40px}.request-select input{width:22px;height:22px}}
+  .request-chosen{outline:2px solid #b81d64;outline-offset:-2px}
+  .request-panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px}
+  .request-top,.request-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .request-top h2{margin:0;font-size:21px;color:var(--pink-dark)}
+  .request-panel label{font-size:13px;font-weight:600}
+  #reqName{display:block;width:100%;max-width:480px;padding:11px;border:1px solid var(--border);border-radius:9px;margin:5px 0 16px;font-size:16px}
+  .request-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid var(--border);padding:12px 0}
+  .request-row img{width:90px;height:90px;object-fit:contain;border:1px solid var(--border);border-radius:8px}
+  .request-info{min-width:0;overflow-wrap:anywhere}
+  .request-info small{display:block;color:var(--pink-dark);margin-top:4px}
+  .request-qty{display:flex;gap:5px;align-items:end}
+  .request-qty label{font-size:11px;color:var(--muted)}
+  .request-qty input{display:block;width:75px;padding:8px 3px;text-align:center;border:1px solid var(--border);border-radius:8px;font-size:16px}
+  .request-qty input::-webkit-inner-spin-button{appearance:none}
+  .request-actions{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+  .request-actions button:disabled{opacity:.5;cursor:default}
+  .request-empty{padding:24px;text-align:center;color:var(--muted)}
+  #reqPdfStatus,#reqStorageNote{font-size:13px;color:var(--muted)}
+  @media(max-width:600px){header{padding:10px 12px}.request-header{width:100%;gap:5px;justify-content:space-between}.request-header .total-products,.request-header .btn{font-size:11px;padding:7px 6px}.request-header .total-products strong{font-size:12px}.request-row{grid-template-columns:70px minmax(0,1fr) auto;gap:8px}.request-row img{width:70px;height:70px;grid-row:span 2}.request-qty{grid-column:2}.request-remove{grid-column:3;grid-row:2}.request-info{grid-column:2 / 4}.request-actions{justify-content:flex-start}.request-panel{padding:12px}.request-select{padding:6px 9px;font-size:12px}}
+  .lb-top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lb-title{min-width:0;flex:1}
+  .lb-request-pick{align-items:center;gap:5px;background:#fff;color:#b81d64;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+  .lb-request-pick input{width:20px;height:20px;accent-color:#b81d64;margin:0;cursor:pointer}
+ 
+  /* Small visual checkbox; retain a larger invisible touch target. */
+  .request-select{padding:2px;min-width:0;min-height:0;width:19px;height:19px;left:6px;top:6px;border-radius:4px;box-shadow:0 1px 3px #0002}
+  .request-select input{width:12px;height:12px}
+  .request-select::after{content:"";position:absolute;inset:-7px;cursor:pointer}
+  @media (pointer:coarse){.request-select::after{inset:-11px}}
+  .request-contacts{margin-top:14px;padding:14px;border:1px solid #c6e3d1;border-radius:12px;background:#f2faf5}
+  .request-contacts h2{color:#166534;font-size:17px}
+  .request-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+  .request-contact{background:#fff;color:#166534;padding:12px 10px;text-align:left;border:1px solid #a9d7b8;border-radius:10px;cursor:pointer}
+  .request-contact strong,.request-contact small{display:block}
+  .request-contact strong{font-size:14px;overflow-wrap:anywhere}
+  .request-contact small{margin-top:4px;font-size:12px;font-variant-numeric:tabular-nums}
+  .request-contacts p{font-size:12px;color:var(--muted);margin:10px 0 0}
+  @media(max-width:360px){.request-contact-grid{grid-template-columns:1fr}}
+  .request-share-file-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .request-contact:disabled,.request-share-file-actions button:disabled{opacity:.5;cursor:default}
 </style>
 <!-- Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
@@ -296,6 +350,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p>Dijital Ürün Kataloğu</p>
       </div>
     </div>
+    <div class="request-header client-only">
+      <div class="total-products">Toplam Ürün: <strong id="reqTotal">0</strong></div>
+      <button type="button" class="btn btn-white" id="reqListButton">Seçtiklerim (<span id="reqSelected">0</span>)</button>
+      <div class="total-products">Toplam Paket: <strong id="reqUnits">0</strong></div>
+    </div>
     <div class="controls">
       <label class="btn btn-white admin-only" id="btnZipUpload" style="position:relative;overflow:hidden;cursor:pointer;">
         📦 ZIP Yükle
@@ -317,20 +376,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <input type="file" id="multiPhotoInput" accept="image/*" multiple="" hidden="">
   <input type="file" id="folderInput" webkitdirectory="" directory="" multiple="" hidden="">
 
-  <section class="admin-panel admin-only open" id="adminPanel">
+  <section class="admin-panel open admin-only" id="adminPanel">
     <h2>Katalog Yönetimi, Tablet Tek Dosya ve GitHub Paketi</h2>
     <p id="importHelp" style="margin:8px 0;color:var(--pink-dark);font-size:13px;font-weight:600" hidden="">İlk kullanım: Eski katalog HTML dosyanızı veya güncel tablet yedeğinizi “Eski Katalogdan Ürünleri Aktar” ile seçin.</p>
-    <p id="portableNotice" role="status" style="margin:8px 0;color:#a24d00;font-weight:700;font-size:13px" hidden="">Değişiklikler var. Kapatmadan önce “Yönetim Dosyasını Kalıcı Kaydet” butonuna basın.</p>
+    <p id="portableNotice" role="status" hidden="" style="margin:8px 0;color:#a24d00;font-weight:700;font-size:13px">Değişiklikler var. Kapatmadan önce “Yönetim Dosyasını Kalıcı Kaydet” butonuna basın.</p>
     <p style="margin:0;font-size:13px;color:var(--muted);">
-      Tablette internet olmadan açmak için <strong>📱 Tek Dosya İndir (Tablet / Çevrimdışı)</strong> butonunu; GitHub için hızlı açılan, tam kaliteli <strong>⬇️ Hızlı GitHub Paketi (ZIP)</strong> kullanabilirsiniz.
+      Tablette internet olmadan açmak için <strong>Tek Dosya İndir</strong>; müşteri kataloğunu güncellemek için <strong>GitHub’a Güncelle ve Yayınla</strong> kullanabilirsiniz.
     </p>
     <div class="admin-actions">
       <button type="button" class="btn btn-white" id="btnImportBackup" style="border:1px solid var(--pink)">📥 Eski Katalogdan Ürünleri Aktar</button>
       <input type="file" id="backupInput" accept=".html,.htm,text/html" hidden="">
       <button type="button" class="btn btn-blue" id="btnSavePortable">💾 Yönetim Dosyasını Kalıcı Kaydet</button>
       <button type="button" class="btn btn-blue" id="btnExportSingle">📱 Tek Dosya İndir (Tablet / Çevrimdışı)</button>
-      <button type="button" class="btn btn-green" id="btnExportFast">⬇️ Hızlı GitHub Paketi (ZIP)</button>
-      <button type="button" class="btn btn-outline" id="btnExport5Part">5 Parçalı Eski Paket</button>
+      <button type="button" class="btn btn-green" id="btnExportFast" hidden="">⬇️ Hızlı GitHub Paketi (ZIP)</button>
+      <button type="button" class="btn btn-outline" id="btnExport5Part" hidden="">5 Parçalı Eski Paket</button>
       <button type="button" class="btn btn-pink" id="btnRescanBarcodes">🔍 Barkodları Yeniden Tara</button>
       <button type="button" class="btn btn-outline" id="btnClearAll">Tümünü Temizle</button>
     </div>
@@ -351,7 +410,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="manual-links" id="manualDownloadLinks"></div>
   </section>
 
-  <div class="toolbar">
+  <div class="toolbar" id="catalogToolbar">
     <div class="search-wrap">
       <input type="search" id="searchInput" placeholder="Ürün adı veya barkod ile ara..." autocomplete="off">
     </div>
@@ -359,6 +418,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 
   <section class="grid" id="catalogGrid"></section>
+  <section class="request-panel client-only" id="requestPanel" hidden="">
+    <div class="request-top"><h2>Seçtiklerim</h2><button class="btn btn-outline" type="button" id="reqBack">← Kataloğa Dön</button></div>
+    <p id="requestSummary" role="status"></p>
+    <label>Firma / müşteri adı (isteğe bağlı)<input id="reqName" maxlength="120" placeholder="Firma veya adınız"></label>
+    <div id="requestRows"></div>
+    <div class="request-actions">
+      <button class="btn btn-blue" type="button" id="reqPdf">PDF İndir</button>
+      <button class="btn btn-green" type="button" id="reqShare">WhatsApp'ta Paylaş</button>
+      <button class="btn btn-outline" type="button" id="reqClear">Listeyi Temizle</button>
+    </div>
+    <div id="reqContacts" class="request-contacts" hidden="">
+      <div class="request-top"><h2>WhatsApp yetkilisini seçin</h2><button type="button" class="btn btn-outline" id="reqContactsClose">Kapat</button></div>
+      <div id="reqShareFileActions" class="request-share-file-actions">
+        <button type="button" class="btn btn-green" id="reqNativeShare" hidden="">Fotoğraflı PDF'yi Paylaş</button>
+        <button type="button" class="btn btn-blue" id="reqDownloadShare">PDF'yi İndir</button>
+      </div>
+      <p id="reqShareHelp"></p>
+      <div class="request-contact-grid">
+        <button type="button" class="request-contact" data-phone="905375079753"><strong>ERMAN KULCÜR</strong><small>0537 507 97 53</small></button>
+        <button type="button" class="request-contact" data-phone="905455758203"><strong>MAHMUT YILMAZ</strong><small>0545 575 82 03</small></button>
+        <button type="button" class="request-contact" data-phone="905467744672"><strong>SELMAN KORKMAZ</strong><small>0546 774 46 72</small></button>
+        <button type="button" class="request-contact" data-phone="905467744572"><strong>SERKAN ARUTİ</strong><small>0546 774 45 72</small></button>
+      </div>
+      <p>Yukarıdaki yetkililerden birini seçtiğinizde sohbet açılır. İndirdiğiniz PDF'yi ataç simgesiyle belge olarak ekleyin.</p>
+    </div>
+    <p id="reqPdfStatus" role="status"></p><p id="reqStorageNote" hidden="">Tarayıcı kaydı kullanılamıyor; sayfayı kapatmadan listenizi indirin.</p>
+  </section>
 </main>
 
 <footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
@@ -366,7 +452,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
     <div class="lb-title" id="lbTitle">Ürün</div>
-    <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
+    <div class="lb-top-actions">
+      <label class="lb-request-pick client-only" id="lbRequestPick"><input type="checkbox" id="lbRequestCheck" aria-label="Görüntülenen ürünü seç"> <span>Seç</span></label>
+      <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
+    </div>
   </div>
   <div class="lb-stage" id="lbStage">
     <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
@@ -381,7 +470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </div>
 
-<div class="toast" id="toast">789 ürün aktarıldı. Kalıcı dosyanızı kaydedin.</div>
+<div class="toast" id="toast"></div>
 
 <script>
 window.__ROZA_CHUNKS__ = window.__ROZA_CHUNKS__ || [];
@@ -395,7 +484,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v28_snapshot_1797423881677_01m0np";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v36_transfer_20261216";
   let portableDirty = false;
   let githubPublishing = false;
   if (IS_CLIENT_BUILD) document.body.classList.add("client-mode");
@@ -923,7 +1012,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v28_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v36_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -933,7 +1022,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v28-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v36-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1276,6 +1365,7 @@ window.registerRozaChunk = function(arr) {
   };
 
   function renderCatalog() {
+    refreshRequest();
     updateSelectionUI();
     const q = (searchInput.value || "").trim().toLocaleLowerCase("tr");
     filteredList = q
@@ -1361,6 +1451,13 @@ window.registerRozaChunk = function(arr) {
         body.appendChild(bEl);
       }
 
+      if(IS_CLIENT_BUILD){
+        const pickWrap=document.createElement("label");pickWrap.className="request-select";
+        const pick=document.createElement("input");pick.type="checkbox";
+        pick.setAttribute("aria-label",item.title+" seç");setRequestButton(pick,card,item);
+        pick.onchange=()=>toggleRequestItem(item,pick,card);
+        pickWrap.appendChild(pick);card.appendChild(pickWrap);
+      }
       card.appendChild(imgBox);
       card.appendChild(body);
       frag.appendChild(card);
@@ -1394,12 +1491,22 @@ window.registerRozaChunk = function(arr) {
     const item = filteredList[currentLbIndex];
     lbTitle.textContent = item.barcode ? `${item.title}  •  ${item.barcode}` : item.title;
     lbImg.src = item.src;
+    if(IS_CLIENT_BUILD)document.getElementById("lbRequestCheck").checked=requestItems.has(String(item.id));
     resetZoom();
   }
   function openLightbox(idx) { showSlide(idx); lightbox.classList.add("open"); }
   function closeLightbox() { lightbox.classList.remove("open"); lbImg.src = ""; }
 
   document.getElementById("lbClose").onclick = closeLightbox;
+  document.getElementById("lbRequestCheck").onchange=()=>{
+    if(!IS_CLIENT_BUILD||!filteredList[currentLbIndex])return;
+    const item=filteredList[currentLbIndex], id=String(item.id);
+    if(document.getElementById("lbRequestCheck").checked){if(!requestItems.has(id))requestItems.set(id,1);}
+    else requestItems.delete(id);
+    saveRequest();refreshRequest();
+    const card=catalogGrid.children[currentLbIndex], pick=card?.querySelector(".request-select input");
+    if(pick)setRequestButton(pick,card,item);
+  };
   document.getElementById("lbPrev").onclick = (e) => { e.stopPropagation(); showSlide(currentLbIndex - 1); };
   document.getElementById("lbNext").onclick = (e) => { e.stopPropagation(); showSlide(currentLbIndex + 1); };
   document.getElementById("zoomIn").onclick = () => { scale = Math.min(5, scale + 0.5); applyTransform(); };
@@ -1446,6 +1553,207 @@ window.registerRozaChunk = function(arr) {
     dragging = false; pinchDist = 0;
   });
 
+  // Customer-only request list: stable product IDs, independent from admin selection.
+  const requestKey="roza.request.list.v1";
+  const requestItems=new Map();
+  let requestOpen=false, requestName="", requestScroll=0, pdfWorking=false;
+  let shareFile=null, requestRevision=0, sharedFileRevision=-1;
+  function syncShareState(){
+    const ready=!!shareFile&&sharedFileRevision===requestRevision&&!pdfWorking;
+    let canShare=false;try{canShare=ready&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[shareFile]});}catch(e){}
+    reqEl("reqNativeShare").hidden=!canShare;reqEl("reqNativeShare").disabled=!ready;
+    reqEl("reqDownloadShare").disabled=!ready;
+    reqEl("reqContacts").querySelectorAll("[data-phone]").forEach(b=>b.disabled=!ready);
+    reqEl("reqShareHelp").textContent=ready?(canShare?"PDF hazır. Fotoğraflı PDF'yi Paylaş ile WhatsApp ve alıcı seçin. Belirli bir yetkili için PDF'yi indirip sohbetine ekleyebilirsiniz.":"PDF hazır. PDF'yi İndir'e basın, ardından yetkiliyi seçip belgeyi WhatsApp'ta ekleyin."):(pdfWorking?"Fotoğraflı PDF hazırlanıyor…":"Liste değişti. Güncel PDF için yeniden WhatsApp'ta Paylaş'a basın.");
+  }
+  const reqEl=id=>document.getElementById(id);
+  const reqCount=()=>[...requestItems.values()].reduce((a,b)=>a+b,0);
+  const reqQty=n=>Math.min(999999,Math.max(1,Math.floor(Number(n)||1)));
+  function loadRequest(){
+    if(!IS_CLIENT_BUILD)return;
+    try{
+      const data=JSON.parse(localStorage.getItem(requestKey)||"{}");
+      requestName=typeof data.name==="string"?data.name.slice(0,120):"";
+      if(Array.isArray(data.items)) for(const pair of data.items) if(Array.isArray(pair)&&pair.length===2)requestItems.set(String(pair[0]),reqQty(pair[1]));
+    }catch(e){}
+    const valid=new Set(products.map(p=>String(p.id)));
+    for(const id of requestItems.keys())if(!valid.has(id))requestItems.delete(id);
+    saveRequest();
+  }
+  function saveRequest(){
+    if(!IS_CLIENT_BUILD)return;
+    requestRevision++;shareFile=null;sharedFileRevision=-1;
+    syncShareState();
+    try{localStorage.setItem(requestKey,JSON.stringify({name:requestName,items:[...requestItems]}));}
+    catch(e){reqEl("reqStorageNote").hidden=false;}
+  }
+  function refreshRequest(){
+    if(!IS_CLIENT_BUILD)return;
+    reqEl("reqTotal").textContent=products.length;
+    reqEl("reqSelected").textContent=requestItems.size;
+    reqEl("reqUnits").textContent=reqCount();
+    reqEl("requestSummary").textContent=requestItems.size+" ürün çeşidi · "+reqCount()+" paket";
+    for(const id of ["reqPdf","reqShare","reqClear"])reqEl(id).disabled=!requestItems.size||pdfWorking;
+    reqEl("reqListButton").classList.toggle("request-active",requestOpen);
+    if(!requestItems.size)reqEl("reqContacts").hidden=true;
+    syncShareState();
+  }
+  function toggleRequestItem(item,button,card){
+    const id=String(item.id);
+    if(requestItems.has(id))requestItems.delete(id);else requestItems.set(id,1);
+    saveRequest();refreshRequest();setRequestButton(button,card,item);
+  }
+  function setRequestButton(button,card,item){
+    const checked=requestItems.has(String(item.id));
+    button.checked=checked;
+    card.classList.toggle("request-chosen",checked);
+  }
+  function requestRows(){return products.filter(p=>requestItems.has(String(p.id))).map(p=>({...p,qty:requestItems.get(String(p.id))}));}
+  function renderRequest(){
+    const list=reqEl("requestRows");list.replaceChildren();
+    const rows=requestRows();
+    if(!rows.length){const msg=document.createElement("p");msg.className="request-empty";msg.textContent="Henüz ürün seçmediniz.";list.append(msg);}
+    for(const item of rows){
+      const row=document.createElement("article");row.className="request-row";
+      const img=document.createElement("img");img.src=item.src;img.alt=item.title;img.loading="lazy";
+      const info=document.createElement("div");info.className="request-info";
+      const title=document.createElement("strong");title.textContent=item.title;
+      const code=document.createElement("small");code.textContent=item.barcode||"Barkod yok";info.append(title,code);
+      const controls=document.createElement("div");controls.className="request-qty";
+      const lbl=document.createElement("label");lbl.textContent="Paket";
+      const input=document.createElement("input");input.type="number";input.min="1";input.max="999999";input.step="1";input.inputMode="numeric";input.value=item.qty;input.setAttribute("aria-label",item.title+" paket");lbl.append(input);
+      const change=n=>{const q=reqQty(n);requestItems.set(String(item.id),q);input.value=q;saveRequest();refreshRequest();};
+      input.addEventListener("change",()=>change(input.value));
+      input.addEventListener("input",()=>{if(input.value!==""&&Number(input.value)>=1){requestItems.set(String(item.id),reqQty(input.value));saveRequest();refreshRequest();}});
+      const minus=document.createElement("button");minus.type="button";minus.className="btn btn-outline";minus.textContent="−";minus.setAttribute("aria-label","Paket azalt");minus.onclick=()=>change(Number(input.value)-1);
+      const plus=document.createElement("button");plus.type="button";plus.className="btn btn-outline";plus.textContent="+";plus.setAttribute("aria-label","Paket artır");plus.onclick=()=>change(Number(input.value)+1);
+      controls.append(minus,lbl,plus);
+      const remove=document.createElement("button");remove.type="button";remove.className="btn btn-outline request-remove";remove.textContent="Çıkar";remove.onclick=()=>{requestItems.delete(String(item.id));saveRequest();renderRequest();};
+      row.append(img,info,controls,remove);list.append(row);
+    }
+    reqEl("reqName").value=requestName;refreshRequest();
+  }
+  function showRequest(open){
+    if(!IS_CLIENT_BUILD)return;
+    if(open&&!requestOpen)requestScroll=window.scrollY;
+    requestOpen=open;
+    if(!open)reqEl("reqContacts").hidden=true;
+    reqEl("requestPanel").hidden=!open;
+    reqEl("catalogToolbar").hidden=open;
+    catalogGrid.hidden=open;
+    if(open){renderRequest();window.scrollTo(0,0);}
+    else{renderCatalog();window.scrollTo(0,requestScroll);}
+    refreshRequest();
+  }
+  reqEl("reqListButton").onclick=()=>showRequest(!requestOpen);
+  reqEl("reqBack").onclick=()=>showRequest(false);
+  reqEl("reqName").oninput=e=>{requestName=e.target.value.slice(0,120);saveRequest();};
+  reqEl("reqClear").onclick=()=>{if(confirm("Seçtiğiniz tüm ürünler listeden çıkarılsın mı?")){requestItems.clear();saveRequest();renderRequest();}};
+  // Browser-independent PDF: A4 pages drawn at 150 dpi; images only resized in the PDF,
+  // original catalog image bytes are unchanged. Turkish text renders using the device font.
+  async function requestPicture(src){
+    return new Promise(resolve=>{const img=new Image();let timer=setTimeout(()=>resolve(null),12000);
+      img.onload=()=>{clearTimeout(timer);resolve(img);};img.onerror=()=>{clearTimeout(timer);resolve(null);};img.src=src;
+    });
+  }
+  function wrapPdf(ctx,value,maxWidth,maxLines){
+    const result=[];let line="";
+    for(const word of String(value||"").split(/\s+/)){
+      if(ctx.measureText((line+" "+word).trim()).width<=maxWidth){line=(line+" "+word).trim();continue;}
+      if(line)result.push(line);line="";
+      for(const c of word){if(ctx.measureText(line+c).width>maxWidth){result.push(line);line="";}line+=c;}
+    }
+    if(line)result.push(line);
+    if(result.length>maxLines){result.length=maxLines;let last=result[maxLines-1];while(ctx.measureText(last+"…").width>maxWidth&&last.length)last=last.slice(0,-1);result[maxLines-1]=last+"…";}
+    return result;
+  }
+  async function requestPdf(rows,name){
+    const encoder=new TextEncoder(), chunks=[], offsets=[0];let size=0;
+    const add=x=>{const b=typeof x==="string"?encoder.encode(x):x;chunks.push(b);size+=b.length;};
+    const obj=(id,body)=>{offsets[id]=size;add(id+" 0 obj\n"+body+"\nendobj\n");};
+    const stream=(id,dict,data)=>{offsets[id]=size;add(id+" 0 obj\n<< "+dict+" /Length "+data.length+" >>\nstream\n");add(data);add("\nendstream\nendobj\n");};
+    const per=8, pageCount=Math.ceil(rows.length/per), W=1240,H=1754;
+    add("%PDF-1.4\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2,"<< /Type /Pages /Count "+pageCount+" /Kids ["+Array.from({length:pageCount},(_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>");
+    const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const c=canvas.getContext("2d");
+    const total=rows.reduce((a,p)=>a+p.qty,0), date=new Date().toLocaleDateString("tr-TR");
+    for(let p=0;p<pageCount;p++){
+      c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#b81d64";c.fillRect(0,0,W,120);
+      c.fillStyle="#fff";c.font="bold 44px Arial";c.fillText("ROZA KOZMETİK",50,62);c.font="26px Arial";c.fillText("Ürün Talep Listesi",50,100);
+      c.fillStyle="#24151d";c.font="26px Arial";c.fillText("Tarih: "+date,50,162);
+      c.font="25px Arial";const nameLines=wrapPdf(c,"Firma / Müşteri: "+(name||"Belirtilmedi"),1140,2);nameLines.forEach((line,i)=>c.fillText(line,50,202+29*i));
+      c.font="bold 27px Arial";c.fillText(rows.length+" ürün çeşidi   •   "+total+" toplam paket",50,270);
+      const batch=rows.slice(p*per,p*per+per);
+      for(let j=0;j<batch.length;j++){
+        const item=batch[j],y=310+j*172;
+        c.strokeStyle="#e1d2da";c.strokeRect(45,y,1150,160);
+        const im=await requestPicture(item.src);
+        if(!im)throw Error("Fotoğraf yüklenemedi: "+item.title+". İnternet bağlantısını kontrol edip tekrar deneyin.");
+        const ratio=Math.min(142/im.naturalWidth,142/im.naturalHeight);
+        c.drawImage(im,55+(150-im.naturalWidth*ratio)/2,y+8+(144-im.naturalHeight*ratio)/2,im.naturalWidth*ratio,im.naturalHeight*ratio);
+        c.fillStyle="#24151d";c.font="bold 30px Arial";wrapPdf(c,item.title,720,3).forEach((line,i)=>c.fillText(line,230,y+38+i*35));
+        c.font="24px Arial";c.fillStyle="#64515c";c.fillText("Barkod: "+(item.barcode||"—"),230,y+143);
+        c.fillStyle="#b81d64";c.font="bold 34px Arial";c.textAlign="center";c.fillText(String(item.qty),1075,y+70);c.font="24px Arial";c.fillText("paket",1075,y+105);c.textAlign="left";
+      }
+      c.font="22px Arial";c.fillStyle="#64515c";c.fillText("Ürün talep listesi • Satış veya ödeme belgesi değildir.",50,1725);c.textAlign="right";c.fillText((p+1)+" / "+pageCount,1190,1725);c.textAlign="left";
+      const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.91));if(!jpeg)throw Error("PDF sayfası oluşturulamadı.");
+      const data=new Uint8Array(await jpeg.arrayBuffer()), page=3+p*3,imgId=page+1,contents=page+2;
+      obj(page,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 "+imgId+" 0 R >> >> /Contents "+contents+" 0 R >>");
+      stream(imgId,"/Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode",data);
+      stream(contents,"",encoder.encode("q 595 0 0 842 0 0 cm /Im0 Do Q"));
+      reqEl("reqPdfStatus").textContent="PDF hazırlanıyor ("+(p+1)+"/"+pageCount+")…";
+      await new Promise(r=>setTimeout(r,0));
+    }
+    const start=size;add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,"0")+" 00000 n \n");
+    add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF\n");
+    return new Blob(chunks,{type:"application/pdf"});
+  }
+  reqEl("reqPdf").onclick=async()=>{
+    const rows=requestRows();if(!rows.length||pdfWorking)return;
+    pdfWorking=true;refreshRequest();reqEl("reqPdfStatus").textContent="PDF hazırlanıyor…";
+    try{
+      const pdf=await requestPdf(rows,requestName);
+      triggerDownload("ROZA-URUN-TALEP-LISTESI.pdf",pdf,"application/pdf");
+      reqEl("reqPdfStatus").textContent="PDF indirildi. WhatsApp'ta dosya olarak ekleyebilirsiniz.";
+    }catch(e){reqEl("reqPdfStatus").textContent=e.message;}
+    finally{pdfWorking=false;refreshRequest();}
+  };
+  reqEl("reqShare").onclick=async()=>{
+    const rows=requestRows();if(!rows.length||pdfWorking)return;
+    reqEl("reqContacts").hidden=false;
+    reqEl("reqContacts").scrollIntoView({behavior:"smooth",block:"nearest"});
+    if(shareFile&&sharedFileRevision===requestRevision){syncShareState();return;}
+    const revision=requestRevision;
+    pdfWorking=true;refreshRequest();reqEl("reqPdfStatus").textContent="Fotoğraflı PDF hazırlanıyor…";
+    try{
+      const pdf=await requestPdf(rows,requestName);
+      if(revision!==requestRevision){reqEl("reqPdfStatus").textContent="Liste değişti. Tekrar WhatsApp'ta Paylaş'a basın.";return;}
+      shareFile=new File([pdf],"ROZA-URUN-TALEP-LISTESI.pdf",{type:"application/pdf"});
+      sharedFileRevision=revision;
+      reqEl("reqPdfStatus").textContent="Fotoğraflı PDF hazır.";
+    }catch(e){reqEl("reqPdfStatus").textContent=e.message;}
+    finally{pdfWorking=false;refreshRequest();}
+  };
+  reqEl("reqContactsClose").onclick=()=>{reqEl("reqContacts").hidden=true;};
+  reqEl("reqNativeShare").onclick=async()=>{
+    if(!shareFile||sharedFileRevision!==requestRevision)return;
+    try{await navigator.share({files:[shareFile],title:"ROZA KOZMETİK – Ürün Talep Listesi"});}
+    catch(e){if(e.name!=="AbortError")reqEl("reqPdfStatus").textContent="Dosya paylaşımı açılamadı. PDF'yi İndir ile kaydedip WhatsApp'ta belge olarak ekleyin.";}
+  };
+  reqEl("reqDownloadShare").onclick=()=>{
+    if(!shareFile||sharedFileRevision!==requestRevision)return;
+    triggerDownload(shareFile.name,shareFile,"application/pdf");
+    reqEl("reqPdfStatus").textContent="PDF hazırlandı. İndirilen dosyayı seçtiğiniz yetkiliye belge olarak gönderin.";
+  };
+  reqEl("reqContacts").querySelectorAll("[data-phone]").forEach(button=>{
+    button.onclick=()=>{
+      if(!shareFile||sharedFileRevision!==requestRevision)return;
+      const rows=requestRows();
+      const msg=["ROZA KOZMETİK – Ürün Talep Listesi",requestName?"Firma / Müşteri: "+requestName:"","Toplam: "+rows.length+" çeşit / "+reqCount()+" paket.","Fotoğraflı ürün listemi PDF olarak ekleyeceğim."].filter(Boolean).join("\n");
+      window.open("https://wa.me/"+button.dataset.phone+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+    };
+  });
+
   // Yönetim sürümünde son kayıt (boş katalog dahil) ilk yedekten önceliklidir.
   let savedProducts = null;
   if (!IS_CLIENT_BUILD) {
@@ -1463,6 +1771,7 @@ window.registerRozaChunk = function(arr) {
   // İndirilen dosyanın kendisi yedeği korur; çalışma belleğindeki büyük
   // JSON bloğu artık gerekli değil. İhracat sırasında gerçek ürünler eklenir.
   if (embeddedData) embeddedData.textContent = "[]";
+  loadRequest();
   renderCatalog();
 })();
 </script>

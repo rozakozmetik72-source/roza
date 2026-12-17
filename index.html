@@ -241,6 +241,7 @@
   .request-contact small{margin-top:4px;font-size:12px;font-variant-numeric:tabular-nums}
   .request-contacts p{font-size:12px;color:var(--muted);margin:10px 0 0}
   @media(max-width:360px){.request-contact-grid{grid-template-columns:1fr}}
+  .request-share-instructions{line-height:1.6}
   .request-share-file-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .request-contact:disabled,.request-share-file-actions button:disabled{opacity:.5;cursor:default}
 </style>
@@ -421,18 +422,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="request-panel client-only" id="requestPanel" hidden="">
     <div class="request-top"><h2>Seçtiklerim</h2><button class="btn btn-outline" type="button" id="reqBack">← Kataloğa Dön</button></div>
     <p id="requestSummary" role="status"></p>
-    <label>Firma / müşteri adı (isteğe bağlı)<input id="reqName" maxlength="120" placeholder="Firma veya adınız"></label>
+    <label>Firma / müşteri adı (zorunlu)<input id="reqName" required="" maxlength="120" placeholder="Firma ünvanınız veya adınız soyadınız" autocomplete="organization"></label>
     <div id="requestRows"></div>
     <div class="request-actions">
-      <button class="btn btn-blue" type="button" id="reqPdf">PDF İndir</button>
-      <button class="btn btn-green" type="button" id="reqShare">WhatsApp'ta Paylaş</button>
+      <button class="btn btn-blue" type="button" id="reqPdf">Fotoğraflı PDF İndir</button>
+      <button class="btn btn-green" type="button" id="reqShare">WhatsApp ile Talep Gönder</button>
       <button class="btn btn-outline" type="button" id="reqClear">Listeyi Temizle</button>
     </div>
     <div id="reqContacts" class="request-contacts" hidden="">
-      <div class="request-top"><h2>WhatsApp yetkilisini seçin</h2><button type="button" class="btn btn-outline" id="reqContactsClose">Kapat</button></div>
+      <div class="request-top"><h2>Talep listesini paylaşın</h2><button type="button" class="btn btn-outline" id="reqContactsClose">Kapat</button></div>
+      <p class="request-share-instructions"><strong>Fotoğraflı liste göndermek için:</strong> Önce PDF'yi indirin, ardından yetkilinizi seçin ve WhatsApp sohbetine belge olarak ekleyin.</p>
       <div id="reqShareFileActions" class="request-share-file-actions">
         <button type="button" class="btn btn-green" id="reqNativeShare" hidden="">Fotoğraflı PDF'yi Paylaş</button>
-        <button type="button" class="btn btn-blue" id="reqDownloadShare">PDF'yi İndir</button>
+        <button type="button" class="btn btn-blue" id="reqDownloadShare">Fotoğraflı PDF İndir</button>
       </div>
       <p id="reqShareHelp"></p>
       <div class="request-contact-grid">
@@ -441,7 +443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button type="button" class="request-contact" data-phone="905467744672"><strong>SELMAN KORKMAZ</strong><small>0546 774 46 72</small></button>
         <button type="button" class="request-contact" data-phone="905467744572"><strong>SERKAN ARUTİ</strong><small>0546 774 45 72</small></button>
       </div>
-      <p>Yukarıdaki yetkililerden birini seçtiğinizde sohbet açılır. İndirdiğiniz PDF'yi ataç simgesiyle belge olarak ekleyin.</p>
+      <p>Yetkiliyi seçtiğinizde ürün adları, barkodları ve paket miktarları mesaj olarak hazırlanır. Fotoğraflı PDF'yi de sohbetin belge ekleme seçeneğiyle gönderebilirsiniz.</p>
     </div>
     <p id="reqPdfStatus" role="status"></p><p id="reqStorageNote" hidden="">Tarayıcı kaydı kullanılamıyor; sayfayı kapatmadan listenizi indirin.</p>
   </section>
@@ -484,7 +486,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v36_transfer_20261216";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v37_transfer_20261216";
   let portableDirty = false;
   let githubPublishing = false;
   if (IS_CLIENT_BUILD) document.body.classList.add("client-mode");
@@ -1012,7 +1014,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v36_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v37_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1022,7 +1024,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v36-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v37-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1563,8 +1565,8 @@ window.registerRozaChunk = function(arr) {
     let canShare=false;try{canShare=ready&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[shareFile]});}catch(e){}
     reqEl("reqNativeShare").hidden=!canShare;reqEl("reqNativeShare").disabled=!ready;
     reqEl("reqDownloadShare").disabled=!ready;
-    reqEl("reqContacts").querySelectorAll("[data-phone]").forEach(b=>b.disabled=!ready);
-    reqEl("reqShareHelp").textContent=ready?(canShare?"PDF hazır. Fotoğraflı PDF'yi Paylaş ile WhatsApp ve alıcı seçin. Belirli bir yetkili için PDF'yi indirip sohbetine ekleyebilirsiniz.":"PDF hazır. PDF'yi İndir'e basın, ardından yetkiliyi seçip belgeyi WhatsApp'ta ekleyin."):(pdfWorking?"Fotoğraflı PDF hazırlanıyor…":"Liste değişti. Güncel PDF için yeniden WhatsApp'ta Paylaş'a basın.");
+    reqEl("reqContacts").querySelectorAll("[data-phone]").forEach(b=>b.disabled=!requestItems.size||!requestName.trim());
+    reqEl("reqShareHelp").textContent=ready?(canShare?"Fotoğraflı PDF hazır. Dilerseniz telefonun paylaşım ekranından da WhatsApp'ı seçebilirsiniz.":"Fotoğraflı PDF hazır."):(pdfWorking?"Fotoğraflı PDF hazırlanıyor. Yazılı listenizi yetkili seçerek hemen paylaşabilirsiniz.":"Güncel fotoğraflı PDF için paylaşım ekranını yeniden açın veya Fotoğraflı PDF İndir'e basın.");
   }
   const reqEl=id=>document.getElementById(id);
   const reqCount=()=>[...requestItems.values()].reduce((a,b)=>a+b,0);
@@ -1647,7 +1649,15 @@ window.registerRozaChunk = function(arr) {
   }
   reqEl("reqListButton").onclick=()=>showRequest(!requestOpen);
   reqEl("reqBack").onclick=()=>showRequest(false);
-  reqEl("reqName").oninput=e=>{requestName=e.target.value.slice(0,120);saveRequest();};
+  function requireRequestName(){
+    const input=reqEl("reqName");
+    if(requestName.trim()){input.setCustomValidity("");return true;}
+    input.setCustomValidity("Lütfen firma adınızı veya adınızı soyadınızı girin.");
+    input.focus();input.reportValidity();
+    reqEl("reqPdfStatus").textContent="Talep listesini hazırlamak için firma veya müşteri adınızı girin.";
+    return false;
+  }
+  reqEl("reqName").oninput=e=>{requestName=e.target.value.slice(0,120);e.target.setCustomValidity("");saveRequest();};
   reqEl("reqClear").onclick=()=>{if(confirm("Seçtiğiniz tüm ürünler listeden çıkarılsın mı?")){requestItems.clear();saveRequest();renderRequest();}};
   // Browser-independent PDF: A4 pages drawn at 150 dpi; images only resized in the PDF,
   // original catalog image bytes are unchanged. Turkish text renders using the device font.
@@ -1709,24 +1719,24 @@ window.registerRozaChunk = function(arr) {
     return new Blob(chunks,{type:"application/pdf"});
   }
   reqEl("reqPdf").onclick=async()=>{
-    const rows=requestRows();if(!rows.length||pdfWorking)return;
+    const rows=requestRows();if(!rows.length||pdfWorking||!requireRequestName())return;
     pdfWorking=true;refreshRequest();reqEl("reqPdfStatus").textContent="PDF hazırlanıyor…";
     try{
-      const pdf=await requestPdf(rows,requestName);
+      const pdf=await requestPdf(rows,requestName.trim());
       triggerDownload("ROZA-URUN-TALEP-LISTESI.pdf",pdf,"application/pdf");
       reqEl("reqPdfStatus").textContent="PDF indirildi. WhatsApp'ta dosya olarak ekleyebilirsiniz.";
     }catch(e){reqEl("reqPdfStatus").textContent=e.message;}
     finally{pdfWorking=false;refreshRequest();}
   };
   reqEl("reqShare").onclick=async()=>{
-    const rows=requestRows();if(!rows.length||pdfWorking)return;
+    const rows=requestRows();if(!rows.length||pdfWorking||!requireRequestName())return;
     reqEl("reqContacts").hidden=false;
     reqEl("reqContacts").scrollIntoView({behavior:"smooth",block:"nearest"});
     if(shareFile&&sharedFileRevision===requestRevision){syncShareState();return;}
     const revision=requestRevision;
     pdfWorking=true;refreshRequest();reqEl("reqPdfStatus").textContent="Fotoğraflı PDF hazırlanıyor…";
     try{
-      const pdf=await requestPdf(rows,requestName);
+      const pdf=await requestPdf(rows,requestName.trim());
       if(revision!==requestRevision){reqEl("reqPdfStatus").textContent="Liste değişti. Tekrar WhatsApp'ta Paylaş'a basın.";return;}
       shareFile=new File([pdf],"ROZA-URUN-TALEP-LISTESI.pdf",{type:"application/pdf"});
       sharedFileRevision=revision;
@@ -1747,9 +1757,17 @@ window.registerRozaChunk = function(arr) {
   };
   reqEl("reqContacts").querySelectorAll("[data-phone]").forEach(button=>{
     button.onclick=()=>{
-      if(!shareFile||sharedFileRevision!==requestRevision)return;
-      const rows=requestRows();
-      const msg=["ROZA KOZMETİK – Ürün Talep Listesi",requestName?"Firma / Müşteri: "+requestName:"","Toplam: "+rows.length+" çeşit / "+reqCount()+" paket.","Fotoğraflı ürün listemi PDF olarak ekleyeceğim."].filter(Boolean).join("\n");
+      const rows=requestRows();if(!rows.length||!requireRequestName())return;
+      const clean=v=>String(v||"").replace(/[\r\n]+/g," ").trim();
+      const header=["*ROZA KOZMETİK | ÜRÜN TALEP LİSTESİ*","Firma / Müşteri: "+clean(requestName),"Tarih: "+new Date().toLocaleDateString("tr-TR")];
+      const totals=["*Toplam ürün çeşidi:* "+rows.length,"*Toplam paket:* "+reqCount()];
+      const details=rows.map((p,i)=>(i+1)+". "+clean(p.title)+"\nBarkod: "+(clean(p.barcode)||"Belirtilmemiş")+" | Paket: "+p.qty);
+      let msg=[...header,"",...details.flatMap(d=>[d,""]),...totals,"","Talebimin değerlendirilmesini rica ederim."].join("\n");
+      if(encodeURIComponent(msg).length>7000){
+        if(!confirm("Ürün listeniz tek bir WhatsApp bağlantısı için çok uzun. Özet mesaj ile devam edip tüm ürünlerin yer aldığı fotoğraflı PDF'yi belge olarak paylaşabilirsiniz. Devam edilsin mi?"))return;
+        msg=[...header,"",...totals,"","Ayrıntılı ürün listesi fotoğraflı PDF dosyasında yer almaktadır.","Talebimin değerlendirilmesini rica ederim."].join("\n");
+        reqEl("reqPdfStatus").textContent="Uzun listenin tamamını iletmek için fotoğraflı PDF'yi indirin ve WhatsApp sohbetine belge olarak ekleyin.";
+      }
       window.open("https://wa.me/"+button.dataset.phone+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
     };
   });

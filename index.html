@@ -281,7 +281,37 @@
   #stockManager button[aria-pressed="true"]{background:#176a61;color:#fff;border-color:#176a61}
   #stockManager .price-tools,#excelQuoteTools{flex-wrap:wrap}
   #excelQuoteTools button:disabled{opacity:.45;cursor:not-allowed}
-  #offlinePanel:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-bottom:12px}
+  #offlineToggle{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:36;background:#fff;color:var(--pink-dark);border:1px solid #ebcedd;box-shadow:0 2px 10px #42122b18;border-radius:22px;padding:9px 11px;min-height:42px;font-size:12px;font-weight:700;align-items:center;gap:4px}
+  #offlinePanel:not([hidden]){position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px);z-index:37;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(320px,calc(100vw - 24px));padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 8px 26px #25101f26;margin:0}
+  .offline-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--pink-dark)}
+  #offlineClose{font-size:18px;line-height:1;padding:5px 9px}
+  #offlinePrepare{justify-content:center}
+  #offlineStatus{min-width:0!important;line-height:1.45}
+  .tablet-static #offlineToggle,.tablet-static #offlinePanel{display:none!important}
+  @media(max-width:600px){
+    body.client-mode header{padding:7px 10px 8px}
+    body.client-mode .top-bar{gap:6px;justify-content:flex-start}
+    body.client-mode .brand{gap:7px;min-width:0}
+    body.client-mode .brand-badge{width:29px;height:29px;border-radius:8px;font-size:12px}
+    body.client-mode .brand h1{font-size:15px;letter-spacing:.2px;line-height:1.2}
+    body.client-mode .brand p{display:none}
+    body.client-mode .controls{display:none}
+    body.client-mode .request-header{display:flex!important;flex-wrap:nowrap;width:100%;gap:5px;justify-content:space-between}
+    body.client-mode .request-header .total-products,body.client-mode .request-header .btn{flex:0 1 auto;font-size:11px;gap:3px;padding:6px 7px;border-radius:7px;white-space:nowrap;min-height:29px}
+    body.client-mode .request-header .total-products strong{font-size:11px}
+    body.client-mode main{padding:8px 8px 14px}
+    body.client-mode #catalogToolbar{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:7px;margin-bottom:9px;border-radius:11px;box-shadow:0 1px 5px #0001}
+    body.client-mode #catalogToolbar .category-nav{gap:5px;flex-wrap:nowrap;overflow-x:auto}
+    body.client-mode #catalogToolbar .category-nav button{flex:none;font-size:11px;padding:7px 8px;min-height:32px;border-radius:7px}
+    body.client-mode #categoryStatus{display:none}
+    body.client-mode #catalogToolbar .search-wrap{flex:1 1 0;min-width:0}
+    body.client-mode #catalogToolbar .search-wrap input{height:38px;font-size:13px;padding:8px 10px;border-radius:8px}
+    body.client-mode #btnLayoutToggle{flex:none;min-height:38px;min-width:49px;font-size:0;padding:7px 10px;border-radius:8px}
+    body.client-mode #btnLayoutToggle::before{content:"▦ " attr(data-mobile-label);font-size:12px;font-weight:650}
+    body.client-mode .grid{gap:9px}
+    body.client-mode #offlineToggle{min-height:40px;font-size:11px;padding:8px 10px;left:max(8px,env(safe-area-inset-left));bottom:max(9px,env(safe-area-inset-bottom))}
+  }
+  @media(max-width:340px){body.client-mode .request-header .total-products,body.client-mode .request-header .btn{font-size:10px;padding:5px 4px}body.client-mode #catalogToolbar .category-nav button{padding:6px 6px;font-size:10px}}
   #offlinePanel button:disabled{opacity:.5;cursor:not-allowed}
   #offlineStatus{font-size:12px;color:var(--muted);flex:1;min-width:150px}
   .tablet-static #catalogToolbar,.tablet-static #categoryHome,.tablet-static #catalogGrid,.tablet-static #catalogMore,.tablet-static #backToTop,.tablet-static #reqListButton,.tablet-static .request-header .total-products:last-child,.tablet-static #toast{display:none!important}
@@ -435,7 +465,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797688601639-ajc2jfuf">
+<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797689996973-0h8f2d5h">
 
 <header>
   <div class="top-bar">
@@ -463,9 +493,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 
 <main>
+  <button type="button" class="btn client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button>
   <section id="offlinePanel" hidden="" class="client-only" aria-label="Çevrimdışı katalog">
-    <button type="button" class="btn btn-outline" id="offlinePrepare" disabled="">↓ Çevrimdışı Hazırla</button>
+    <div class="offline-panel-heading"><strong>Çevrimdışı Katalog</strong><button type="button" id="offlineClose" class="btn btn-outline" aria-label="Kapat">×</button></div>
     <span id="offlineStatus" role="status">Çevrimdışı hazırlanıyor…</span>
+    <button type="button" class="btn btn-outline" id="offlinePrepare" disabled="">↓ Çevrimdışı Hazırla</button>
   </section>
   <input type="file" id="multiPhotoInput" accept="image/*" multiple="" hidden="">
 
@@ -574,7 +606,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <input type="search" id="searchInput" placeholder="Ürün adı veya barkod ile ara..." autocomplete="off">
     </div>
     <select id="priceFilter" class="admin-only" aria-label="Fiyat filtresi"><option value="all">Tüm Ürünler</option><option value="priced">Fiyatlılar</option><option value="unpriced">Fiyatsızlar</option></select>
-    <button type="button" class="btn btn-outline" id="btnLayoutToggle">Görünüm: 2'li Izgara</button>
+    <button type="button" class="btn btn-outline" id="btnLayoutToggle" data-mobile-label="2’li" title="Görünümü değiştir">Görünüm: 2'li Izgara</button>
   </div>
 
   <section class="category-home" id="categoryHome" aria-label="Ürün bölümleri" hidden="">
@@ -653,7 +685,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v57_transfer_20261219";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v58_transfer_20261219";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -1261,7 +1293,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v57_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v58_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1271,7 +1303,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v57-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v58-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1378,7 +1410,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v57.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v58.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -1526,7 +1558,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#catalogGrid").hidden=false;
     clone.querySelector("#catalogToolbar").hidden=false;clone.querySelector("#customerPreviewNotice").hidden=true;clone.querySelector("body").classList.remove("customer-preview");clone.querySelector("#priceFilter").hidden=false;
     clone.querySelector("#requestPanel").hidden=true;
-    clone.querySelector("#offlinePanel")?.setAttribute("hidden","");
+    clone.querySelector("#offlinePanel")?.setAttribute("hidden","");clone.querySelector("#offlineToggle")?.setAttribute("hidden","");clone.querySelector("#offlineToggle")?.setAttribute("aria-expanded","false");
     clone.querySelector("body").removeAttribute("data-roza-revision");
     const toast=clone.querySelector("#toast");if(toast){toast.textContent="";toast.classList.remove("show");}
     clone.querySelector("#progressWrap")?.classList.remove("active");
@@ -1849,7 +1881,7 @@ window.registerRozaChunk = function(arr) {
   function publicationTaxLabel(){return publicationTaxHidden?"":publicationTaxIncluded?"KDV dahil":"KDV hariç";}
   function publicationTaxSuffix(prefix=" · ",suffix=""){const label=publicationTaxLabel();return label?prefix+label+suffix:"";}
   function publicationPrice(k,rate=publicationRate){return adjustedPrice(k,rate);}
-  function applyDefaultLayout(){singleCol=defaultLayout==="single";catalogGrid.classList.toggle("single-col",singleCol);btnLayoutToggle.textContent=singleCol?"Görünüm: Tekli Büyük":"Görünüm: 2'li Izgara";}
+  function applyDefaultLayout(){singleCol=defaultLayout==="single";catalogGrid.classList.toggle("single-col",singleCol);btnLayoutToggle.textContent=singleCol?"Görünüm: Tekli Büyük":"Görünüm: 2'li Izgara";btnLayoutToggle.dataset.mobileLabel=singleCol?"Tekli":"2’li";}
 
   function bindSettings(){
     for(const [id,set] of [["publicationRate",v=>publicationRate=v],["excelAdjustRate",v=>excelAdjustment=v]]){
@@ -2236,7 +2268,7 @@ window.registerRozaChunk = function(arr) {
   btnLayoutToggle.onclick = () => {
     singleCol = !singleCol;
     catalogGrid.classList.toggle("single-col", singleCol);
-    btnLayoutToggle.textContent = singleCol ? "Görünüm: Tekli Büyük" : "Görünüm: 2'li Izgara";
+    btnLayoutToggle.textContent = singleCol ? "Görünüm: Tekli Büyük" : "Görünüm: 2'li Izgara";btnLayoutToggle.dataset.mobileLabel=singleCol?"Tekli":"2’li";
   };
 
   const lightbox = document.getElementById("lightbox");
@@ -2547,9 +2579,13 @@ window.registerRozaChunk = function(arr) {
   // and management files remain independent.
   async function initOfflineInstaller(){
     const revision=document.body.dataset.rozaRevision;
-    const panel=document.getElementById("offlinePanel"),button=document.getElementById("offlinePrepare"),status=document.getElementById("offlineStatus");
-    if(!IS_CLIENT_BUILD||!revision||!/^https:$/.test(location.protocol)||!panel||!button)return;
-    panel.hidden=false;
+    const panel=document.getElementById("offlinePanel"),button=document.getElementById("offlinePrepare"),status=document.getElementById("offlineStatus"),toggle=document.getElementById("offlineToggle");
+    if(!IS_CLIENT_BUILD||!revision||!/^https:$/.test(location.protocol)||!panel||!button||!toggle)return;
+    toggle.hidden=false;panel.hidden=true;
+    const openOfflinePanel=opened=>{panel.hidden=!opened;toggle.setAttribute("aria-expanded",String(opened));};
+    toggle.onclick=()=>openOfflinePanel(panel.hidden);
+    document.getElementById("offlineClose").onclick=()=>openOfflinePanel(false);
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)openOfflinePanel(false);});
     if(!("serviceWorker" in navigator)||!("caches" in window)){button.disabled=true;status.textContent="Bu tarayıcı çevrimdışı uygulamayı desteklemiyor.";return;}
     const root=new URL("./",location.href).href,metaName="roza-offline-meta-v1",pointer=new URL("__roza_offline_ready__",root).href;
     const indexURL=new URL("index.html",root).href;

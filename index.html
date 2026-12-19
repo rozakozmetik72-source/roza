@@ -281,13 +281,14 @@
   #stockManager button[aria-pressed="true"]{background:#176a61;color:#fff;border-color:#176a61}
   #stockManager .price-tools,#excelQuoteTools{flex-wrap:wrap}
   #excelQuoteTools button:disabled{opacity:.45;cursor:not-allowed}
-  #offlineToggle{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:36;background:#fff;color:var(--pink-dark);border:1px solid #ebcedd;box-shadow:0 2px 10px #42122b18;border-radius:22px;padding:9px 11px;min-height:42px;font-size:12px;font-weight:700;align-items:center;gap:4px}
-  #offlinePanel:not([hidden]){position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px);z-index:37;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(320px,calc(100vw - 24px));padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 8px 26px #25101f26;margin:0}
+  #offlineToggle{position:static;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;align-items:center;gap:4px;white-space:nowrap}
+  #offlinePanel:not([hidden]){position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(var(--header-height,86px) + 8px);z-index:37;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(320px,calc(100vw - 24px));padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 8px 26px #25101f26;margin:0}
   .offline-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--pink-dark)}
   #offlineClose{font-size:18px;line-height:1;padding:5px 9px}
   #offlinePrepare{justify-content:center}
   #offlineStatus{min-width:0!important;line-height:1.45}
   .tablet-static #offlineToggle,.tablet-static #offlinePanel{display:none!important}
+  .client-mode #categoryHomeButton,.client-mode .category-nav [data-category="all"],.customer-preview #categoryHomeButton,.customer-preview .category-nav [data-category="all"]{display:none!important}
   @media(max-width:600px){
     body.client-mode header{padding:7px 10px 8px}
     body.client-mode .top-bar{gap:6px;justify-content:flex-start}
@@ -300,16 +301,16 @@
     body.client-mode .request-header .total-products,body.client-mode .request-header .btn{flex:0 1 auto;font-size:11px;gap:3px;padding:6px 7px;border-radius:7px;white-space:nowrap;min-height:29px}
     body.client-mode .request-header .total-products strong{font-size:11px}
     body.client-mode main{padding:8px 8px 14px}
-    body.client-mode #catalogToolbar{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:7px;margin-bottom:9px;border-radius:11px;box-shadow:0 1px 5px #0001}
+    body.client-mode #catalogToolbar{position:sticky;top:var(--header-height,86px);display:flex;flex-wrap:wrap;gap:6px;padding:7px;margin-bottom:9px;border-radius:11px;box-shadow:0 1px 5px #0001}
     body.client-mode #catalogToolbar .category-nav{gap:5px;flex-wrap:nowrap;overflow-x:auto}
     body.client-mode #catalogToolbar .category-nav button{flex:none;font-size:11px;padding:7px 8px;min-height:32px;border-radius:7px}
-    body.client-mode #categoryStatus{display:none}
+    body.client-mode #categoryStatus{display:none}body.client-mode.search-all #categoryStatus{display:block;white-space:nowrap;font-size:10px;flex:0 0 auto;margin-left:auto}
     body.client-mode #catalogToolbar .search-wrap{flex:1 1 0;min-width:0}
     body.client-mode #catalogToolbar .search-wrap input{height:38px;font-size:13px;padding:8px 10px;border-radius:8px}
     body.client-mode #btnLayoutToggle{flex:none;min-height:38px;min-width:49px;font-size:0;padding:7px 10px;border-radius:8px}
     body.client-mode #btnLayoutToggle::before{content:"▦ " attr(data-mobile-label);font-size:12px;font-weight:650}
     body.client-mode .grid{gap:9px}
-    body.client-mode #offlineToggle{min-height:40px;font-size:11px;padding:8px 10px;left:max(8px,env(safe-area-inset-left));bottom:max(9px,env(safe-area-inset-bottom))}
+    body.client-mode #offlineToggle{min-height:29px;font-size:11px;padding:6px 7px;border-radius:7px;gap:3px}
   }
   @media(max-width:340px){body.client-mode .request-header .total-products,body.client-mode .request-header .btn{font-size:10px;padding:5px 4px}body.client-mode #catalogToolbar .category-nav button{padding:6px 6px;font-size:10px}}
   #offlinePanel button:disabled{opacity:.5;cursor:not-allowed}
@@ -465,7 +466,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797689996973-0h8f2d5h">
+<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797690670094-k01x0h24">
 
 <header>
   <div class="top-bar">
@@ -479,7 +480,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="request-header client-only">
       <div class="total-products">Toplam Ürün: <strong id="reqTotal">0</strong></div>
       <button type="button" class="btn btn-white" id="reqListButton">Seçtiklerim (<span id="reqSelected">0</span>)</button>
-      <div class="total-products">Toplam Paket: <strong id="reqUnits">0</strong></div>
+      <button type="button" class="btn btn-glass client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button>
     </div>
     <div class="controls">
       <div class="header-selection admin-only">
@@ -493,7 +494,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 
 <main>
-  <button type="button" class="btn client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button>
   <section id="offlinePanel" hidden="" class="client-only" aria-label="Çevrimdışı katalog">
     <div class="offline-panel-heading"><strong>Çevrimdışı Katalog</strong><button type="button" id="offlineClose" class="btn btn-outline" aria-label="Kapat">×</button></div>
     <span id="offlineStatus" role="status">Çevrimdışı hazırlanıyor…</span>
@@ -603,7 +603,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span class="category-status" id="categoryStatus" role="status">788 ürün</span>
     </nav>
     <div class="search-wrap">
-      <input type="search" id="searchInput" placeholder="Ürün adı veya barkod ile ara..." autocomplete="off">
+      <input type="search" id="searchInput" placeholder="Ürün adı, kod veya barkod ara..." autocomplete="off">
     </div>
     <select id="priceFilter" class="admin-only" aria-label="Fiyat filtresi"><option value="all">Tüm Ürünler</option><option value="priced">Fiyatlılar</option><option value="unpriced">Fiyatsızlar</option></select>
     <button type="button" class="btn btn-outline" id="btnLayoutToggle" data-mobile-label="2’li" title="Görünümü değiştir">Görünüm: 2'li Izgara</button>
@@ -685,7 +685,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v58_transfer_20261219";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v59_transfer_20261219";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -706,12 +706,12 @@ window.registerRozaChunk = function(arr) {
   let filteredList = [];
   const productCategory=p=>p.category==="tokalar"?"tokalar":"kozmetik";
   const categoryName=c=>c==="tokalar"?"Tokalar":"Kozmetik";
-  let categoryScope="all", homeMode=IS_CLIENT_BUILD, renderedCount=0;
+  let categoryScope=IS_CLIENT_BUILD?"kozmetik":"all", homeMode=false, renderedCount=0;
   const CATALOG_BATCH=24;
   function matchCatalog(list,scope,q){
     return list.filter(p=>(scope==="all"||productCategory(p)===scope)&&(!q||
       String(p.title||"").toLocaleLowerCase("tr").includes(q)||
-      String(p.barcode||"").toLocaleLowerCase("tr").includes(q))).sort(compareProductNames);
+      [p.barcode,p.code,p.sku,p.productCode].some(v=>String(v||"").toLocaleLowerCase("tr").includes(q)))).sort(compareProductNames);
   }
   let currentLbIndex = -1;
   let singleCol = false;
@@ -739,7 +739,7 @@ window.registerRozaChunk = function(arr) {
     const wasPreview=isCustomerPreview();activeAdminTab=tab;
     for(const n of adminPanel.querySelectorAll("[data-admin-tab]"))n.setAttribute("aria-pressed",String(n.dataset.adminTab===tab));
     for(const n of adminPanel.querySelectorAll("[data-admin-pane]"))n.hidden=n.dataset.adminPane!==tab;
-    if(isCustomerPreview()&&!wasPreview){archiveView=false;priceFilter.value="all";}
+    if(isCustomerPreview()&&!wasPreview){archiveView=false;priceFilter.value="all";if(categoryScope==="all")categoryScope=activeProducts().some(p=>productCategory(p)==="kozmetik")?"kozmetik":"tokalar";}
     if(wasPreview!==isCustomerPreview()){livePublicationRate=null;renderCatalog();}
   }
   if(!IS_CLIENT_BUILD){
@@ -1293,7 +1293,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v58_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v59_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1303,7 +1303,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v58-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v59-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1368,7 +1368,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#catalogGrid").after(root);
     clone.querySelector("body").classList.add("tablet-static");if(defaultLayout==="single")root.querySelectorAll(".tablet-static-grid").forEach(n=>n.classList.add("single-col"));
     clone.querySelector("#reqTotal").textContent=String(items.length);
-    clone.querySelector("#reqSelected").textContent="0";clone.querySelector("#reqUnits").textContent="0";
+    clone.querySelector("#reqSelected").textContent="0";
     clone.querySelector("#embedded-catalog-data").textContent="[]";
   }
   function readTabletStatic(root){
@@ -1410,7 +1410,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v58.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v59.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -1556,7 +1556,7 @@ window.registerRozaChunk = function(arr) {
   function clearGithubCredentialInClone(clone) {
     for(const id of ["categoryHome","catalogMore","backToTop"])clone.querySelector("#"+id).hidden=true;
     clone.querySelector("#catalogGrid").hidden=false;
-    clone.querySelector("#catalogToolbar").hidden=false;clone.querySelector("#customerPreviewNotice").hidden=true;clone.querySelector("body").classList.remove("customer-preview");clone.querySelector("#priceFilter").hidden=false;
+    clone.querySelector("#catalogToolbar").hidden=false;clone.querySelector("#customerPreviewNotice").hidden=true;clone.querySelector("body").classList.remove("customer-preview","search-all");clone.querySelector("#priceFilter").hidden=false;
     clone.querySelector("#requestPanel").hidden=true;
     clone.querySelector("#offlinePanel")?.setAttribute("hidden","");clone.querySelector("#offlineToggle")?.setAttribute("hidden","");clone.querySelector("#offlineToggle")?.setAttribute("aria-expanded","false");
     clone.querySelector("body").removeAttribute("data-roza-revision");
@@ -2105,10 +2105,10 @@ window.registerRozaChunk = function(arr) {
     const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
   };
-  categoryHomeButton.hidden=!IS_CLIENT_BUILD;
+  categoryHomeButton.hidden=true;
   document.querySelectorAll("[data-category]").forEach(button=>{
     button.onclick=()=>{
-      categoryScope=button.dataset.category;homeMode=false;
+      categoryScope=button.dataset.category;homeMode=false;searchInput.value="";
       renderCatalog();window.scrollTo(0,0);
     };
   });
@@ -2136,12 +2136,12 @@ window.registerRozaChunk = function(arr) {
     categoryHome.hidden=!landing||requestOpen;
     categoryHomeButton.setAttribute("aria-pressed",String(landing));
     document.querySelectorAll(".category-nav [data-category]").forEach(b=>{
-      b.setAttribute("aria-pressed",String(!landing&&b.dataset.category===categoryScope));
+      b.setAttribute("aria-pressed",String(!landing&&!q&&b.dataset.category===categoryScope));
     });
-    filteredList=matchCatalog(view,categoryScope,q);
+    filteredList=matchCatalog(view,q?"all":categoryScope,q);document.body.classList.toggle("search-all",!!q);
     if(!IS_CLIENT_BUILD&&!preview&&priceFilter.value!=="all")filteredList=filteredList.filter(p=>priceFilter.value==="priced"?hasPrice(p):!hasPrice(p));
     document.getElementById("stockSelectAll").disabled=!filteredList.length;
-    document.getElementById("categoryStatus").textContent=(landing?view.length:filteredList.length).toLocaleString("tr-TR")+" ürün";
+    document.getElementById("categoryStatus").textContent=(landing?view.length:filteredList.length).toLocaleString("tr-TR")+(q?" sonuç · tüm bölümler":" ürün");
     catalogGrid.hidden=landing||requestOpen;
     updateBackToTop();
     catalogGrid.innerHTML = "";
@@ -2390,8 +2390,7 @@ window.registerRozaChunk = function(arr) {
     if(!IS_CLIENT_BUILD)return;
     reqEl("reqTotal").textContent=products.length;
     reqEl("reqSelected").textContent=requestItems.size;
-    reqEl("reqUnits").textContent=reqCount();
-    reqEl("requestSummary").textContent=requestItems.size+" ürün çeşidi · "+reqCount()+" paket";
+    reqEl("requestSummary").textContent=requestItems.size+" ürün çeşidi · Toplam Paket: "+reqCount();
     for(const id of ["reqPdf","reqShare","reqClear"])reqEl(id).disabled=!requestItems.size||pdfWorking;
     reqEl("reqListButton").classList.toggle("request-active",requestOpen);
     if(!requestItems.size)reqEl("reqContacts").hidden=true;
@@ -2688,6 +2687,7 @@ window.registerRozaChunk = function(arr) {
   // İndirilen dosyanın kendisi yedeği korur; çalışma belleğindeki büyük
   // JSON bloğu artık gerekli değil. İhracat sırasında gerçek ürünler eklenir.
   if (embeddedData) embeddedData.textContent = "[]";
+  if(IS_CLIENT_BUILD&&!products.some(p=>productCategory(p)==="kozmetik")&&products.some(p=>productCategory(p)==="tokalar"))categoryScope="tokalar";
   loadRequest();
   if(!IS_CLIENT_BUILD)showAdminTab(products.length?"products":"backup");
   renderCatalog();

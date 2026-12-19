@@ -2,7 +2,7 @@
 <html lang="tr" style="--header-height: 84.390625px;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>ROZA KOZMETİK — Dijital Ürün Kataloğu</title>
+<title>KOZMETİK ROZA — Dijital Ürün Kataloğu</title>
 
 <style>
   :root {
@@ -292,12 +292,12 @@
   @media(max-width:600px){
     body.client-mode header{padding:7px 10px 8px}
     body.client-mode .top-bar{gap:6px;justify-content:flex-start}
-    body.client-mode .brand{gap:8px;min-width:0;width:100%;justify-content:center}
+    body.client-mode .brand{gap:8px;min-width:0;justify-content:flex-start;flex:1 1 auto}
     body.client-mode .brand-badge{width:31px;height:31px;border-radius:8px;font-size:13px}
     body.client-mode .brand h1{font-size:20px;font-weight:850;letter-spacing:.55px;line-height:1.2}
     body.client-mode .brand p{display:none}
     body.client-mode .controls{display:none}
-    body.client-mode .request-header{display:flex!important;flex-wrap:nowrap;width:100%;gap:5px;justify-content:space-between}
+    body.client-mode .request-header{display:flex!important;flex-wrap:nowrap;width:auto;gap:5px;justify-content:flex-end;flex:0 1 auto;margin-left:auto}
     body.client-mode .request-header .total-products,body.client-mode .request-header .btn{flex:0 1 auto;font-size:11px;gap:3px;padding:6px 7px;border-radius:7px;white-space:nowrap;min-height:29px}
     body.client-mode .request-header .total-products strong{font-size:11px}
     body.client-mode main{padding:8px 8px 14px}
@@ -382,6 +382,17 @@
     .client-mode .card-body .prod-title{font-size:11.5px;line-height:1.4;font-weight:600}
     body.client-mode #customerTotalBadge{font-size:10px;padding:4px 6px;min-height:25px;gap:3px;border-radius:6px;flex-shrink:1}
     body.client-mode #customerTotalBadge strong{font-size:10px;font-weight:700}
+  }
+
+  .customer-category-count,#customerTotalBadge{display:none}
+  .client-mode .customer-category-count,.customer-preview .customer-category-count{display:inline-block;font-size:11px;font-weight:650;opacity:.9}
+  .client-mode #customerTotalBadge,.customer-preview #customerTotalBadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#68515d;background:#f6f2f5;border:1px solid #eadfe6;border-radius:8px;padding:6px 8px;white-space:nowrap;margin-left:auto}
+  .client-mode:not(.search-all) #categoryStatus,.customer-preview:not(.search-all) #categoryStatus{display:none}
+  @media(max-width:600px){
+    body.client-mode .category-nav button{gap:4px}
+    body.client-mode .customer-category-count{font-size:10px}
+    body.client-mode #customerTotalBadge{font-size:10px;min-height:28px;padding:4px 6px;margin-left:auto}
+    body.client-mode.search-all #catalogToolbar .category-nav{flex-wrap:wrap}
   }
 </style>
 <!-- Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
@@ -479,19 +490,18 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797691747947-2mpr8d08">
+<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="false" data-default-layout="grid" class="client-mode" data-roza-revision="1797692157577-ul7smmiz">
 
 <header>
   <div class="top-bar">
     <div class="brand">
       <div class="brand-badge">RK</div>
       <div>
-        <h1>ROZA KOZMETİK</h1>
+        <h1>KOZMETİK ROZA</h1>
         <p>Dijital Ürün Kataloğu</p>
       </div>
     </div>
     <div class="request-header client-only">
-      <div class="total-products" id="customerTotalBadge"><span class="req-total-label">Toplam Ürün:</span> <strong id="reqTotal">0</strong></div>
       <button type="button" class="btn btn-white" id="reqListButton">Seçtiklerim (<span id="reqSelected">0</span>)</button>
       <button type="button" class="btn btn-glass client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button>
     </div>
@@ -516,7 +526,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <section class="admin-panel open admin-only" id="adminPanel">
     <div class="admin-head"><div><h2>Katalog Yönetimi</h2><p>ROZA KOZMETİK</p></div><button type="button" class="btn btn-blue" id="btnSavePortable">💾 Yönetim Dosyasını Kalıcı Kaydet</button></div>
-    <p id="portableNotice" role="status" hidden="" style="margin:8px 0;color:#a24d00;font-weight:700;font-size:13px">Değişiklikler var. Kapatmadan önce “Yönetim Dosyasını Kalıcı Kaydet” butonuna basın.</p>
+    <p id="portableNotice" role="status" style="margin:8px 0;color:#a24d00;font-weight:700;font-size:13px" hidden="">Değişiklikler var. Kapatmadan önce “Yönetim Dosyasını Kalıcı Kaydet” butonuna basın.</p>
 <div class="admin-shell"><nav class="admin-nav" aria-label="Yönetim bölümleri"><button type="button" class="admin-tab" data-admin-tab="products" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">Ü</span>Ürün Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="page" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▦</span>Müşteri Ayarları</button><button type="button" class="admin-tab" data-admin-tab="prices" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">₺</span>Fiyat Ayarları</button><button type="button" class="admin-tab" data-admin-tab="stock" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▤</span>Stok Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="bulk" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">⇄</span>Toplu Güncelleme</button><button type="button" class="admin-tab" data-admin-tab="excel" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">X</span>Excel Teklifi</button><button type="button" class="admin-tab" data-admin-tab="backup" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">↓</span>Dosya ve Yedek</button><button type="button" class="admin-tab" data-admin-tab="publish" aria-pressed="true"><span class="admin-tab-icon" aria-hidden="true">↗</span>Yayınlama</button></nav><div class="admin-content"><section class="admin-pane" data-admin-pane="products" hidden=""><h3>Ürün Yönetimi</h3><p class="admin-hint">Ürün ekleyin, kategori taşıyın veya ürün kartından bilgileri düzenleyin.</p>    <div class="category-manage admin-only">
       <label for="uploadCategory"><strong>Yükleme bölümü:</strong></label>
       <select id="uploadCategory"><option value="kozmetik">Kozmetik</option><option value="tokalar">Tokalar</option></select>
@@ -611,8 +621,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <nav class="category-nav" aria-label="Katalog bölümleri">
       <button type="button" class="btn btn-outline" id="categoryHomeButton" hidden="" aria-pressed="false">Bölümler</button>
       <button type="button" class="btn btn-outline" data-category="all" aria-pressed="true">Tümü</button>
-      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="false">Kozmetik</button>
-      <button type="button" class="btn btn-outline" data-category="tokalar" aria-pressed="false">Tokalar</button>
+      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="false">Kozmetik <span class="customer-category-count" id="reqKozCount">788</span></button>
+      <button type="button" class="btn btn-outline" data-category="tokalar" aria-pressed="false">Tokalar <span class="customer-category-count" id="reqTokaCount">0</span></button>
+      <div class="category-total" id="customerTotalBadge">Toplam Ürün: <strong id="reqTotal">788</strong></div>
       <span class="category-status" id="categoryStatus" role="status">788 ürün</span>
     </nav>
     <div class="search-wrap">
@@ -658,7 +669,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 </main>
 
-<footer>ROZA KOZMETİK • Dijital Ürün Kataloğu</footer>
+<footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
@@ -698,7 +709,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v62_transfer_20261219";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v63_transfer_20261219";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -1308,7 +1319,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v62_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v63_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1318,7 +1329,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v62-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v63-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1350,7 +1361,7 @@ window.registerRozaChunk = function(arr) {
     const doc=clone.ownerDocument,root=doc.createElement("section");
     root.id="tabletStatic";root.setAttribute("aria-label","Çevrimdışı ürün kataloğu");
     root.dataset.count=String(items.length);
-    const heading=doc.createElement("h2");heading.textContent="Ürün Kataloğu";root.append(heading);
+    const heading=doc.createElement("h2");heading.textContent="Ürün Kataloğu · Toplam "+items.length+" ürün";root.append(heading);
     const note=doc.createElement("p");note.className="tablet-static-note";
     note.textContent="Fotoğraflı çevrimdışı görünüm. Önizleme uygulaması etkileşimli özellikleri desteklemiyorsa ürünleri aşağıdan inceleyebilirsiniz.";root.append(note);
     const nav=doc.createElement("nav");nav.className="tablet-static-nav";
@@ -1425,7 +1436,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v62.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v63.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -2145,6 +2156,9 @@ window.registerRozaChunk = function(arr) {
     const view=stockViewProducts();
     const tokaCount=view.filter(p=>productCategory(p)==="tokalar").length;
     const kozCount=view.length-tokaCount;
+    document.getElementById("reqKozCount").textContent=kozCount.toLocaleString("tr-TR");
+    document.getElementById("reqTokaCount").textContent=tokaCount.toLocaleString("tr-TR");
+    document.getElementById("reqTotal").textContent=view.length.toLocaleString("tr-TR");
     document.getElementById("kozmetikCount").textContent=kozCount.toLocaleString("tr-TR")+" ürün";
     document.getElementById("tokalarCount").textContent=tokaCount.toLocaleString("tr-TR")+" ürün";
     const landing=IS_CLIENT_BUILD&&homeMode&&!q;

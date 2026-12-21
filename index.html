@@ -628,7 +628,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="false" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797847458750-nnn8smj6">
+<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="false" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797847482553-q81c77j8">
 
 <header>
   <div class="top-bar">
@@ -757,10 +757,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <nav class="category-nav" aria-label="Katalog bölümleri">
       <button type="button" class="btn btn-outline" id="categoryHomeButton" hidden="" aria-pressed="false">Bölümler</button>
       <button type="button" class="btn btn-outline" data-category="all" aria-pressed="false">Tümü</button>
-      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="false">Kozmetik <span class="customer-category-count" id="reqKozCount">795</span></button>
+      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="true">Kozmetik <span class="customer-category-count" id="reqKozCount">795</span></button>
       <button type="button" class="btn btn-outline" data-category="tokalar" aria-pressed="false">Tokalar <span class="customer-category-count" id="reqTokaCount">0</span></button>
       <div class="category-total" id="customerTotalBadge">Toplam Ürün: <strong id="reqTotal">795</strong></div>
-      <span class="category-status" id="categoryStatus" role="status">6 sonuç · tüm bölümler</span>
+      <span class="category-status" id="categoryStatus" role="status">795 ürün</span>
     </nav>
     <div class="search-wrap">
       <input type="search" id="searchInput" placeholder="Ürün adı, kod veya barkod ara..." autocomplete="off">
@@ -769,7 +769,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="btn btn-outline" id="btnLayoutToggle" data-mobile-label="2’li" title="Görünümü değiştir">Görünüm: 2'li Izgara</button>
     <select id="clientLayoutSelect" aria-label="Ürün görünümü" title="Ürün görünümü"><option value="single">Tekli</option><option value="grid" selected="">2’li</option><option value="three">3’lü</option><option value="four">4’lü</option><option value="eight">8’li</option></select>
     <div id="catalogSortControls" class="admin-only">
-      <button type="button" class="btn btn-outline" id="catalogSortMode" aria-pressed="false" title="Sıralamak için stokta olan tüm ürünleri filtresiz gösterin.">↕ Sırala</button>
+      <button type="button" class="btn btn-outline" id="catalogSortMode" aria-pressed="false" title="Fotoğrafları sürükleyerek sırala">↕ Sırala</button>
       <button type="button" class="btn btn-outline" id="catalogSortReset" disabled="">Alfabetik Sıraya Dön</button>
     </div>
     <div id="catalogSortNotice" class="admin-only" role="status" hidden="">Fotoğrafı tutup aynı bölümdeki başka bir ürünün önüne veya arkasına bırakın. Dokunmatik ekran için önce taşınacak, sonra hedef fotoğrafı seçin.</div>
@@ -780,7 +780,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="category-tile" data-category="tokalar"><span><strong>Tokalar</strong><small id="tokalarCount">0 ürün</small></span><span class="tile-arrow" aria-hidden="true">→</span></button>
   </section>
   <section class="grid" id="catalogGrid"></section>
-  <div id="catalogMore" hidden=""><button type="button" class="btn btn-outline" id="catalogMoreButton">Daha Fazla Ürün (0)</button></div>
+  <div id="catalogMore" hidden=""><button type="button" class="btn btn-outline" id="catalogMoreButton">Daha Fazla Ürün (771)</button></div>
   <section class="request-panel client-only" id="requestPanel" hidden="">
     <div class="request-top"><h2>Seçtiklerim</h2><button class="btn btn-outline" type="button" id="reqBack">← Kataloğa Dön</button></div>
     <div class="request-summary-row"><p id="requestSummary" role="status"></p><button type="button" class="btn btn-outline client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button></div>

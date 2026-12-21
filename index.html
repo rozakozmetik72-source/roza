@@ -403,10 +403,11 @@
   #clientLayoutSelect{display:none!important;flex:0 0 auto;font:inherit;font-size:13px;font-weight:650;color:var(--dark);background:#fff;border:1px solid var(--border);border-radius:8px;min-height:38px;padding:6px 8px;max-width:90px}
   body.client-mode #clientLayoutSelect,body.customer-preview #clientLayoutSelect{display:block!important}
   body.client-mode #btnLayoutToggle,body.customer-preview #btnLayoutToggle{display:none!important}
-  .client-mode .grid:not(.single-col):not(.four-col):not(.eight-col),.customer-preview .grid:not(.single-col):not(.four-col):not(.eight-col){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .client-mode .grid:not(.single-col):not(.three-col):not(.four-col):not(.eight-col),.customer-preview .grid:not(.single-col):not(.three-col):not(.four-col):not(.eight-col){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.three-col{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .grid.four-col{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .grid.eight-col{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-  .grid.four-col .img-box,.grid.eight-col .img-box{min-height:0}
+  .grid.three-col .img-box,.grid.four-col .img-box,.grid.eight-col .img-box{min-height:0}
   .grid.eight-col .card-body{display:none!important}
   .grid.eight-col .card{border-radius:6px}
   .grid.eight-col .img-box{border-bottom:0}
@@ -443,6 +444,36 @@
   @supports(-webkit-touch-callout:none){
     body #catalogToolbar .search-wrap input,body #clientLayoutSelect{font-size:16px!important}
   }
+
+  /* V67: compact titles, 3-column viewing and landscape comfort. */
+  .client-mode .card-body .prod-title,.customer-preview .card-body .prod-title{font-size:11.5px;line-height:1.32;font-weight:600}
+  .client-mode .grid.three-col .card-body,.customer-preview .grid.three-col .card-body{padding:6px;gap:3px;min-height:0}
+  .client-mode .lb-bottom{padding:5px 8px max(5px,env(safe-area-inset-bottom));gap:4px}
+  .lb-package-controls{gap:7px}
+  .lb-package-controls button{min-width:38px;min-height:36px;padding:4px 10px;font-size:18px;border-radius:8px}
+  .lb-package-count{min-width:54px;gap:0}
+  .lb-package-count strong{font-size:17px}
+  .lb-package-count small{font-size:10px}
+  @media(max-width:600px){
+    .client-mode .card-body .prod-title,.customer-preview .card-body .prod-title{font-size:10.5px;line-height:1.3}
+    .client-mode .grid.three-col,.customer-preview .grid.three-col{gap:6px}
+    .client-mode .grid.three-col .card-body .prod-title,.customer-preview .grid.three-col .card-body .prod-title{font-size:10px}
+    .client-mode .grid.three-col .card-body .prod-barcode,.customer-preview .grid.three-col .card-body .prod-barcode{font-size:9.5px;padding:2px 3px}
+    .client-mode .grid.four-col .card-body .prod-title,.customer-preview .grid.four-col .card-body .prod-title{font-size:9.5px}
+  }
+  @media(orientation:landscape) and (max-height:560px){
+    body.client-mode header{padding:5px 10px}
+    body.client-mode .brand h1{font-size:18px}
+    body.client-mode .brand p{display:none}
+    body.client-mode .brand-badge{width:30px;height:30px;font-size:13px}
+    body.client-mode #catalogToolbar{padding:5px 8px;margin-bottom:7px;gap:5px}
+    body.client-mode .category-nav button{padding:5px 8px}
+    body.client-mode .grid{gap:6px}
+    body.client-mode .grid.eight-col{gap:3px}
+    .lb-top{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+  }
+  #githubCredentialState{font-size:12px;font-weight:650;color:#166534}
+  #githubCredentialHint{font-size:11px;color:var(--muted);line-height:1.45;margin:7px 0 0}
 </style>
 <!-- Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
@@ -539,7 +570,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="true" data-default-layout="grid" class="client-mode" data-roza-revision="1797840308857-e9a5lk2r">
+<body data-price-public="false" data-stock-public="false" data-publication-tax-included="false" data-publication-tax-hidden="true" data-default-layout="grid" class="client-mode" data-roza-revision="1797840944141-hlxj32ks">
 
 <header>
   <div class="top-bar">
@@ -647,10 +678,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p style="margin:5px 0 10px;font-size:12px;color:var(--muted)">rozakozmetik72-source/roza · main · Müşteri bağlantısı değişmez.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <input id="githubToken" type="password" autocomplete="off" spellcheck="false" placeholder="GitHub gizli erişim anahtarı" aria-label="GitHub gizli erişim anahtarı" style="flex:1 1 230px;min-width:0;padding:10px 12px;border:1px solid #b8d2be;border-radius:9px;font-size:13px;">
-        <button type="button" class="btn btn-green" id="btnPublishGithub">↑ GitHub'a Güncelle ve Yayınla</button>
+        <button type="button" class="btn btn-outline" id="btnSaveGithubToken">Anahtarı Kaydet</button>
+        <button type="button" class="btn btn-outline" id="btnChangeGithubToken">Değiştir</button>
         <button type="button" class="btn btn-outline" id="btnForgetGithubToken">Anahtarı Unut</button>
+        <span id="githubCredentialState" role="status">Anahtar kaydedilmedi.</span>
       </div>
-      <p id="githubPublishStatus" role="status" style="margin:8px 0 0;font-size:12px;color:#166534;">Anahtar diske kaydedilmez. Yalnızca açık sekmede kullanılır ve GitHub'a gönderilir.</p>
+      <p id="githubCredentialHint">Yalnızca kendi bilgisayarınızda kaydedin. Anahtar bu yerel dosyanın tarayıcı kaydında şifrelenmeden tutulur; katalog, yedek ve müşteri dosyalarına eklenmez.</p>
+      <div style="margin-top:10px"><button type="button" class="btn btn-green" id="btnPublishGithub">↑ GitHub'a Güncelle ve Yayınla</button></div>
+      <p id="githubPublishStatus" role="status" style="margin:8px 0 0;font-size:12px;color:#166534;">Anahtarı girin veya önceden kaydettiğiniz anahtarla yayınlayın.</p>
     </div>
 </section></div></div>    <div class="progress-wrap" id="progressWrap">
       <div id="progressText">Tam kaliteli fotoğraflar hazırlanıyor (771/788)...</div>
@@ -674,7 +709,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <select id="priceFilter" class="admin-only" aria-label="Fiyat filtresi"><option value="all">Tüm Ürünler</option><option value="priced">Fiyatlılar</option><option value="unpriced">Fiyatsızlar</option></select>
     <button type="button" class="btn btn-outline" id="btnLayoutToggle" data-mobile-label="2’li" title="Görünümü değiştir">Görünüm: 2'li Izgara</button>
-    <select id="clientLayoutSelect" aria-label="Ürün görünümü" title="Ürün görünümü"><option value="single">Tekli</option><option value="grid" selected="">2’li</option><option value="four">4’lü</option><option value="eight">8’li</option></select>
+    <select id="clientLayoutSelect" aria-label="Ürün görünümü" title="Ürün görünümü"><option value="single">Tekli</option><option value="grid" selected="">2’li</option><option value="three">3’lü</option><option value="four">4’lü</option><option value="eight">8’li</option></select>
   </div>
 
   <section class="category-home" id="categoryHome" aria-label="Ürün bölümleri" hidden="">
@@ -721,9 +756,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" style="">
   <div class="lb-top">
-    <div class="lb-title" id="lbTitle">Ürün</div>
+    <div class="lb-title" id="lbTitle">AMOUR ARMUT SÜNGER PF-505  •  6901230129384</div>
     <div class="lb-top-actions">
       <label class="lb-request-pick client-only" id="lbRequestPick"><input type="checkbox" id="lbRequestCheck" aria-label="Görüntülenen ürünü seç"> <span>Seç</span></label>
       <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
@@ -731,7 +766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
   <div class="lb-stage" id="lbStage">
     <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
-    <img id="lbImg" src="" alt="Ürün">
+    <img id="lbImg" src="" alt="Ürün" style="transform: translate(0px, 0px) scale(1);">
     <button type="button" class="lb-nav lb-next" id="lbNext">❯</button>
   </div>
   <div class="lb-bottom">
@@ -764,7 +799,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v66_transfer_20261221";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v67_transfer_20261221";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -1374,7 +1409,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v66_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v67_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1384,7 +1419,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v66-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v67-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1491,7 +1526,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v66.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v67.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -1622,7 +1657,7 @@ window.registerRozaChunk = function(arr) {
     finally{setProgress(false);btnExportFast.disabled=false;}
   };
 
-  // Direct publishing. All credential handling is restricted to the local admin session.
+  // Direct publishing. Optional credentials are kept only in the local file's browser storage.
   // The fixed destination prevents users from accidentally updating another repository.
   const GITHUB_REPO = "rozakozmetik72-source/roza";
   const GITHUB_BRANCH = "main";
@@ -1630,10 +1665,49 @@ window.registerRozaChunk = function(arr) {
   const ghStatus=document.getElementById("githubPublishStatus");
   const ghTokenInput=document.getElementById("githubToken");
   const ghPublishBtn=document.getElementById("btnPublishGithub");
-  let ghSessionToken="";
-  document.getElementById("btnForgetGithubToken").onclick=()=>{
-    ghSessionToken="";ghTokenInput.value="";ghStatus.textContent="Anahtar unutuldu. Yeni yayın için anahtar girin.";
-  };
+  const ghCredentialKey="roza.github.localToken.v1";
+  const ghCredentialState=document.getElementById("githubCredentialState");
+  const ghSaveTokenBtn=document.getElementById("btnSaveGithubToken");
+  const ghChangeTokenBtn=document.getElementById("btnChangeGithubToken");
+  const ghForgetTokenBtn=document.getElementById("btnForgetGithubToken");
+  const ghCanPersist=!IS_CLIENT_BUILD&&location.protocol==="file:";
+  let ghSessionToken="",ghSavedToken="";
+  function ghCredentialUI(){
+    ghTokenInput.placeholder=ghSavedToken?"Kayıtlı anahtar • yeni anahtar girebilirsiniz":ghSessionToken?"Bu oturumda anahtar hazır":"GitHub gizli erişim anahtarı";
+    ghCredentialState.textContent=ghSavedToken?"✓ Anahtar kayıtlı":ghSessionToken?"Anahtar yalnızca bu oturumda hazır":"Anahtar kaydedilmedi.";
+    ghSaveTokenBtn.disabled=githubPublishing||!ghCanPersist;
+    ghChangeTokenBtn.disabled=githubPublishing;
+    ghForgetTokenBtn.disabled=githubPublishing;
+  }
+  if(!IS_CLIENT_BUILD){
+    if(ghCanPersist){
+      try{ghSavedToken=localStorage.getItem(ghCredentialKey)||"";ghSessionToken=ghSavedToken;}catch(e){}
+    }
+    ghCredentialUI();
+    ghSaveTokenBtn.onclick=()=>{
+      if(!ghCanPersist||githubPublishing)return;
+      const next=ghTokenInput.value.trim()||ghSessionToken;
+      if(!next){ghStatus.textContent="Önce GitHub anahtarını girin.";ghTokenInput.focus();return;}
+      if(!confirm("GitHub anahtarını bu tarayıcıda şifrelenmeden kaydetmek istiyor musunuz? Yalnızca size ait bilgisayarda kullanın."))return;
+      try{
+        localStorage.setItem(ghCredentialKey,next);
+        ghSavedToken=next;ghSessionToken=next;ghTokenInput.value="";ghTokenInput.removeAttribute("value");
+        ghCredentialUI();ghStatus.textContent="Anahtar kaydedildi. Bir sonraki yayında tekrar girmeniz gerekmez.";
+      }catch(e){ghSessionToken=next;ghCredentialUI();ghStatus.textContent="Tarayıcı kalıcı kayda izin vermedi. Anahtar yalnızca bu oturumda kullanılabilir.";}
+    };
+    ghChangeTokenBtn.onclick=()=>{
+      if(githubPublishing)return;
+      ghTokenInput.value="";ghTokenInput.placeholder="Yeni GitHub anahtarını girin";
+      ghStatus.textContent="Yeni anahtarı yazıp Anahtarı Kaydet'e basın. O zamana kadar eski kayıt korunur.";ghTokenInput.focus();
+    };
+    ghForgetTokenBtn.onclick=()=>{
+      if(githubPublishing)return;
+      try{if(ghCanPersist)localStorage.removeItem(ghCredentialKey);}
+      catch(e){ghStatus.textContent="Tarayıcı kaydı silinemedi. Tarayıcı site verilerini temizleyin.";return;}
+      ghSessionToken="";ghSavedToken="";ghTokenInput.value="";ghTokenInput.removeAttribute("value");ghCredentialUI();
+      ghStatus.textContent="Anahtar unutuldu. Yeni yayın için anahtar girin.";
+    };
+  }
   function clearGithubCredentialInClone(clone) {
     for(const id of ["categoryHome","catalogMore","backToTop"])clone.querySelector("#"+id).hidden=true;
     clone.querySelector("#catalogGrid").hidden=false;
@@ -1664,10 +1738,11 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#excelTaxRate").setAttribute("value","");clone.querySelector("#excelTaxDialog")?.removeAttribute("open");
 
     const field=clone.querySelector("#githubToken");
-    if(field){field.value="";field.removeAttribute("value");field.removeAttribute("disabled");}
-    clone.querySelector("#btnPublishGithub")?.removeAttribute("disabled");
+    if(field){field.value="";field.removeAttribute("value");field.removeAttribute("disabled");field.placeholder="GitHub gizli erişim anahtarı";}
+    for(const id of ["btnPublishGithub","btnSaveGithubToken","btnChangeGithubToken","btnForgetGithubToken"])clone.querySelector("#"+id)?.removeAttribute("disabled");
+    const credentialState=clone.querySelector("#githubCredentialState");if(credentialState)credentialState.textContent="Anahtar kaydedilmedi.";
     const status=clone.querySelector("#githubPublishStatus");
-    if(status)status.textContent="Anahtar diske kaydedilmez. Yalnızca açık sekmede kullanılır ve GitHub'a gönderilir.";
+    if(status)status.textContent="Anahtarı girin veya önceden kaydettiğiniz anahtarla yayınlayın.";
   }
   function ghSetStatus(message,pct) {
     ghStatus.textContent=message;
@@ -1845,7 +1920,7 @@ window.registerRozaChunk = function(arr) {
     if(!token){alert("GitHub gizli erişim anahtarını bu alana yapıştırın.");ghTokenInput.focus();return;}
     if(!confirm((pricePublic?"FİYATLI"+publicationTaxSuffix()+" (fiyat farkı % "+publicationRate+")":"FİYATSIZ")+" yayın · Stok "+(stockPublic?"görünür":"gizli")+": "+activeProducts().length+" ürünü mevcut ROZA müşteri bağlantısında yayınla?\n\nGörüntü kalitesi korunacak. Eski ana sayfa, tüm yüklemeler tamamlanana kadar değişmeyecek."))return;
     ghSessionToken=token;ghTokenInput.value="";ghTokenInput.removeAttribute("value");
-    githubPublishing=true;ghPublishBtn.disabled=true;ghTokenInput.disabled=true;
+    githubPublishing=true;ghPublishBtn.disabled=true;ghTokenInput.disabled=true;ghCredentialUI();
     try{
       ghSetStatus("GitHub bağlantısı kontrol ediliyor...",1);
       const result=await ghPublishProducts(token,activeProducts(),products.filter(p=>p.stockOut===true));
@@ -1853,10 +1928,15 @@ window.registerRozaChunk = function(arr) {
       showToast("GitHub güncellendi. Yayının tamamlanmasını bekleyin.");
     }catch(e){
       const safe=String(e.message||e).replaceAll(token,"[gizli]");
-      if(/anahtarı geçersiz|izin vermedi/.test(safe))ghSessionToken="";
+      if(/anahtarı geçersiz|izin vermedi/.test(safe)){
+        ghSessionToken="";
+        if(/anahtarı geçersiz/.test(safe)&&token===ghSavedToken){
+          try{if(ghCanPersist)localStorage.removeItem(ghCredentialKey);ghSavedToken="";}catch(e){}
+        }
+      }
       ghStatus.textContent="Yayın tamamlanamadı: "+safe;alert("Yayın tamamlanamadı: "+safe);
     }finally{
-      token="";githubPublishing=false;ghPublishBtn.disabled=false;ghTokenInput.disabled=false;setProgress(false);
+      token="";githubPublishing=false;ghPublishBtn.disabled=false;ghTokenInput.disabled=false;ghCredentialUI();setProgress(false);
     }
   };
 
@@ -1963,9 +2043,10 @@ window.registerRozaChunk = function(arr) {
   function publicationTaxSuffix(prefix=" · ",suffix=""){const label=publicationTaxLabel();return label?prefix+label+suffix:"";}
   function publicationPrice(k,rate=publicationRate){return adjustedPrice(k,rate);}
   function setCatalogLayout(mode){
-    if(!["single","grid","four","eight"].includes(mode))mode="grid";
+    if(!["single","grid","three","four","eight"].includes(mode))mode="grid";
     singleCol=mode==="single";
     catalogGrid.classList.toggle("single-col",singleCol);
+    catalogGrid.classList.toggle("three-col",mode==="three");
     catalogGrid.classList.toggle("four-col",mode==="four");
     catalogGrid.classList.toggle("eight-col",mode==="eight");
     btnLayoutToggle.textContent=singleCol?"Görünüm: Tekli Büyük":"Görünüm: 2'li Izgara";
@@ -2398,15 +2479,31 @@ window.registerRozaChunk = function(arr) {
     window.visualViewport.addEventListener("resize",fitLightboxViewport);
     window.visualViewport.addEventListener("scroll",fitLightboxViewport);
   }
-  function openLightbox(idx) {
+  // Internal browser history: Back closes the active customer panel first,
+  // but does not trap customers on the main catalog.
+  const rozaHistorySession=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+  function customerHistoryPush(view,extra={}){
+    if(!IS_CLIENT_BUILD)return;
+    try{history.pushState({rozaSession:rozaHistorySession,rozaView:view,...extra},"");}catch(e){}
+  }
+  function customerHistoryClose(view){
+    if(!IS_CLIENT_BUILD)return;
+    try{const state=history.state;if(state?.rozaSession===rozaHistorySession&&state.rozaView===view)history.back();}catch(e){}
+  }
+  function openLightbox(idx,fromHistory=false) {
+    if(!filteredList.length)return;
+    const wasOpen=lightbox.classList.contains("open");
     if(document.activeElement===searchInput)searchInput.blur();
     showSlide(idx);lightbox.classList.add("open");fitLightboxViewport();
     requestAnimationFrame(fitLightboxViewport);
+    if(!wasOpen&&fromHistory!==true)customerHistoryPush("photo",{productId:String(filteredList[currentLbIndex].id)});
   }
-  function closeLightbox() {
+  function closeLightbox(fromHistory=false) {
+    const wasOpen=lightbox.classList.contains("open");
     lightbox.classList.remove("open");lbImg.src="";
     for(const prop of ["left","top","right","bottom","width","height"])lightbox.style.removeProperty(prop);
     dragging=false;pinchDist=0;
+    if(wasOpen&&fromHistory!==true)customerHistoryClose("photo");
   }
 
   document.getElementById("lbClose").onclick = closeLightbox;
@@ -2561,8 +2658,9 @@ window.registerRozaChunk = function(arr) {
     }
     reqEl("reqName").value=requestName;refreshRequest();
   }
-  function showRequest(open){
+  function showRequest(open,fromHistory=false){
     if(!IS_CLIENT_BUILD)return;
+    const wasOpen=requestOpen;
     if(open&&!requestOpen){requestScroll=window.scrollY;requestRendered=renderedCount;}
     requestOpen=open;
     if(!open){reqEl("reqContacts").hidden=true;reqEl("offlinePanel").hidden=true;reqEl("offlineToggle").setAttribute("aria-expanded","false");}
@@ -2573,9 +2671,22 @@ window.registerRozaChunk = function(arr) {
     if(open){categoryHome.hidden=true;moreWrap.hidden=true;renderRequest();window.scrollTo(0,0);}
     else{renderCatalog();while(!catalogGrid.hidden&&renderedCount<Math.min(requestRendered,filteredList.length))appendCatalogBatch();window.scrollTo(0,requestScroll);}
     refreshRequest();
+    if(wasOpen!==open&&fromHistory!==true){
+      if(open)customerHistoryPush("request");else customerHistoryClose("request");
+    }
   }
   reqEl("reqListButton").onclick=()=>showRequest(!requestOpen);
   reqEl("reqBack").onclick=()=>showRequest(false);
+  if(IS_CLIENT_BUILD)window.addEventListener("popstate",e=>{
+    const state=e.state,view=state?.rozaSession===rozaHistorySession?state.rozaView:null;
+    if(lightbox.classList.contains("open")&&view!=="photo")closeLightbox(true);
+    if(requestOpen&&view!=="request")showRequest(false,true);
+    if(view==="request"&&!requestOpen)showRequest(true,true);
+    if(view==="photo"&&!lightbox.classList.contains("open")){
+      const index=filteredList.findIndex(item=>String(item.id)===state.productId);
+      if(index>=0)openLightbox(index,true);
+    }
+  });
   function requireRequestName(){
     const input=reqEl("reqName");
     if(requestName.trim()){input.setCustomValidity("");return true;}

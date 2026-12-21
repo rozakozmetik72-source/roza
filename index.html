@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" style="--header-height: 84.3576431274414px;"><head>
+<html lang="tr" style="--header-height: 84.390625px;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>KOZMETİK ROZA — Dijital Ürün Kataloğu</title>
@@ -649,7 +649,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797856678717-mckahc43">
+<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797867288740-13un39eb">
 
 <header>
   <div class="top-bar">
@@ -665,7 +665,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <div class="controls">
       <div class="header-selection admin-only">
-        <button type="button" class="btn btn-glass" id="btnClearSelection" aria-pressed="true">Seçimi Kaldır</button>
+        <button type="button" class="btn btn-glass" id="btnClearSelection" aria-pressed="false">☑ Seç</button>
         <button type="button" class="btn btn-danger" id="btnDeleteSelected" disabled="">🗑️ Seçilenleri Sil (<span id="selectedCount">0</span>)</button>
         <div class="total-products" role="status">Toplam Ürün: <strong id="totalProductCount">782</strong></div>
       </div>
@@ -778,10 +778,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <nav class="category-nav" aria-label="Katalog bölümleri">
       <button type="button" class="btn btn-outline" id="categoryHomeButton" hidden="" aria-pressed="false">Bölümler</button>
       <button type="button" class="btn btn-outline" data-category="all" aria-pressed="false">Tümü</button>
-      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="false">Kozmetik <span class="customer-category-count" id="reqKozCount">782</span></button>
+      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="true">Kozmetik <span class="customer-category-count" id="reqKozCount">782</span></button>
       <button type="button" class="btn btn-outline" data-category="tokalar" aria-pressed="false">Tokalar <span class="customer-category-count" id="reqTokaCount">0</span></button>
       <div class="category-total" id="customerTotalBadge">Toplam Ürün: <strong id="reqTotal">782</strong></div>
-      <span class="category-status" id="categoryStatus" role="status">4 sonuç · tüm bölümler</span>
+      <span class="category-status" id="categoryStatus" role="status">782 ürün</span>
     </nav>
     <div class="search-wrap">
       <input type="search" id="searchInput" placeholder="Ürün adı, kod veya barkod ara..." autocomplete="off">
@@ -790,7 +790,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="btn btn-outline" id="btnLayoutToggle" data-mobile-label="2’li" title="Görünümü değiştir">Görünüm: 2'li Izgara</button>
     <select id="clientLayoutSelect" aria-label="Ürün görünümü" title="Ürün görünümü"><option value="single">Tekli</option><option value="grid" selected="">2’li</option><option value="three">3’lü</option><option value="four">4’lü</option><option value="eight">8’li</option></select>
     <div id="catalogSortControls" class="admin-only">
-      <button type="button" class="btn btn-outline" id="catalogSortMode" aria-pressed="false" title="Sıralamak için stokta olan tüm ürünleri filtresiz gösterin.">↕ Sırala</button>
+      <button type="button" class="btn btn-outline" id="catalogSortMode" aria-pressed="false" title="Fotoğrafları sürükleyerek sırala">↕ Sırala</button>
       <button type="button" class="btn btn-outline" id="catalogSortReset" disabled="">Alfabetik Sıraya Dön</button>
     </div>
     <div id="catalogSortNotice" class="admin-only" role="status" hidden="">Fotoğrafı tutup aynı bölümdeki başka bir ürünün önüne veya arkasına bırakın. Dokunmatik ekran için önce taşınacak, sonra hedef fotoğrafı seçin.</div>
@@ -800,14 +800,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="category-tile" data-category="kozmetik"><span><strong>Kozmetik</strong><small id="kozmetikCount">782 ürün</small></span><span class="tile-arrow" aria-hidden="true">→</span></button>
     <button type="button" class="category-tile" data-category="tokalar"><span><strong>Tokalar</strong><small id="tokalarCount">0 ürün</small></span><span class="tile-arrow" aria-hidden="true">→</span></button>
   </section>
-  <section class="grid four-col" id="catalogGrid"></section>
-  <div id="catalogMore" hidden=""><button type="button" class="btn btn-outline" id="catalogMoreButton">Daha Fazla Ürün (0)</button></div>
+  <section class="grid" id="catalogGrid"></section>
+  <div id="catalogMore" hidden=""><button type="button" class="btn btn-outline" id="catalogMoreButton">Daha Fazla Ürün (758)</button></div>
   <section class="request-panel client-only" id="requestPanel" hidden="">
     <div class="request-top"><h2>Seçtiklerim</h2><button class="btn btn-outline" type="button" id="reqBack">← Kataloğa Dön</button></div>
     <div class="request-summary-row"><p id="requestSummary" role="status"></p><button type="button" class="btn btn-outline client-only" id="offlineToggle" hidden="" aria-controls="offlinePanel" aria-expanded="false" aria-label="Çevrimdışı katalog" title="Çevrimdışı katalog">↓ <span>Çevrimdışı</span></button></div>
   <section id="offlinePanel" hidden="" class="client-only" aria-label="Çevrimdışı katalog">
     <div class="offline-panel-heading"><strong>Çevrimdışı Katalog</strong><button type="button" id="offlineClose" class="btn btn-outline" aria-label="Kapat">×</button></div>
     <span id="offlineStatus" role="status">Çevrimdışı hazırlanıyor…</span>
+    <small class="admin-hint">İlk indirmeden sonra internet varken uygulama açıkken otomatik güncellenir.</small>
     <button type="button" class="btn btn-outline" id="offlinePrepare" disabled="">↓ Çevrimdışı Hazırla</button>
   </section>
 
@@ -840,9 +841,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" style="">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
-    <div class="lb-title" id="lbTitle">RİPOSTE LEA WOMEN  100 ML  •  8681480122042</div>
+    <div class="lb-title" id="lbTitle">Ürün</div>
     <div class="lb-top-actions">
       <label class="lb-request-pick client-only" id="lbRequestPick"><input type="checkbox" id="lbRequestCheck" aria-label="Görüntülenen ürünü seç"> <span>Seç</span></label>
       <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
@@ -850,7 +851,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
   <div class="lb-stage" id="lbStage">
     <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
-    <img id="lbImg" src="" alt="Ürün" style="transform: translate(0px, 0px) scale(1);">
+    <img id="lbImg" src="" alt="Ürün">
     <button type="button" class="lb-nav lb-next" id="lbNext">❯</button>
   </div>
   <div class="lb-bottom">
@@ -859,7 +860,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="btn btn-glass admin-only" id="zoomIn">+</button>
     <button type="button" class="btn btn-white admin-only" id="zoomReset">Sıfırla</button>
     <div class="lb-package-controls client-only">
-      <button type="button" class="btn btn-glass" id="lbPackageMinus" aria-label="Paket azalt" disabled="">−</button>
+      <button type="button" class="btn btn-glass" id="lbPackageMinus" aria-label="Paket azalt">−</button>
       <div class="lb-package-count" aria-live="polite"><small>Paket</small><strong id="lbPackageCount">0</strong></div>
       <button type="button" class="btn btn-white" id="lbPackagePlus" aria-label="Paket artır">+</button>
     </div>
@@ -901,7 +902,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v73_snapshot_1797852928539_mssxqh";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v74_transfer_20261221";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -1709,7 +1710,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v73_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v74_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1719,7 +1720,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v73-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v74-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1830,7 +1831,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v73.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v74.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -2168,7 +2169,7 @@ window.registerRozaChunk = function(arr) {
     return html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
   }
   function rozaPwaAssets(){
-    const worker="\"use strict\";\nconst ROOT=new URL(\"./\",self.registration.scope).href;\nconst META=\"roza-offline-meta-v1\";\nconst POINTER=new URL(\"__roza_offline_ready__\",ROOT).href;\nasync function currentCache(){\n  try{\n    const meta=await caches.open(META),res=await meta.match(POINTER);\n    if(!res)return null;\n    const info=await res.json();\n    if(!info.cacheName||!info.cacheName.startsWith(\"roza-offline-data-\"))return null;\n    if(!(await caches.has(info.cacheName)))return null;\n    return await caches.open(info.cacheName);\n  }catch(e){return null;}\n}\nself.addEventListener(\"install\",e=>e.waitUntil(self.skipWaiting()));\nself.addEventListener(\"activate\",e=>e.waitUntil(self.clients.claim()));\nself.addEventListener(\"fetch\",e=>{\n  if(e.request.method!==\"GET\")return;\n  const u=new URL(e.request.url),root=new URL(ROOT);\n  if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;\n  const isHome=u.href.split(/[?#]/)[0]===ROOT||u.href.split(/[?#]/)[0]===new URL(\"index.html\",ROOT).href;\n  if(e.request.mode===\"navigate\"&&isHome){\n    e.respondWith((async()=>{\n      try{const response=await fetch(e.request);if(response.ok)return response;const cache=await currentCache();return (cache&&await cache.match(ROOT))||response;}\n      catch(err){const cache=await currentCache(),saved=cache&&await cache.match(ROOT);return saved||new Response(\"ROZA katalo\u011fu hen\u00fcz \u00e7evrimd\u0131\u015f\u0131 haz\u0131rlanmad\u0131. \u0130nternete ba\u011flan\u0131p \u00c7evrimd\u0131\u015f\u0131 Haz\u0131rla d\u00fc\u011fmesine bas\u0131n.\",{status:503,headers:{\"Content-Type\":\"text/plain; charset=utf-8\"}});}\n    })());return;\n  }\n  if(u.pathname.startsWith(new URL(\"images/\",ROOT).pathname)){\n    // The filenames are content-addressed. Cached images remain valid across publications.\n    e.respondWith((async()=>{const cache=await currentCache(),hit=cache&&await cache.match(e.request);return hit||fetch(e.request);})());\n  }\n});\n";
+    const worker="\"use strict\";\nconst ROOT=new URL(\"./\",self.registration.scope).href;\nconst META=\"roza-offline-meta-v1\";\nconst POINTER=new URL(\"__roza_offline_ready__\",ROOT).href;\nasync function currentCache(){\n  try{\n    const meta=await caches.open(META),res=await meta.match(POINTER);\n    if(!res)return null;\n    const info=await res.json();\n    if(!info.cacheName||!info.cacheName.startsWith(\"roza-offline-data-\"))return null;\n    if(!(await caches.has(info.cacheName)))return null;\n    return await caches.open(info.cacheName);\n  }catch(e){return null;}\n}\nself.addEventListener(\"install\",e=>e.waitUntil(self.skipWaiting()));\nself.addEventListener(\"activate\",e=>e.waitUntil(self.clients.claim()));\nself.addEventListener(\"fetch\",e=>{\n  if(e.request.method!==\"GET\")return;\n  const u=new URL(e.request.url),root=new URL(ROOT);\n  if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;\n  const isHome=u.href.split(/[?#]/)[0]===ROOT||u.href.split(/[?#]/)[0]===new URL(\"index.html\",ROOT).href;\n  if(e.request.mode===\"navigate\"&&isHome){\n    e.respondWith((async()=>{\n      try{const response=await fetch(e.request,{cache:\"no-cache\"});if(response.ok)return response;const cache=await currentCache();return (cache&&await cache.match(ROOT))||response;}\n      catch(err){const cache=await currentCache(),saved=cache&&await cache.match(ROOT);return saved||new Response(\"ROZA katalo\u011fu hen\u00fcz \u00e7evrimd\u0131\u015f\u0131 haz\u0131rlanmad\u0131. \u0130nternete ba\u011flan\u0131p \u00c7evrimd\u0131\u015f\u0131 Haz\u0131rla d\u00fc\u011fmesine bas\u0131n.\",{status:503,headers:{\"Content-Type\":\"text/plain; charset=utf-8\"}});}\n    })());return;\n  }\n  if(u.pathname.startsWith(new URL(\"images/\",ROOT).pathname)){\n    // The filenames are content-addressed. Cached images remain valid across publications.\n    e.respondWith((async()=>{const cache=await currentCache(),hit=cache&&await cache.match(e.request);return hit||fetch(e.request);})());\n  }\n});\n";
     const manifest=JSON.stringify({id:"./",name:"ROZA KOZMETİK Katalog",short_name:"ROZA Katalog",start_url:"./",scope:"./",display:"standalone",background_color:"#fff",theme_color:"#d31c6c",icons:[{src:"./roza-icon-192.png",sizes:"192x192",type:"image/png"},{src:"./roza-icon-512.png",sizes:"512x512",type:"image/png"}]});
     const icon=size=>{
       const c=document.createElement("canvas");c.width=size;c.height=size;const ctx=c.getContext("2d");
@@ -2238,7 +2239,7 @@ window.registerRozaChunk = function(arr) {
       }
       // Only the final staging commit includes the new public index and removes obsolete managed images.
       ghSetStatus("Müşteri kataloğu hazırlanıyor...",89);
-      await stageCommit([index,...rozaPwaAssets()],deletions,"Roza katalog ve çevrimdışı uygulama güncellemesi ("+snapshot.length+" ürün)");
+      await stageCommit([index,{path:"roza-revision.json",contents:ghTextBase64(JSON.stringify({revision,count:manifest.length}))},...rozaPwaAssets()],deletions,"Roza katalog ve çevrimdışı uygulama güncellemesi ("+snapshot.length+" ürün)");
       const latest=await ghRequest(token,mainRef);
       if(latest.object.sha!==originalHead)throw Error("Ana dal başka bir işlemle güncellendi. Mevcut site değiştirilmedi. Yeniden yayınlayın.");
       ghSetStatus("Katalog tek seferde yayına alınıyor...",96);
@@ -3313,80 +3314,130 @@ window.registerRozaChunk = function(arr) {
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)openOfflinePanel(false);});
     if(!("serviceWorker" in navigator)||!("caches" in window)){button.disabled=true;status.textContent="Bu tarayıcı çevrimdışı uygulamayı desteklemiyor.";return;}
     const root=new URL("./",location.href).href,metaName="roza-offline-meta-v1",pointer=new URL("__roza_offline_ready__",root).href;
-    const indexURL=new URL("index.html",root).href;
-    let busy=false,registration=null;
+    const indexURL=new URL("index.html",root).href,revisionURL=new URL("roza-revision.json",root).href;
+    const rootURL=new URL(root),lockName="roza-offline-sync:"+root;
+    let busy=false,registration=null,lastCheck=0;
+    const validRevision=value=>typeof value==="string"&&/^\d{10,16}-[a-z0-9]{1,20}$/.test(value);
+    const revisionTime=value=>validRevision(value)?Number(value.split("-")[0]):0;
+    function imagePaths(rows){
+      if(!Array.isArray(rows)||!rows.length||rows.some(p=>!p||typeof p.src!=="string"))throw Error("Katalog ürün verisi geçersiz.");
+      const paths=[...new Set(rows.map(p=>new URL(p.src,root).href))];
+      if(paths.some(path=>{const u=new URL(path);return u.origin!==rootURL.origin||!u.pathname.startsWith(rootURL.pathname+"images/")||!/^roza-[a-f0-9]{40}\.(webp|jpg|png|gif|avif|bmp)$/.test(u.pathname.split("/").pop())||u.search||u.hash;}))throw Error("Katalogda geçersiz fotoğraf adresi var.");
+      return paths;
+    }
     async function getSaved(){
-      try{const meta=await caches.open(metaName),response=await meta.match(pointer);return response?await response.json():null;}catch(e){return null;}
+      try{const meta=await caches.open(metaName),response=await meta.match(pointer);const info=response?await response.json():null;
+        return info&&typeof info.cacheName==="string"&&info.cacheName.startsWith("roza-offline-data-")&&validRevision(info.revision)?info:null;
+      }catch(e){return null;}
     }
-    async function checkSaved(){
-      const info=await getSaved();
-      if(!info||!info.cacheName||!(await caches.has(info.cacheName)))return false;
+    async function completeCache(info){
+      if(!info||!(await caches.has(info.cacheName)))return null;
       const cache=await caches.open(info.cacheName);
-      if(!(await cache.match(root)))return false;
-      if(info.revision===revision&&info.count===products.length){
-        // Ensure the individual image entries have not disappeared from storage.
-        const paths=[...new Set(products.map(p=>new URL(p.src,root).href))],keys=new Set((await cache.keys()).map(r=>r.url));
-        if(!paths.every(path=>keys.has(path))){status.textContent="Çevrimdışı fotoğraflar eksik. Yeniden hazırlayın.";return false;}
-        status.textContent=(navigator.onLine?"✓ Çevrimdışı hazır":"✓ İnternetsiz katalog açık")+" · "+products.length+" ürün";
-        button.textContent="Çevrimdışı Güncelle";return true;
+      if(!(await cache.match(root)))return null;
+      // V73 packages lack a saved path list; recover it from the saved HTML.
+      let paths=info.paths;
+      if(!Array.isArray(paths)){
+        const html=await (await cache.match(root)).text(),doc=new DOMParser().parseFromString(html,"text/html");
+        if(doc.body.dataset.rozaRevision!==info.revision)return null;
+        paths=imagePaths(JSON.parse(doc.getElementById("embedded-catalog-data")?.textContent||"[]"));
       }
-      status.textContent="Yeni katalog var. İnternet varken Çevrimdışı Güncelle'ye basın.";button.textContent="Çevrimdışı Güncelle";return false;
+      const keys=new Set((await cache.keys()).map(r=>r.url));
+      return paths.length===info.images&&paths.every(path=>keys.has(path))?cache:null;
     }
-    try{
-      registration=await navigator.serviceWorker.register(new URL("roza-sw.js",root),{scope:root});
-      await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error("Uygulama başlatılamadı. Sayfayı yenileyin.")),15000))]);
-      button.disabled=false;
-      if(!(await checkSaved())&&status.textContent==="Çevrimdışı hazırlanıyor…")status.textContent="İlk indirme için internet gerekir. Ana ekrandaki uygulama içinde hazırlayın.";
-    }catch(err){status.textContent="Çevrimdışı özellik açılamadı: "+err.message;button.disabled=true;return;}
-    button.onclick=async()=>{
-      if(busy)return;
-      if(!navigator.onLine){status.textContent="Güncellemek için internete bağlanın.";return;}
-      busy=true;button.disabled=true;
-      const cacheName="roza-offline-data-"+revision+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6);
+    async function readyStatus(info){
+      button.textContent="Çevrimdışı Güncelle";
+      status.textContent=(navigator.onLine?"✓ Çevrimdışı hazır · Otomatik güncelleme açık":"✓ İnternetsiz katalog açık")+" · "+info.count+" ürün"+(info.revision!==revision?" · En yeni katalog yeniden açınca görüntülenir.":"");
+    }
+    async function fetchFresh(url,opts={}){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+      try{return await fetch(url,{cache:"no-store",signal:controller.signal,...opts});}finally{clearTimeout(timer);}
+    }
+    async function currentPublication(){
+      // Check the tiny revision file first; the main HTML is only needed for a changed or damaged package.
+      try{
+        const res=await fetchFresh(revisionURL);
+        if(res.ok){const data=await res.json();if(validRevision(data.revision)&&Number.isSafeInteger(data.count)&&data.count>0)return data;}
+      }catch(err){}
+      return null;
+    }
+    async function downloadLatest(manual){
+      let old=await getSaved();
+      if(!manual&&!old)return; // First download remains an explicit, user-controlled action.
+      let oldCache=null;try{oldCache=await completeCache(old);}catch(err){}
+      const marker=await currentPublication();
+      if(oldCache&&marker&&old.revision===marker.revision&&old.count===marker.count){await readyStatus(old);return;}
+      if(oldCache&&marker&&revisionTime(marker.revision)<revisionTime(old.revision)){await readyStatus(old);return;}
+      const response=await fetchFresh(indexURL);
+      if(!response.ok)throw Error("Katalog indirilemedi ("+response.status+").");
+      const html=await response.clone().text(),doc=new DOMParser().parseFromString(html,"text/html"),target=doc.body.dataset.rozaRevision;
+      if(!validRevision(target)||!doc.body.classList.contains("client-mode"))throw Error("Yayın verisi doğrulanamadı.");
+      const rows=JSON.parse(doc.getElementById("embedded-catalog-data")?.textContent||"[]"),paths=imagePaths(rows);
+      if(marker&&(marker.revision!==target||marker.count!==rows.length))throw Error("Yeni yayın hazırlanıyor. Biraz sonra tekrar denenecek.");
+      if(oldCache&&revisionTime(target)<revisionTime(old.revision)){await readyStatus(old);return;}
+      if(oldCache&&old.revision===target&&old.count===rows.length){await readyStatus(old);return;}
+      if(manual)try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(err){}
+      const cacheName="roza-offline-data-"+target+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
       let committed=false;
       try{
-        status.textContent="Katalog hazırlanıyor… Uygulamayı kapatmayın.";
-        try{if(navigator.storage?.persist)await navigator.storage.persist();}catch(err){}
-        const old=await getSaved(),oldCache=old?.cacheName&&await caches.has(old.cacheName)?await caches.open(old.cacheName):null;
         const cache=await caches.open(cacheName);
-        // Get the actual current HTML and require the same publication revision.
-        const response=await fetch(indexURL,{cache:"reload"});
-        if(!response.ok)throw Error("Katalog indirilemedi ("+response.status+").");
-        const html=await response.clone().text();
-        if(!html.includes('data-roza-revision="'+revision+'"'))throw Error("Site güncellendi. Sayfayı yenileyip tekrar deneyin.");
         await cache.put(root,response.clone());await cache.put(indexURL,response);
-        const rootURL=new URL(root),paths=[...new Set(products.map(p=>new URL(p.src,root).href))];
-        if(paths.some(path=>{const u=new URL(path);return u.origin!==rootURL.origin||!u.pathname.startsWith(rootURL.pathname+"images/");}))throw Error("Katalogda geçersiz fotoğraf adresi var.");
         let next=0,done=0,failed=null;
+        status.textContent=manual?"Katalog hazırlanıyor…":"Yeni katalog otomatik güncelleniyor…";
         const workers=Array.from({length:Math.min(4,paths.length)},async()=>{
           while(!failed){
-            const i=next++;if(i>=paths.length)return;
-            const path=paths[i];
+            const i=next++;if(i>=paths.length)return;const path=paths[i];
             try{
+              // Content-addressed images are immutable; unchanged bytes are reused.
               let photo=oldCache&&await oldCache.match(path);
-              if(!photo)photo=await fetch(path,{cache:"reload"});
+              if(!photo)photo=await fetchFresh(path);
               if(!photo.ok||!String(photo.headers.get("Content-Type")||"").toLowerCase().startsWith("image/"))throw Error("Fotoğraf indirilemedi: "+path.split("/").pop());
               await cache.put(path,photo);done++;
-              status.textContent="Çevrimdışı indiriliyor · "+done+" / "+paths.length+" fotoğraf. Uygulamayı açık tutun.";
+              status.textContent=(manual?"Çevrimdışı indiriliyor":"Otomatik güncelleniyor")+" · "+done+" / "+paths.length+" fotoğraf";
             }catch(err){failed=err;}
           }
         });
         await Promise.all(workers);if(failed)throw failed;
         if(done!==paths.length)throw Error("Fotoğrafların bir kısmı indirilemedi.");
-        const meta=await caches.open(metaName);
-        await meta.put(pointer,new Response(JSON.stringify({cacheName,revision,count:products.length,images:paths.length}),{headers:{"Content-Type":"application/json"}}));
-        committed=true;
-        // Previous package stays intact until all files have been verified.
-        if(old?.cacheName&&old.cacheName!==cacheName&&old.cacheName.startsWith("roza-offline-data-"))try{await caches.delete(old.cacheName);}catch(err){}
-        status.textContent="✓ Çevrimdışı hazır · "+products.length+" ürün. Uçak modunda test edebilirsiniz.";button.textContent="Çevrimdışı Güncelle";
+        // Avoid replacing a newer package if a second tab updated independently.
+        const current=await getSaved();
+        if(current&&(current.revision===target||revisionTime(current.revision)>revisionTime(target))&&current.cacheName!==old?.cacheName){
+          let fresh=null;try{fresh=await completeCache(current);}catch(err){}
+          if(fresh){await readyStatus(current);return;}
+        }
+        const meta=await caches.open(metaName),info={cacheName,revision:target,count:rows.length,images:paths.length,paths};
+        await meta.put(pointer,new Response(JSON.stringify(info),{headers:{"Content-Type":"application/json"}}));committed=true;
+        // A failed update never touches the old complete package.
+        if(old?.cacheName&&old.cacheName!==cacheName)try{await caches.delete(old.cacheName);}catch(err){}
+        await readyStatus(info);
         if(!navigator.serviceWorker.controller)status.textContent+=" Uygulamayı internet açıkken bir kez kapatıp yeniden açın.";
-      }catch(err){
-        if(!committed)try{await caches.delete(cacheName);}catch(e){}
-        status.textContent="Hazırlanamadı: "+err.message+" Önceki hazır katalog korunur.";
-      }finally{busy=false;button.disabled=false;}
-    };
-    window.addEventListener("online",()=>{if(!busy)checkSaved().catch(()=>{});});
-    window.addEventListener("offline",()=>{if(!busy)checkSaved().catch(()=>{});});
+      }finally{if(!committed)try{await caches.delete(cacheName);}catch(err){}}
+    }
+    async function syncOffline(manual=false){
+      if(busy||!navigator.onLine){if(manual&&!navigator.onLine)status.textContent="Güncellemek için internete bağlanın.";return;}
+      if(!manual&&(document.visibilityState==="hidden"||Date.now()-lastCheck<30000))return;
+      busy=true;button.disabled=true;lastCheck=Date.now();
+      try{
+        if(navigator.locks?.request)await navigator.locks.request(lockName,manual?{}:{ifAvailable:true},async lock=>{if(lock)await downloadLatest(manual);});
+        else await downloadLatest(manual);
+      }catch(err){status.textContent=(manual?"Hazırlanamadı":"Otomatik güncelleme bekliyor")+": "+(err.name==="AbortError"?"Bağlantı zaman aşımına uğradı.":err.message)+" Önceki hazır katalog korunur.";}
+      finally{busy=false;button.disabled=false;}
+    }
+    try{
+      registration=await navigator.serviceWorker.register(new URL("roza-sw.js",root),{scope:root});
+      await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error("Uygulama başlatılamadı. Sayfayı yenileyin.")),15000))]);
+      button.disabled=false;
+      const info=await getSaved();let ready=null;try{ready=await completeCache(info);}catch(err){}
+      if(ready)await readyStatus(info);
+      else status.textContent=info?"Çevrimdışı yedek eksik. İnternet varken otomatik onarılacak.":"İlk indirme için internet gerekir. Ana ekrandaki uygulama içinde hazırlayın.";
+    }catch(err){status.textContent="Çevrimdışı özellik açılamadı: "+err.message;button.disabled=true;return;}
+    button.onclick=()=>syncOffline(true);
+    if(navigator.onLine)syncOffline();
+    window.addEventListener("online",()=>{lastCheck=0;syncOffline();});
+    window.addEventListener("offline",async()=>{if(!busy){const info=await getSaved();try{if(await completeCache(info))await readyStatus(info);else status.textContent="Çevrimdışı katalog henüz hazır değil.";}catch(err){status.textContent="Çevrimdışı katalog henüz hazır değil.";}}});
+    window.addEventListener("pageshow",()=>syncOffline());
+    window.addEventListener("focus",()=>syncOffline());
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncOffline();});
+    setInterval(()=>syncOffline(),5*60*1000);
   }
 
   // Yönetim sürümünde son kayıt (boş katalog dahil) ilk yedekten önceliklidir.

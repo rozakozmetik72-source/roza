@@ -21,7 +21,7 @@ self.addEventListener("fetch",e=>{
   const isHome=u.href.split(/[?#]/)[0]===ROOT||u.href.split(/[?#]/)[0]===new URL("index.html",ROOT).href;
   if(e.request.mode==="navigate"&&isHome){
     e.respondWith((async()=>{
-      try{const response=await fetch(e.request);if(response.ok)return response;const cache=await currentCache();return (cache&&await cache.match(ROOT))||response;}
+      try{const response=await fetch(e.request,{cache:"no-cache"});if(response.ok)return response;const cache=await currentCache();return (cache&&await cache.match(ROOT))||response;}
       catch(err){const cache=await currentCache(),saved=cache&&await cache.match(ROOT);return saved||new Response("ROZA kataloğu henüz çevrimdışı hazırlanmadı. İnternete bağlanıp Çevrimdışı Hazırla düğmesine basın.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});}
     })());return;
   }

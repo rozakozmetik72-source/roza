@@ -488,6 +488,27 @@
   #githubCredentialState{font-size:12px;font-weight:650;color:#166534}
   #githubCredentialHint{font-size:11px;color:var(--muted);line-height:1.45;margin:7px 0 0}
 
+  .barcode-audit-group{border:1px solid var(--border);border-radius:10px;padding:12px;margin:9px 0;background:#fff}
+  .barcode-audit-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:8px}
+  .barcode-audit-card{border:1px solid var(--border);padding:8px;border-radius:8px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+  .barcode-audit-card img{width:100%;height:125px;object-fit:contain}
+  .barcode-audit-card small{color:var(--muted)}
+  #barcodeAuditSummary{color:#9a3412;font-weight:700}
+  #embeddedBarcodeDialog{width:min(1000px,calc(100vw - 24px));max-height:92vh;max-height:92dvh;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 12px 50px #25102140}
+  #embeddedBarcodeDialog::backdrop{background:#221322aa}
+  .eb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .eb-head h3{margin:0;color:var(--pink-dark);font-size:18px}
+  .eb-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}
+  .eb-layout figure{margin:0;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;background:#f8f6f7;min-width:0}
+  .eb-layout canvas,.eb-layout img{display:block;margin:auto;max-width:100%;max-height:43vh;width:auto;height:auto;object-fit:contain}
+  #ebCanvas{cursor:move;touch-action:none}
+  .eb-layout figcaption{font-size:12px;color:var(--muted);padding:4px}
+  .eb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .eb-controls label{display:flex;flex-direction:column;font-size:13px;gap:4px;font-weight:600;min-width:0}
+  .eb-controls input,.eb-controls select{width:100%;min-width:0}
+  #ebStatus{font-size:13px;color:#9a3412;min-height:20px}
+  #ebConfirmLabel{display:flex;align-items:flex-start;gap:6px;font-size:13px;margin:10px 0}
+  @media(max-width:580px){.eb-layout{grid-template-columns:1fr}.eb-layout img{max-height:22vh}.eb-layout canvas{max-height:35vh}.eb-controls{gap:6px}}
   #duplicatePhotoDialog{width:min(580px,calc(100vw - 24px));max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 50px #25102140;padding:18px}
   #duplicatePhotoDialog::backdrop{background:#22132299}
   #duplicatePhotoDialog h3{margin:0 0 8px;color:var(--pink-dark);font-size:18px}
@@ -628,7 +649,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="false" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797847482553-q81c77j8">
+<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797852975691-mq73eq8r">
 
 <header>
   <div class="top-bar">
@@ -644,7 +665,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <div class="controls">
       <div class="header-selection admin-only">
-        <button type="button" class="btn btn-glass" id="btnClearSelection" aria-pressed="true">Seçimi Kaldır</button>
+        <button type="button" class="btn btn-glass" id="btnClearSelection" aria-pressed="false">☑ Seç</button>
         <button type="button" class="btn btn-danger" id="btnDeleteSelected" disabled="">🗑️ Seçilenleri Sil (<span id="selectedCount">0</span>)</button>
         <div class="total-products" role="status">Toplam Ürün: <strong id="totalProductCount">795</strong></div>
       </div>
@@ -659,14 +680,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="admin-panel open admin-only" id="adminPanel">
     <div class="admin-head"><div><h2>Katalog Yönetimi</h2><p>ROZA KOZMETİK</p></div><button type="button" class="btn btn-blue" id="btnSavePortable">💾 Yönetim Dosyasını Kalıcı Kaydet</button></div>
     <p id="portableNotice" role="status" style="margin:8px 0;color:#a24d00;font-weight:700;font-size:13px" hidden="">Değişiklikler var. Kapatmadan önce “Yönetim Dosyasını Kalıcı Kaydet” butonuna basın.</p>
-<div class="admin-shell"><nav class="admin-nav" aria-label="Yönetim bölümleri"><button type="button" class="admin-tab" data-admin-tab="products" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">Ü</span>Ürün Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="page" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▦</span>Müşteri Ayarları</button><button type="button" class="admin-tab" data-admin-tab="prices" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">₺</span>Fiyat Ayarları</button><button type="button" class="admin-tab" data-admin-tab="stock" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▤</span>Stok Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="bulk" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">⇄</span>Toplu Güncelleme</button><button type="button" class="admin-tab" data-admin-tab="excel" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">X</span>Excel Teklifi</button><button type="button" class="admin-tab" data-admin-tab="backup" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">↓</span>Dosya ve Yedek</button><button type="button" class="admin-tab" data-admin-tab="publish" aria-pressed="true"><span class="admin-tab-icon" aria-hidden="true">↗</span>Yayınlama</button></nav><div class="admin-content"><section class="admin-pane" data-admin-pane="products" hidden=""><h3>Ürün Yönetimi</h3><p class="admin-hint">Ürün ekleyin, kategori taşıyın veya ürün kartından bilgileri düzenleyin.</p>    <div class="category-manage admin-only">
+<div class="admin-shell"><nav class="admin-nav" aria-label="Yönetim bölümleri"><button type="button" class="admin-tab" data-admin-tab="products" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">Ü</span>Ürün Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="barcodes" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▥</span>Barkod Kontrolü <span id="barcodeAuditCount"></span></button><button type="button" class="admin-tab" data-admin-tab="page" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▦</span>Müşteri Ayarları</button><button type="button" class="admin-tab" data-admin-tab="prices" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">₺</span>Fiyat Ayarları</button><button type="button" class="admin-tab" data-admin-tab="stock" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">▤</span>Stok Yönetimi</button><button type="button" class="admin-tab" data-admin-tab="bulk" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">⇄</span>Toplu Güncelleme</button><button type="button" class="admin-tab" data-admin-tab="excel" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">X</span>Excel Teklifi</button><button type="button" class="admin-tab" data-admin-tab="backup" aria-pressed="false"><span class="admin-tab-icon" aria-hidden="true">↓</span>Dosya ve Yedek</button><button type="button" class="admin-tab" data-admin-tab="publish" aria-pressed="true"><span class="admin-tab-icon" aria-hidden="true">↗</span>Yayınlama</button></nav><div class="admin-content"><section class="admin-pane" data-admin-pane="products" hidden=""><h3>Ürün Yönetimi</h3><p class="admin-hint">Ürün ekleyin, kategori taşıyın veya ürün kartından bilgileri düzenleyin.</p>    <div class="category-manage admin-only">
       <label for="uploadCategory"><strong>Yükleme bölümü:</strong></label>
       <select id="uploadCategory"><option value="kozmetik">Kozmetik</option><option value="tokalar">Tokalar</option></select>
       <button type="button" class="btn btn-outline" id="btnMoveCategory" disabled="">Seçilenleri Bu Bölüme Taşı</button>
     </div>
 <div class="admin-actions"><button type="button" class="btn btn-blue" id="adminChoosePhoto">Fotoğraf Seç</button></div>    
 
-</section><section class="admin-pane" data-admin-pane="page" hidden=""><h3>Müşteri Ayarları</h3><div class="admin-field-grid"><label>Başlangıç görünümü <select id="pageLayout"><option value="single">Tekli büyük</option><option value="grid" selected="">2’li ızgara</option><option value="three">3’lü ızgara</option><option value="four">4’lü ızgara</option><option value="eight">8’li ızgara</option></select></label><label>Stok <select id="stockPublishMode"><option value="hidden">Stoğu Gizle</option><option value="shown">Stoğu Göster</option></select></label><label>Fiyat <select id="pricePublishMode"><option value="unpriced">Fiyatı Gizle</option><option value="priced">Fiyatı Göster</option></select></label>
+</section><section class="admin-pane" data-admin-pane="barcodes" hidden=""><h3>Barkod Kontrolü</h3><p id="barcodeAuditSummary" role="status"></p><p class="admin-hint">Aktif ve stoğu biten ürünlerin aynı barkoda sahip kayıtları gösterilir. Hiçbir kayıt otomatik silinmez.</p><div class="admin-actions"><input type="search" id="barcodeAuditSearch" placeholder="Barkod veya ürün adı ara…" aria-label="Çakışan barkod ara"><button type="button" class="btn btn-outline" id="barcodeAuditRefresh">Yenile</button></div><div id="barcodeAuditList"></div></section><section class="admin-pane" data-admin-pane="page" hidden=""><h3>Müşteri Ayarları</h3><div class="admin-field-grid"><label>Başlangıç görünümü <select id="pageLayout"><option value="single">Tekli büyük</option><option value="grid" selected="">2’li ızgara</option><option value="three">3’lü ızgara</option><option value="four">4’lü ızgara</option><option value="eight">8’li ızgara</option></select></label><label>Stok <select id="stockPublishMode"><option value="hidden">Stoğu Gizle</option><option value="shown">Stoğu Göster</option></select></label><label>Fiyat <select id="pricePublishMode"><option value="unpriced">Fiyatı Gizle</option><option value="priced">Fiyatı Göster</option></select></label>
       <label>KDV yazısı <select id="publicationTaxMode"><option value="excluded">KDV Hariç</option><option value="included">KDV Dahil</option><option value="hidden" selected="">KDV Yazısını Gösterme</option></select></label>
       <label>Müşteri fiyatını artır / azalt (%) <input id="publicationRate" inputmode="decimal" value="0" placeholder="-10 / +5"><small>0: ana fiyat değişmez. -10: %10 indirim. +5: %5 artış.</small></label>
       </div><p class="admin-hint" id="priceModeLabel">Fiyatsız görünüm</p><p class="admin-hint">KDV yazısı fiyatı değiştirmez. Artış/indirim oranı müşteriye gösterilmez. Gizlenen fiyat ve stok yönetim panelinde korunur.</p></section><section class="admin-pane" data-admin-pane="prices" hidden=""><h3>Fiyat Ayarları</h3>    <section class="price-box">
@@ -727,10 +748,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <input type="file" id="backupInput" accept=".html,.htm,text/html" hidden="">
       
       <button type="button" class="btn btn-blue" id="btnExportSingle">📱 Tek Dosya İndir (Android / iOS Tablet)</button>
-      <button type="button" class="btn btn-green" id="btnExportFast" hidden="">⬇️ Hızlı GitHub Paketi (ZIP)</button>
+      <button type="button" class="btn btn-green" id="btnExportPhotos">📷 Tüm Fotoğrafları ZIP İndir</button><button type="button" class="btn btn-green" id="btnExportFast" hidden="">⬇️ Hızlı GitHub Paketi (ZIP)</button>
       <button type="button" class="btn btn-outline" id="btnExport5Part" hidden="">5 Parçalı Eski Paket</button>
       <button type="button" class="btn btn-outline" id="btnClearAll">Tümünü Temizle</button>
-    </div>
+    </div><p id="photoZipStatus" class="admin-hint" role="status">Tüm ürünler (stok dışı dahil) · Ürün adıyla · Mevcut fotoğraf kalitesi korunur.</p>
 </section><section class="admin-pane" data-admin-pane="publish"><h3>Müşteri Kataloğunu Yayınla</h3><p class="admin-hint">Yayınlamadan önce fiyat ve stok ayarlarını kontrol edin.</p>    <div class="github-publish-box" style="margin-top:12px;padding:12px;border:1px solid #dbe8dd;border-radius:12px;background:#f4faf5;">
       <div style="font-size:14px;font-weight:700;color:#166534;">GitHub'a doğrudan yayınla</div>
       <p style="margin:5px 0 10px;font-size:12px;color:var(--muted)">rozakozmetik72-source/roza · main · Müşteri bağlantısı değişmez.</p>
@@ -756,8 +777,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="customerPreviewNotice" class="admin-only" hidden=""><strong>Müşteri önizlemesi</strong><span>Yaptığınız ayarlar aşağıdaki ürünlerde anında görünür. Canlı site ancak yayınlama işlemiyle güncellenir.</span></div>
     <nav class="category-nav" aria-label="Katalog bölümleri">
       <button type="button" class="btn btn-outline" id="categoryHomeButton" hidden="" aria-pressed="false">Bölümler</button>
-      <button type="button" class="btn btn-outline" data-category="all" aria-pressed="false">Tümü</button>
-      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="true">Kozmetik <span class="customer-category-count" id="reqKozCount">795</span></button>
+      <button type="button" class="btn btn-outline" data-category="all" aria-pressed="true">Tümü</button>
+      <button type="button" class="btn btn-outline" data-category="kozmetik" aria-pressed="false">Kozmetik <span class="customer-category-count" id="reqKozCount">795</span></button>
       <button type="button" class="btn btn-outline" data-category="tokalar" aria-pressed="false">Tokalar <span class="customer-category-count" id="reqTokaCount">0</span></button>
       <div class="category-total" id="customerTotalBadge">Toplam Ürün: <strong id="reqTotal">795</strong></div>
       <span class="category-status" id="categoryStatus" role="status">795 ürün</span>
@@ -819,9 +840,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <footer>KOZMETİK ROZA • Dijital Ürün Kataloğu</footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" style="">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
-    <div class="lb-title" id="lbTitle">ROYAL PARİS FONDÖTEN FIRÇASI RPA-1131 PK12</div>
+    <div class="lb-title" id="lbTitle">Ürün</div>
     <div class="lb-top-actions">
       <label class="lb-request-pick client-only" id="lbRequestPick"><input type="checkbox" id="lbRequestCheck" aria-label="Görüntülenen ürünü seç"> <span>Seç</span></label>
       <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
@@ -829,7 +850,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
   <div class="lb-stage" id="lbStage">
     <button type="button" class="lb-nav lb-prev" id="lbPrev">❮</button>
-    <img id="lbImg" src="" alt="Ürün" style="transform: translate(0px, 0px) scale(1);">
+    <img id="lbImg" src="" alt="Ürün">
     <button type="button" class="lb-nav lb-next" id="lbNext">❯</button>
   </div>
   <div class="lb-bottom">
@@ -838,7 +859,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button type="button" class="btn btn-glass admin-only" id="zoomIn">+</button>
     <button type="button" class="btn btn-white admin-only" id="zoomReset">Sıfırla</button>
     <div class="lb-package-controls client-only">
-      <button type="button" class="btn btn-glass" id="lbPackageMinus" aria-label="Paket azalt" disabled="">−</button>
+      <button type="button" class="btn btn-glass" id="lbPackageMinus" aria-label="Paket azalt">−</button>
       <div class="lb-package-count" aria-live="polite"><small>Paket</small><strong id="lbPackageCount">0</strong></div>
       <button type="button" class="btn btn-white" id="lbPackagePlus" aria-label="Paket artır">+</button>
     </div>
@@ -847,6 +868,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <button id="backToTop" type="button" aria-label="Kataloğun başına dön" hidden=""><span aria-hidden="true">↑</span> Başa Dön</button>
 <div class="toast" id="toast"></div>
+
 <dialog id="duplicatePhotoDialog" class="admin-only" aria-labelledby="duplicatePhotoTitle">
   <h3 id="duplicatePhotoTitle">Benzer ürün zaten kayıtlı</h3>
   <p id="duplicateIncoming"></p>
@@ -879,7 +901,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v71_snapshot_1797843748808_52aw1y";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v73_snapshot_1797852928539_mssxqh";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -998,6 +1020,7 @@ window.registerRozaChunk = function(arr) {
     for(const n of adminPanel.querySelectorAll("[data-admin-tab]"))n.setAttribute("aria-pressed",String(n.dataset.adminTab===tab));
     for(const n of adminPanel.querySelectorAll("[data-admin-pane]"))n.hidden=n.dataset.adminPane!==tab;
     if(isCustomerPreview()&&!wasPreview){archiveView=false;priceFilter.value="all";if(categoryScope==="all")categoryScope=activeProducts().some(p=>productCategory(p)==="kozmetik")?"kozmetik":"tokalar";}
+    if(tab==="barcodes")renderBarcodeAudit();
     if(wasPreview!==isCustomerPreview()){livePublicationRate=null;applyDefaultLayout();renderCatalog();}
   }
   if(!IS_CLIENT_BUILD){
@@ -1339,6 +1362,65 @@ window.registerRozaChunk = function(arr) {
       .filter(x=>x.nameMatch||x.barcodeMatch)
       .sort((a,b)=>Number(b.barcodeMatch)-Number(a.barcodeMatch));
   }
+  function catalogBarcodeGroups(rows=products){
+    const groups=new Map();
+    for(const p of rows){const k=duplicateBarcode(p.barcode);if(!k)continue;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);}
+    return [...groups].filter(([,items])=>items.length>1).sort(([a],[b])=>a.localeCompare(b,"tr"));
+  }
+  function refreshBarcodeAudit(){
+    if(IS_CLIENT_BUILD)return;
+    const groups=catalogBarcodeGroups();
+    const count=document.getElementById("barcodeAuditCount");if(count)count.textContent=groups.length?"("+groups.length+")":"";
+    const bulk=document.getElementById("bulkBarcodeAudit");if(bulk)bulk.textContent="Katalogdaki Barkod Çakışmaları ("+groups.length+")";
+    if(activeAdminTab==="barcodes")renderBarcodeAudit(groups);
+  }
+  function openBarcodeAudit(code=""){
+    if(IS_CLIENT_BUILD)return;
+    document.getElementById("barcodeAuditSearch").value=code;showAdminTab("barcodes");
+  }
+  let openEmbeddedBarcodeEditor=()=>{};
+  async function correctCatalogBarcode(item){
+    if(IS_CLIENT_BUILD||githubPublishing||photoMutationBusy||!products.includes(item))return;
+    const val=prompt("Doğru barkodu girin (kayıt bilgisi değişir; fotoğraftaki basılı barkod değişmez):",item.barcode||"");
+    if(val===null)return;
+    const next=duplicateBarcode(val);
+    if(next===duplicateBarcode(item.barcode))return;
+    if(!next){alert("Barkodu silmek yerine doğru barkodu girin.");return;}
+    if(next.length>64||/[\x00-\x1f]/.test(next)){alert("Geçersiz barkod.");return;}
+    const others=products.filter(p=>p!==item&&duplicateBarcode(p.barcode)===next);
+    if(others.length){alert("Bu barkod zaten "+others.length+" üründe kayıtlı:\n"+others.map(p=>p.title).join("\n")+"\nBarkod değiştirilmedi.");return;}
+    if(!confirm("Barkod "+(item.barcode||"—")+" → "+next+" olarak değişsin mi? Fotoğraf, fiyat ve stok korunur. Fotoğraftaki barkodu da kontrol edin."))return;
+    item.barcode=next;
+    await saveToDB();renderCatalog();showToast("Barkod güncellendi. Kalıcı yönetim dosyasını kaydedin.");
+  }
+  function renderBarcodeAudit(groups=catalogBarcodeGroups()){
+    if(IS_CLIENT_BUILD)return;
+    const root=document.getElementById("barcodeAuditList"),summary=document.getElementById("barcodeAuditSummary"),q=document.getElementById("barcodeAuditSearch").value.trim().toLocaleLowerCase("tr");
+    root.replaceChildren();
+    const shown=groups.filter(([code,items])=>!q||[code,...items.map(p=>p.title)].some(v=>String(v||"").toLocaleLowerCase("tr").includes(q)));
+    summary.textContent=groups.length?groups.length+" farklı barkod çakışması · "+groups.reduce((n,[,items])=>n+items.length,0)+" ürün kaydı": "Katalogda barkod çakışması yok.";
+    for(const [code,items] of shown){
+      const group=document.createElement("section");group.className="barcode-audit-group";
+      const h=document.createElement("strong");h.textContent=code+" · "+items.length+" kayıt";group.append(h);
+      const grid=document.createElement("div");grid.className="barcode-audit-items";
+      for(const p of items){
+        const card=document.createElement("article");card.className="barcode-audit-card";
+        const img=document.createElement("img");img.src=p.src;img.alt=p.title;img.loading="lazy";
+        const label=document.createElement("strong");label.textContent=p.title;
+        const info=document.createElement("small");info.textContent=categoryName(productCategory(p))+" · "+(p.stockOut===true?"Stoğu biten":"Aktif")+" · "+(hasPrice(p)?fmtPrice(p.unitPriceKurus):"Fiyat yok")+" · Stok: "+(Number.isFinite(p.stockQty)?p.stockQty:"—");
+        const btn=document.createElement("button");btn.type="button";btn.className="btn btn-outline";btn.textContent="Barkodu Düzelt";btn.onclick=()=>correctCatalogBarcode(p);
+        const embedded=document.createElement("button");embedded.type="button";embedded.className="btn btn-blue";embedded.textContent="Görseldeki Barkodu Değiştir";embedded.onclick=()=>openEmbeddedBarcodeEditor(p);
+        card.append(img,label,info,btn,embedded);grid.append(card);
+      }
+      group.append(grid);root.append(group);
+    }
+    if(groups.length&&!shown.length)root.textContent="Aramaya uyan çakışma yok.";
+  }
+  if(!IS_CLIENT_BUILD){
+    document.getElementById("barcodeAuditSearch").oninput=()=>renderBarcodeAudit();
+    document.getElementById("barcodeAuditRefresh").onclick=()=>renderBarcodeAudit();
+    document.getElementById("bulkBarcodeAudit").onclick=()=>openBarcodeAudit();
+  }
   function photoBarcodeConflicts(existing,incoming){
     const a=duplicateBarcode(existing),b=duplicateBarcode(incoming);
     return !!a&&!!b&&a!==b;
@@ -1356,7 +1438,9 @@ window.registerRozaChunk = function(arr) {
       return confirm("Ürün adı veya barkodu zaten kayıtlı. Yeni ürün olarak eklemek istiyor musunuz?")?{action:"add"}:{action:"skip"};
     }
     const reason=m=>m.nameMatch&&m.barcodeMatch?"Ad ve barkod aynı":m.barcodeMatch?"Barkod aynı":"Ürün adı aynı";
-    get("duplicateIncoming").textContent="Yeni: "+title+" · Barkod: "+(barcode||"Okunamadı")+" · "+matches.length+" eşleşme";
+    const barcodeCount=matches.filter(m=>m.barcodeMatch).length;
+    get("duplicatePhotoTitle").textContent=barcodeCount?"Dikkat: Aynı barkod katalogda var!":"Benzer ürün zaten kayıtlı";
+    get("duplicateIncoming").textContent="Yeni: "+title+" · Barkod: "+(barcode||"Okunamadı")+" · "+barcodeCount+" aynı barkod · "+matches.length+" toplam eşleşme";
     select.replaceChildren();
     for(let i=0;i<matches.length;i++){
       const m=matches[i],o=document.createElement("option");o.value=String(i);
@@ -1383,7 +1467,7 @@ window.registerRozaChunk = function(arr) {
         d.close();
       };
       replace.onclick=()=>done("replace");
-      get("duplicateAdd").onclick=()=>done("add");
+      get("duplicateAdd").onclick=()=>{if(!barcodeCount||confirm("Aynı barkod katalogda "+barcodeCount+" kayıtlı üründe var. Yine de mükerrer ürün eklemek istiyor musunuz?"))done("add");};
       get("duplicateCancel").onclick=()=>done("skip");
       d.addEventListener("close",()=>{
         oldImg.removeAttribute("src");newImg.removeAttribute("src");select.replaceChildren();
@@ -1406,7 +1490,13 @@ window.registerRozaChunk = function(arr) {
         try{
           const src=await optimizeBlob(items[i].blob);
           if(!src){failed++;continue;}
-          const barcode=await detectBarcodeFromDataUrl(src);
+          let barcode=await detectBarcodeFromDataUrl(src);
+          if(!duplicateBarcode(barcode)){
+            const manual=prompt(title+" — Barkod okunamadı. Barkodu girin; barkodsuz eklemek için boş bırakın. İptal = ürünü atla.","");
+            if(manual===null){skipped++;continue;}
+            barcode=duplicateBarcode(manual);
+            if(!barcode&&!confirm("Barkod doğrulanamadı. Bu ürünü barkodsuz eklemek istediğinize emin misiniz?")){skipped++;continue;}
+          }
           const decision=await chooseDuplicatePhoto(title,barcode,src);
           if(decision.action==="skip"){skipped++;continue;}
           if(decision.action==="replace"){
@@ -1619,7 +1709,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v71_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v73_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1629,7 +1719,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v71-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v73-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1740,7 +1830,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v71.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v73.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -1781,6 +1871,40 @@ window.registerRozaChunk = function(arr) {
     ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
     ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
     return new Blob([...locals,...central,end],{type:"application/zip"});
+  }
+
+  function photoZipBase(title){
+    let name=String(title||"").normalize("NFC").replace(/[<>:"/\\|?*\x00-\x1f]/g,"-").replace(/\s+/g," ").trim().replace(/[. ]+$/g,"");
+    name=Array.from(name).slice(0,110).join("").replace(/[. ]+$/g,"")||"Ürün";
+    if(/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name))name="_"+name;
+    return name;
+  }
+  async function buildNamedPhotoZip(rows,onProgress=()=>{}){
+    const files=[],used=new Set();
+    for(let i=0;i<rows.length;i++){
+      const p=rows[i],file=rawImageFile(p.src,i),ext=file.name.split(".").pop(),base=photoZipBase(p.title),code=photoZipBase(p.barcode||"");
+      let name=base+"."+ext,n=2;
+      const key=v=>v.normalize("NFC").toLowerCase();
+      while(used.has(key(name))){name=base+" - "+(p.barcode?code+" - ":"")+n++ +"."+ext;}
+      used.add(key(name));file.name=name;files.push(file);
+      if(i%20===0||i===rows.length-1){onProgress(i+1,rows.length);await new Promise(resolve=>setTimeout(resolve,0));}
+    }
+    return makeStoredZip(files);
+  }
+  if(!IS_CLIENT_BUILD){
+    const button=document.getElementById("btnExportPhotos"),status=document.getElementById("photoZipStatus");
+    button.onclick=async()=>{
+      if(button.disabled||githubPublishing||photoMutationBusy)return;
+      if(!products.length){status.textContent="İndirilecek fotoğraf yok.";return;}
+      const snapshot=products.map(p=>({title:p.title,barcode:p.barcode,src:p.src}));
+      button.disabled=true;status.textContent="ZIP hazırlanıyor…";
+      try{
+        const zip=await buildNamedPhotoZip(snapshot,(n,total)=>{status.textContent=n+" / "+total+" fotoğraf hazırlanıyor…";});
+        triggerDownload("ROZA-TUM-FOTOGRAFLAR-"+new Date().toISOString().slice(0,10)+".zip",zip,"application/zip");
+        status.textContent=snapshot.length+" fotoğraf ZIP olarak indirildi. Fotoğraf verileri yeniden sıkıştırılmadı.";
+      }catch(e){status.textContent="ZIP oluşturulamadı: "+e.message;}
+      finally{button.disabled=false;}
+    };
   }
 
   // Generate an actual OOXML workbook with embedded JPEG thumbnails; no internet or Excel library required.
@@ -1954,6 +2078,14 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#stockMove").textContent="Seçilenleri Stok Dışına Al";
     clone.querySelector("#excelQuoteStatus").textContent="";
     clone.querySelector("#excelTaxRate").setAttribute("value","");clone.querySelector("#excelTaxDialog")?.removeAttribute("open");
+    clone.querySelector("#barcodeAuditList")?.replaceChildren();
+    for(const id of ["barcodeAuditSummary","barcodeAuditCount"]){const n=clone.querySelector("#"+id);if(n)n.textContent="";}
+    const auditSearch=clone.querySelector("#barcodeAuditSearch");if(auditSearch){auditSearch.value="";auditSearch.removeAttribute("value");}
+    const zipBtn=clone.querySelector("#btnExportPhotos");if(zipBtn)zipBtn.removeAttribute("disabled");
+    const zipStatus=clone.querySelector("#photoZipStatus");if(zipStatus)zipStatus.textContent="Tüm ürünler (stok dışı dahil) · Ürün adıyla · Mevcut fotoğraf kalitesi korunur.";
+    const auditLink=clone.querySelector("#bulkBarcodeAudit");if(auditLink)auditLink.textContent="Katalogdaki Barkod Çakışmaları";
+    const eb=clone.querySelector("#embeddedBarcodeDialog");
+    if(eb){eb.removeAttribute("open");eb.querySelector("#ebOriginal")?.removeAttribute("src");const c=eb.querySelector("#ebCanvas");c.width=1;c.height=1;for(const id of ["ebProduct","ebStatus","ebXVal","ebYVal","ebWVal","ebHVal"])eb.querySelector("#"+id).textContent="";for(const id of ["ebCode","ebCovered"])eb.querySelector("#"+id).removeAttribute(id==="ebCode"?"value":"checked");eb.querySelector("#ebSave").disabled=true;}
     clone.querySelector("#duplicatePhotoDialog")?.removeAttribute("open");
     for(const id of ["duplicateIncoming","duplicateExisting","duplicateConflict","duplicateCandidates"]){const n=clone.querySelector("#"+id);if(n)n.textContent="";}
     for(const id of ["duplicateOldPhoto","duplicateNewPhoto"])clone.querySelector("#"+id)?.removeAttribute("src");
@@ -2369,6 +2501,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#priceModeLabel").textContent=mode?"Fiyatlı görünüm"+publicationTaxSuffix():"Fiyatsız görünüm";
     const ba="/* ROZA_"+"BULK_START */",bb="/* ROZA_"+"BULK_END */";
     for(const script of clone.querySelectorAll("script")){const t=script.textContent,a=t.indexOf(ba),b=t.indexOf(bb);if(a>=0&&b>a)script.textContent=t.slice(0,a)+t.slice(b+bb.length);}
+    clone.querySelector("#embeddedBarcodeDialog")?.remove();
     clone.querySelector("#rozaEditor")?.remove();clone.querySelector("#adminEditPhoto")?.remove();
     const markerA="/* ROZA_"+"EDITOR_START */",markerB="/* ROZA_"+"EDITOR_END */";
     for(const script of clone.querySelectorAll("script")){
@@ -2471,7 +2604,7 @@ window.registerRozaChunk = function(arr) {
   document.getElementById("pricePDFButton").onclick=()=>{if(!priceBusy)document.getElementById("pricePDFInput").click();};
   document.getElementById("priceApply").onclick=async()=>{
     if(!pricePreview||!pricePreview.changes.length||priceBusy||githubPublishing)return;
-    const changes=pricePreview.changes.filter(r=>products.some(p=>p.id===r.id&&String(p.barcode||"").trim()===r.barcode));
+    const changes=pricePreview.changes.filter(r=>products.filter(p=>duplicateBarcode(p.barcode)===r.barcode).length===1&&products.some(p=>p.id===r.id&&String(p.barcode||"").trim()===r.barcode));
     if(!confirm(changes.length+" ürünün KDV hariç adet fiyatı PDF'deki barkoda göre güncellensin mi? Eşleşmeyen ve çakışan ürünlerin mevcut fiyatı değişmeyecek."))return;
     const byId=new Map(changes.map(r=>[r.id,r]));
     for(const p of products){const r=byId.get(p.id);if(r)p.unitPriceKurus=r.kurus;}
@@ -2612,6 +2745,7 @@ window.registerRozaChunk = function(arr) {
     };
   }
   function renderCatalog() {
+    refreshBarcodeAudit();
     refreshRequest();
     const preview=isCustomerPreview();
     document.body.classList.toggle("customer-preview",preview);
@@ -2727,15 +2861,8 @@ window.registerRozaChunk = function(arr) {
         bEl.className = "prod-barcode";
         bEl.textContent = item.barcode || "+ Barkod";
         if (adminEditing) {
-          bEl.onclick = async () => {
-            const val = prompt("Barkod numarasını girin:", item.barcode || "");
-            if (val !== null) {
-              if(item.barcode!==val.trim())delete item.unitPriceKurus;
-              item.barcode = val.trim();
-              await saveToDB();
-              renderCatalog();
-            }
-          };
+          bEl.title="Kayıtlı veya görseldeki barkodu düzenle";
+          bEl.onclick = () => openEmbeddedBarcodeEditor(item);
         }
         body.appendChild(bEl);
       }

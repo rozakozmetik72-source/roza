@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" style="--header-height: 84.390625px;"><head>
+<html lang="tr" style="--header-height: 84.4000015258789px;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>KOZMETİK ROZA — Dijital Ürün Kataloğu</title>
@@ -231,6 +231,15 @@
   #reqName{display:block;width:100%;max-width:480px;padding:11px;border:1px solid var(--border);border-radius:9px;margin:5px 0 16px;font-size:16px}
   .request-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid var(--border);padding:12px 0}
   .request-row img{width:90px;height:90px;object-fit:contain;border:1px solid var(--border);border-radius:8px}
+  .request-photo{display:block;align-self:center;width:90px;height:90px;background:#fff;border:0;padding:0;border-radius:8px;cursor:zoom-in;touch-action:manipulation}
+  .request-photo img{display:block}
+  @media(max-width:600px){.request-photo{width:70px;height:70px;grid-row:span 2}}
+  .request-photo:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  .lightbox.request-photo-mode #lbRequestPick{display:none!important}
+  .lightbox.request-photo-mode .lb-title{-webkit-line-clamp:unset;display:block;max-height:35vh;overflow:auto}
+  #lbPosition{font-size:12px;font-variant-numeric:tabular-nums;color:#eee;white-space:nowrap;margin-left:8px}
+  #lbPosition[hidden]{display:none!important}
+  .lb-nav:disabled{opacity:.25;cursor:default}
   .request-info{min-width:0;overflow-wrap:anywhere}
   .request-info small{display:block;color:var(--pink-dark);margin-top:4px}
   .request-qty{display:flex;gap:5px;align-items:end}
@@ -649,7 +658,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" class="client-mode" data-roza-revision="1797869085670-zp1w1gz6">
+<body data-default-layout="grid" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" class="client-mode" data-roza-revision="1798055891737-prr1da58">
 
 <header>
   <div class="top-bar">
@@ -864,6 +873,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="lb-package-count" aria-live="polite"><small>Paket</small><strong id="lbPackageCount">0</strong></div>
       <button type="button" class="btn btn-white" id="lbPackagePlus" aria-label="Paket artır">+</button>
     </div>
+    <span id="lbPosition" hidden="" aria-live="polite"></span>
   </div>
 </div>
 
@@ -871,7 +881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="toast" id="toast"></div>
 
 <dialog id="duplicatePhotoDialog" class="admin-only" aria-labelledby="duplicatePhotoTitle">
-  <h3 id="duplicatePhotoTitle">Dikkat: Aynı barkod katalogda var!</h3>
+  <h3 id="duplicatePhotoTitle">Benzer ürün zaten kayıtlı</h3>
   <p id="duplicateIncoming"></p>
   <label for="duplicateCandidates">Mevcut kayıt (değiştirmek istediğinizi seçin)</label>
   <select id="duplicateCandidates" aria-label="Mevcut ürün"></select>
@@ -902,7 +912,7 @@ window.registerRozaChunk = function(arr) {
 <script>
 (async function () {
   const IS_CLIENT_BUILD = true;
-  const CATALOG_DB_NAME = "RozaCatalogDB_v74_transfer_20261221";
+  const CATALOG_DB_NAME = "RozaCatalogDB_v75_transfer_20261223";
   let portableDirty = false;
   let storedPriceMode=null,storedSettings=null;
   let githubPublishing = false;
@@ -1710,7 +1720,7 @@ window.registerRozaChunk = function(arr) {
     clone.querySelector("#searchInput")?.removeAttribute("value");
     clone.querySelector("#embedded-catalog-data").textContent=JSON.stringify(products).replace(/<\/script>/gi,"<\\/script>");
     let html="<!DOCTYPE html>\n"+clone.outerHTML;
-    const freshName="RozaCatalogDB_v74_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+    const freshName="RozaCatalogDB_v75_snapshot_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
     html=html.replace(/const CATALOG_DB_NAME = "[^"]+";/,'const CATALOG_DB_NAME = "'+freshName+'";');
     return html;
   }
@@ -1720,7 +1730,7 @@ window.registerRozaChunk = function(arr) {
     const btn=document.getElementById("btnSavePortable");
     btn.disabled=true;
     try{
-      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v74-KALICI.html";
+      const html=buildPortableAdminHtml(), name="ROZA-KATALOG-v75-KALICI.html";
       // Download locally; this file contains every current product and remains editable.
       triggerDownload(name,html,"text/html;charset=utf-8");
       portableDirty=false;
@@ -1831,7 +1841,7 @@ window.registerRozaChunk = function(arr) {
       buildTabletStatic(clone,snapshot);
       let html="<!DOCTYPE html>\n"+clone.outerHTML;
       html=html.replace("const IS_CLIENT_BUILD = false;","const IS_CLIENT_BUILD = true;");
-      triggerDownload("ROZA-TABLET-KATALOG-v74.html",html,"text/html;charset=utf-8");
+      triggerDownload("ROZA-TABLET-KATALOG-v75.html",html,"text/html;charset=utf-8");
       showToast("Android / iOS uyumlu tablet kataloğu indirildi.");
     }catch(err){alert("Tablet dosyası oluşturulamadı: "+err.message);}
     finally{setProgress(false);btn.disabled=false;}
@@ -2918,12 +2928,27 @@ window.registerRozaChunk = function(arr) {
   }
   function resetZoom() { scale = 1; panX = 0; panY = 0; applyTransform(); }
 
+  // Selected gallery uses exactly the same sorted list as Seçtiklerim, not the search/category filter.
+  let requestGallery=null;
+  const lightboxList=()=>requestGallery??filteredList;
+  const currentLightboxItem=()=>lightboxList()[currentLbIndex];
   function showSlide(index) {
-    if (!filteredList.length) return;
-    currentLbIndex = (index + filteredList.length) % filteredList.length;
-    const item = filteredList[currentLbIndex];
+    const list=lightboxList();
+    if (!list.length) return;
+    currentLbIndex = requestGallery
+      ? Math.min(list.length-1,Math.max(0,index))
+      : (index + list.length) % list.length;
+    const item = list[currentLbIndex];
     lbTitle.textContent = item.barcode ? `${item.title}  •  ${item.barcode}` : item.title;
-    lbImg.src = item.src;
+    lbImg.src = item.src;lbImg.alt=item.title;
+    const position=document.getElementById("lbPosition");
+    position.hidden=!requestGallery;
+    position.textContent=requestGallery?(currentLbIndex+1)+" / "+list.length:"";
+    document.getElementById("lbPrev").disabled=requestGallery?currentLbIndex===0:list.length<2;
+    document.getElementById("lbNext").disabled=requestGallery?currentLbIndex===list.length-1:list.length<2;
+    if(requestGallery&&lightbox.classList.contains("open")){
+      try{const st=history.state;if(st?.rozaSession===rozaHistorySession&&st.rozaView==="request-photo")history.replaceState({...st,productId:String(item.id)},"");}catch(e){}
+    }
     syncLightboxPackage();
     resetZoom();
   }
@@ -2952,42 +2977,51 @@ window.registerRozaChunk = function(arr) {
     if(!IS_CLIENT_BUILD)return;
     try{const state=history.state;if(state?.rozaSession===rozaHistorySession&&state.rozaView===view)history.back();}catch(e){}
   }
-  function openLightbox(idx,fromHistory=false) {
-    if(!filteredList.length)return;
+  function openLightbox(idx,fromHistory=false,selectedRows=null) {
+    requestGallery=selectedRows;
+    if(!lightboxList().length){requestGallery=null;return;}
+    lightbox.classList.toggle("request-photo-mode",!!requestGallery);
     const wasOpen=lightbox.classList.contains("open");
     if(document.activeElement===searchInput)searchInput.blur();
     showSlide(idx);lightbox.classList.add("open");fitLightboxViewport();
     requestAnimationFrame(fitLightboxViewport);
-    if(!wasOpen&&fromHistory!==true)customerHistoryPush("photo",{productId:String(filteredList[currentLbIndex].id)});
+    if(!wasOpen&&fromHistory!==true)customerHistoryPush(requestGallery?"request-photo":"photo",{productId:String(currentLightboxItem().id)});
   }
   function closeLightbox(fromHistory=false) {
     const wasOpen=lightbox.classList.contains("open");
-    lightbox.classList.remove("open");lbImg.src="";
+    const view=requestGallery?"request-photo":"photo";
+    requestGallery=null;
+    lightbox.classList.remove("open","request-photo-mode");lbImg.removeAttribute("src");
     for(const prop of ["left","top","right","bottom","width","height"])lightbox.style.removeProperty(prop);
     dragging=false;pinchDist=0;mousePan=false;
-    if(wasOpen&&fromHistory!==true)customerHistoryClose("photo");
+    if(wasOpen&&fromHistory!==true)customerHistoryClose(view);
   }
 
   document.getElementById("lbClose").onclick = closeLightbox;
   const lbRequestCheck=document.getElementById("lbRequestCheck");
   const lbPackageMinus=document.getElementById("lbPackageMinus"),lbPackagePlus=document.getElementById("lbPackagePlus");
   function currentLightboxQuantity(){
-    const item=filteredList[currentLbIndex];
+    const item=currentLightboxItem();
     return item?(lightboxPackageMap().get(String(item.id))||0):0;
   }
   function syncLightboxPackage(){
     const qty=currentLightboxQuantity();
     lbRequestCheck.checked=qty>0;
     document.getElementById("lbPackageCount").textContent=String(qty);
-    lbPackageMinus.disabled=qty===0;lbPackagePlus.disabled=qty>=999999;
+    lbPackageMinus.disabled=qty<=(requestGallery?1:0);lbPackagePlus.disabled=qty>=999999;
   }
   function setLightboxQuantity(value){
-    if(!filteredList[currentLbIndex])return;
-    const item=filteredList[currentLbIndex],id=String(item.id),packages=lightboxPackageMap();
-    const qty=Math.min(999999,Math.max(0,Math.floor(Number(value)||0)));
+    const item=currentLightboxItem();if(!item)return;
+    const id=String(item.id),packages=lightboxPackageMap();
+    const qty=Math.min(999999,Math.max(requestGallery?1:0,Math.floor(Number(value)||0)));
     if(qty>0)packages.set(id,qty);else packages.delete(id);
     if(IS_CLIENT_BUILD){saveRequest();refreshRequest();}
     syncLightboxPackage();
+    if(requestGallery){
+      const input=[...reqEl("requestRows").querySelectorAll("input[data-product-id]")].find(n=>n.dataset.productId===id);
+      if(input)input.value=String(qty);
+      return;
+    }
     const card=catalogGrid.children[currentLbIndex],pick=card?.querySelector(".request-select input");
     if(pick)setViewerPick(pick,card,item);
   }
@@ -3029,12 +3063,16 @@ window.registerRozaChunk = function(arr) {
     panX=e.clientX-sx;panY=e.clientY-sy;applyTransform();
   });
   for(const ev of ["pointerup","pointercancel","lostpointercapture"])lbStage.addEventListener(ev,()=>{mousePan=false;});
+  let swipeStartY=0,swipeAllowed=false;
   lbStage.addEventListener("touchstart", (e) => {
     if (e.touches.length === 2) {
+      swipeAllowed=false;
       pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       initScale = scale;
     } else if (e.touches.length === 1) {
       swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+      swipeAllowed=scale===1&&!e.target.closest?.(".lb-nav");
       if (scale > 1) { dragging = true; sx = e.touches[0].clientX - panX; sy = e.touches[0].clientY - panY; }
     }
   }, { passive: true });
@@ -3055,12 +3093,14 @@ window.registerRozaChunk = function(arr) {
   }, { passive: false });
 
   lbStage.addEventListener("touchend", (e) => {
-    if (scale === 1 && !dragging && e.changedTouches.length === 1) {
+    if (swipeAllowed && scale === 1 && !dragging && e.touches.length===0 && e.changedTouches.length === 1) {
       const diff = e.changedTouches[0].clientX - swipeStartX;
-      if (Math.abs(diff) > 45) showSlide(diff < 0 ? currentLbIndex + 1 : currentLbIndex - 1);
+      const vertical = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(diff) > 45 && Math.abs(diff)>Math.abs(vertical)*1.2) showSlide(diff < 0 ? currentLbIndex + 1 : currentLbIndex - 1);
     }
-    dragging = false; pinchDist = 0;
+    swipeAllowed=false;dragging = false; pinchDist = 0;
   });
+  lbStage.addEventListener("touchcancel",()=>{swipeAllowed=false;dragging=false;pinchDist=0;});
 
   // Customer-only request list: stable product IDs, independent from admin selection.
   const requestKey="roza.request.list.v1";
@@ -3120,6 +3160,10 @@ window.registerRozaChunk = function(arr) {
   }
   function setRequestButton(button,card,item){setViewerPick(button,card,item);}
   function requestRows(){return products.filter(p=>requestItems.has(String(p.id))).sort(compareProductNames).map(p=>({...p,qty:requestItems.get(String(p.id))}));}
+  function openRequestPhoto(id,fromHistory=false){
+    const rows=requestRows(),index=rows.findIndex(p=>String(p.id)===String(id));
+    if(index>=0)openLightbox(index,fromHistory,rows);
+  }
   function renderRequest(){
     const list=reqEl("requestRows");list.replaceChildren();
     const rows=requestRows();
@@ -3127,6 +3171,9 @@ window.registerRozaChunk = function(arr) {
     for(const item of rows){
       const row=document.createElement("article");row.className="request-row";
       const img=document.createElement("img");img.src=item.src;img.alt=item.title;img.loading="lazy";
+      const photo=document.createElement("button");photo.type="button";photo.className="request-photo";
+      photo.setAttribute("aria-label",item.title+" fotoğrafını büyüt");
+      photo.append(img);photo.onclick=()=>openRequestPhoto(item.id);
       const info=document.createElement("div");info.className="request-info";
       const title=document.createElement("strong");title.textContent=item.title;
       const code=document.createElement("small");code.textContent=item.barcode||"Barkod yok";info.append(title);
@@ -3134,7 +3181,7 @@ window.registerRozaChunk = function(arr) {
       info.append(code);
       const controls=document.createElement("div");controls.className="request-qty";
       const lbl=document.createElement("label");lbl.textContent="Paket";
-      const input=document.createElement("input");input.type="number";input.min="1";input.max="999999";input.step="1";input.inputMode="numeric";input.value=item.qty;input.setAttribute("aria-label",item.title+" paket");lbl.append(input);
+      const input=document.createElement("input");input.type="number";input.min="1";input.max="999999";input.step="1";input.inputMode="numeric";input.value=item.qty;input.dataset.productId=String(item.id);input.setAttribute("aria-label",item.title+" paket");lbl.append(input);
       const change=n=>{const q=reqQty(n);requestItems.set(String(item.id),q);input.value=q;saveRequest();refreshRequest();};
       input.addEventListener("change",()=>change(input.value));
       input.addEventListener("input",()=>{if(input.value!==""&&Number(input.value)>=1){requestItems.set(String(item.id),reqQty(input.value));saveRequest();refreshRequest();}});
@@ -3142,7 +3189,7 @@ window.registerRozaChunk = function(arr) {
       const plus=document.createElement("button");plus.type="button";plus.className="btn btn-outline";plus.textContent="+";plus.setAttribute("aria-label","Paket artır");plus.onclick=()=>change(Number(input.value)+1);
       controls.append(minus,lbl,plus);
       const remove=document.createElement("button");remove.type="button";remove.className="btn btn-outline request-remove";remove.textContent="Çıkar";remove.onclick=()=>{requestItems.delete(String(item.id));saveRequest();renderRequest();};
-      row.append(img,info,controls,remove);list.append(row);
+      row.append(photo,info,controls,remove);list.append(row);
     }
     reqEl("reqName").value=requestName;refreshRequest();
   }
@@ -3167,9 +3214,12 @@ window.registerRozaChunk = function(arr) {
   reqEl("reqBack").onclick=()=>showRequest(false);
   if(IS_CLIENT_BUILD)window.addEventListener("popstate",e=>{
     const state=e.state,view=state?.rozaSession===rozaHistorySession?state.rozaView:null;
-    if(lightbox.classList.contains("open")&&view!=="photo")closeLightbox(true);
-    if(requestOpen&&view!=="request")showRequest(false,true);
-    if(view==="request"&&!requestOpen)showRequest(true,true);
+    const photoView=view==="photo"||view==="request-photo";
+    const wantsRequest=view==="request"||view==="request-photo";
+    if(lightbox.classList.contains("open")&&(!photoView||!!requestGallery!==(view==="request-photo")))closeLightbox(true);
+    if(requestOpen&&!wantsRequest)showRequest(false,true);
+    if(wantsRequest&&!requestOpen)showRequest(true,true);
+    if(view==="request-photo"&&!lightbox.classList.contains("open"))openRequestPhoto(state.productId,true);
     if(view==="photo"&&!lightbox.classList.contains("open")){
       const index=filteredList.findIndex(item=>String(item.id)===state.productId);
       if(index>=0)openLightbox(index,true);

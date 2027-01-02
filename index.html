@@ -727,7 +727,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <link rel="manifest" href="./roza-manifest.webmanifest"><link rel="apple-touch-icon" href="./roza-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
-<body class="client-mode" data-default-layout="auto" data-new-enabled="true" data-new-days="20" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" data-roza-revision="2159d23a-3c3c-48a5-9a69-debef829df8d" data-analytics-token="9e0bc816cab44992ad113ff30315a1a5">
+<body class="client-mode" data-default-layout="auto" data-new-enabled="true" data-new-days="20" data-price-public="false" data-stock-public="false" data-publication-tax-hidden="true" data-publication-tax-included="false" data-roza-revision="1798881173320-804cadbc1cca4e5aa038" data-analytics-token="9e0bc816cab44992ad113ff30315a1a5">
 
 <header>
   <div class="top-bar">
@@ -995,7 +995,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="lb-top-actions">
       <span id="lbPosition" hidden aria-live="polite"></span>
       <label class="lb-request-pick client-only" id="lbRequestPick"><input type="checkbox" id="lbRequestCheck" aria-label="Görüntülenen ürünü seç"> <span>Seç</span></label>
-      <button type="button" class="btn btn-glass" id="lbClose">Kapat ✕</button>
+      <button type="button" class="btn btn-glass" id="lbClose" aria-label="Son bakılan ürüne geri dön">← Geri</button>
     </div>
   </div>
   <div class="lb-stage" id="lbStage">
@@ -3203,6 +3203,31 @@ window.registerRozaChunk = function(arr) {
 
   // Selected gallery uses exactly the same sorted list as Seçtiklerim, not the search/category filter.
   let requestGallery=null;
+  let lightboxReturnSerial=0,pendingLightboxReturn=null;
+  function returnToViewedProduct(target){
+    if(!target)return;
+    const serial=++lightboxReturnSerial;
+    function valid(){return serial===lightboxReturnSerial&&!lightbox.classList.contains("open")&&requestOpen===target.request;}
+    function seek(){
+      if(!valid())return;
+      let card;
+      if(target.request){
+        card=Array.from(reqEl("requestRows").querySelectorAll(".request-row")).find(row=>row.dataset.productId===target.id);
+      }else{
+        if(catalogGrid.hidden)return;
+        const index=filteredList.findIndex(item=>String(item.id)===target.id);
+        if(index<0)return;
+        // Cards are created in batches; build only as far as the current product.
+        for(let step=0;step<5&&renderedCount<=index;step++){
+          const before=renderedCount;appendCatalogBatch();if(renderedCount===before)return;
+        }
+        if(renderedCount<=index){requestAnimationFrame(seek);return;}
+        card=catalogGrid.children[index];
+      }
+      if(card)requestAnimationFrame(()=>{if(valid()&&card.isConnected)card.scrollIntoView({block:"center",inline:"nearest",behavior:"auto"});});
+    }
+    requestAnimationFrame(()=>requestAnimationFrame(seek));
+  }
   const lightboxList=()=>requestGallery??filteredList;
   const currentLightboxItem=()=>lightboxList()[currentLbIndex];
   function showSlide(index) {
@@ -3218,8 +3243,8 @@ window.registerRozaChunk = function(arr) {
     document.getElementById("lbPrev").disabled=currentLbIndex===0;
     document.getElementById("lbNext").disabled=currentLbIndex===list.length-1;
     closeLbNote();
-    if(requestGallery&&lightbox.classList.contains("open")){
-      try{const st=history.state;if(st?.rozaSession===rozaHistorySession&&st.rozaView==="request-photo")history.replaceState({...st,productId:String(item.id)},"");}catch(e){}
+    if(lightbox.classList.contains("open")){
+      try{const st=history.state;if(st?.rozaSession===rozaHistorySession&&st.rozaView===(requestGallery?"request-photo":"photo"))history.replaceState({...st,productId:String(item.id)},"");}catch(e){}
     }
     syncLightboxPackage();
     resetZoom();
@@ -3250,6 +3275,7 @@ window.registerRozaChunk = function(arr) {
     try{const state=history.state;if(state?.rozaSession===rozaHistorySession&&state.rozaView===view)history.back();}catch(e){}
   }
   function openLightbox(idx,fromHistory=false,selectedRows=null) {
+    ++lightboxReturnSerial;pendingLightboxReturn=null;
     requestGallery=selectedRows;
     if(!lightboxList().length){requestGallery=null;return;}
     lightbox.classList.toggle("request-photo-mode",!!requestGallery);
@@ -3262,12 +3288,18 @@ window.registerRozaChunk = function(arr) {
   function closeLightbox(fromHistory=false) {
     const wasOpen=lightbox.classList.contains("open");
     const view=requestGallery?"request-photo":"photo";
+    const item=wasOpen?currentLightboxItem():null;
+    const target=item?{id:String(item.id),request:!!requestGallery,at:Date.now()}:null;
     closeLbNote();
     requestGallery=null;
     lightbox.classList.remove("open","request-photo-mode");lbImg.removeAttribute("src");
     for(const prop of ["left","top","right","bottom","width","height"])lightbox.style.removeProperty(prop);
     dragging=false;pinchDist=0;mousePan=false;
-    if(wasOpen&&fromHistory!==true)customerHistoryClose(view);
+    if(wasOpen&&fromHistory!==true){
+      pendingLightboxReturn=target;
+      customerHistoryClose(view);
+    }
+    if(target)returnToViewedProduct(target);
   }
 
   document.getElementById("lbClose").onclick = closeLightbox;
@@ -3469,7 +3501,7 @@ window.registerRozaChunk = function(arr) {
     const rows=requestRows();
     if(!rows.length){const msg=document.createElement("p");msg.className="request-empty";msg.textContent="Henüz ürün seçmediniz.";list.append(msg);}
     for(const item of rows){
-      const row=document.createElement("article");row.className="request-row";
+      const row=document.createElement("article");row.className="request-row";row.dataset.productId=String(item.id);
       const img=document.createElement("img");img.src=item.src;img.alt=item.title;img.loading="lazy";
       const photo=document.createElement("button");photo.type="button";photo.className="request-photo";
       photo.setAttribute("aria-label",item.title+" fotoğrafını büyüt");
@@ -3522,6 +3554,10 @@ window.registerRozaChunk = function(arr) {
     if(lightbox.classList.contains("open")&&(!photoView||!!requestGallery!==(view==="request-photo")))closeLightbox(true);
     if(requestOpen&&!wantsRequest)showRequest(false,true);
     if(wantsRequest&&!requestOpen)showRequest(true,true);
+    if(!photoView&&pendingLightboxReturn){
+      const target=pendingLightboxReturn;pendingLightboxReturn=null;
+      if(Date.now()-target.at<3000&&target.request===wantsRequest)returnToViewedProduct(target);
+    }
     if(view==="request-photo"&&!lightbox.classList.contains("open"))openRequestPhoto(state.productId,true);
     if(view==="photo"&&!lightbox.classList.contains("open")){
       const index=filteredList.findIndex(item=>String(item.id)===state.productId);
